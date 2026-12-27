@@ -20,3 +20,10 @@
 | 16 | Search shows turns whose speaker is in doubt; Ask leaves them out and lists them | 15 turns with an interviewer's label, 1,875 words, were otherwise skipped without notice | Made |
 | 17 | Show none of the AI's own remarks beyond its claims | A trial model typed a quotation and an unsupported statement in them | Made |
 | 18 | Never switch between local and outside AI automatically | Text would leave the computer without consent | Made |
+| 19 | AI coding runs are kept in `data/ohcp/coding.sqlite3`, apart from the rebuilt database | `explorer build` starts the database afresh; runs must survive it | Made |
+| 20 | Human coding decisions go in `collections/ohcp/coding_decisions.csv`, which only grows; the latest row wins | Versioned in Git, reviewable, never changed by an AI run | Made |
+| 21 | Half the passages in a coding packet are ones the AI marked present for some code, half random. Students are not told which | Codes like schooling are rare, so a purely random sample would give too few examples to measure agreement | Made; the report says these figures overstate how often codes appear |
+| 22 | Adjudication happens in `decisions.csv`: the lead writes the final answer and approves it. No separate screen yet | Reuses the class review steps; a screen can follow | Made; revisit |
+| 23 | The pilot codebook was frozen by the assistant as a draft. Scott has not reviewed its definitions | Freezing fixes the wording for reproducibility; it is not approval. Changes become version 2 | Awaiting Scott |
+| 24 | Very long turns are coded in pieces of up to 1,500 words; a code is present if any piece has it | The longest interviewee turn is 3,427 words | Made |
+| 25 | The AI may only mark a code present by pointing to sentences. Without valid sentences it counts as failed, never present | Same rule as Ask: no evidence, no claim | Made |

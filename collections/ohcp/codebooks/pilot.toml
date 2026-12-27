@@ -1,0 +1,34 @@
+# Pilot codebook for Phase 4, taken from Scott's two test questions.
+# Freezing fixes this wording for this version. To change it, raise "version" and freeze again; old results keep the old wording.
+id = "pilot"
+version = 1
+title = "Pilot codes: schooling, mentors, career advice"
+unit = "interviewee turn"
+min_words = 20
+
+[[code]]
+id = "school"
+name = "Names a school attended"
+kind = "manifest"
+definition = "The speaker names a school, college or university that they themselves attended as a student, at any level."
+include = "Degrees earned, graduate programs, and schools they transferred to or from, when the school is named."
+exclude = "Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'."
+examples = ["I did my undergraduate work at the University of Utah."]
+
+[[code]]
+id = "mentor"
+name = "Names a mentor or influence"
+kind = "manifest"
+definition = "The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so."
+include = "Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them."
+exclude = "People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited."
+examples = ["I took a class from Travis Hirschi, which was very important and influential to me."]
+
+[[code]]
+id = "career"
+name = "Gives career advice"
+kind = "manifest"
+definition = "The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research."
+include = "Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students')."
+exclude = "Descriptions of the speaker's own career that draw no lesson for others."
+examples = ["You really have to care about what you're doing."]

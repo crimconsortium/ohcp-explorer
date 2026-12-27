@@ -54,6 +54,30 @@ def main(argv: list[str] | None = None) -> int:
             x.add_argument("--folder", type=Path, help="where the returned files are")
         if step == "adopt":
             x.add_argument("--by", required=True, help="your name, as the person approving")
+    c = sub.add_parser("code", help="systematic analysis with a frozen codebook").add_subparsers(dest="step", required=True)
+    x = c.add_parser("freeze", help="fix a codebook version so runs can use it")
+    x.add_argument("codebook")
+    x.add_argument("--by", required=True, help="your name")
+    x.add_argument("--note", default="")
+    x = c.add_parser("run", help="code every eligible turn with a model on this computer")
+    x.add_argument("--codebook")
+    x.add_argument("--model", default="qwen3:14b")
+    g = x.add_mutually_exclusive_group()
+    g.add_argument("--interviews", type=int, help="this many interviews chosen at random")
+    g.add_argument("--interview", action="append", default=[], help="page name, as in the web address; repeat for more")
+    g.add_argument("--all", action="store_true", help="every interview")
+    g.add_argument("--resume", metavar="RUN", help="carry on a run that stopped")
+    x.add_argument("--seed", type=int, default=2027)
+    x.add_argument("--limit", type=int, help="code at most this many turns now")
+    c.add_parser("runs", help="list runs")
+    x = c.add_parser("report", help="write counts and exports for a run")
+    x.add_argument("run")
+    x = c.add_parser("packets", help="write student coding packets from a run")
+    x.add_argument("run")
+    x.add_argument("--name", required=True, help="assignment name, such as coding-1")
+    x.add_argument("--students", type=int, default=25)
+    x.add_argument("--per-block", type=int, default=4, help="passages each student shares with one neighbor")
+    x.add_argument("--shared", type=int, default=4, help="passages every student codes")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -121,6 +145,45 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Results written to {W.report(db, col, a.name, a.folder)}")
         else:
             print(json.dumps(W.adopt(db, col, a.name, a.by)), "Now run: explorer build")
+    elif a.cmd == "code":
+        from . import coding as K
+        db = B.connect(col)
+        if a.step == "freeze":
+            f = K.Codebook(col, a.codebook).freeze(a.by, a.note)
+            print(f"Codebook {f['codebook']} version {f['version']} frozen by {f['frozen_by']} at {f['frozen_at']}.")
+        elif a.step == "run":
+            from .models import LocalModel, ModelError
+            m = LocalModel(a.model, context=8192)
+            if a.resume:
+                rid = a.resume
+            else:
+                if not a.codebook:
+                    raise SystemExit("Name the codebook with --codebook, or carry on a run with --resume.")
+                cb = K.Codebook(col, a.codebook)
+                cb.check_frozen()
+                if a.all:
+                    scope, slugs = {"description": "every interview"}, None
+                elif a.interview:
+                    scope, slugs = {"description": "chosen interviews: " + ", ".join(a.interview), "interviews": a.interview}, a.interview
+                else:
+                    n = a.interviews or 5
+                    slugs = K.pick_interviews(db, cb, n, a.seed)
+                    scope = {"description": f"{len(slugs)} interviews chosen at random (seed {a.seed}): " + ", ".join(slugs), "interviews": slugs, "seed": a.seed}
+                turns = K.eligible(db, cb, slugs)
+                try:
+                    rid = K.start_run(db, col, cb, m, scope, turns)
+                except ModelError as err:
+                    raise SystemExit(str(err))
+                print(f"Run {rid}: {len(turns)} eligible turns. {scope['description']}")
+            r = K.run(db, col, rid, m, a.limit, lambda n, of: print(f"  {n} of {of}", end="\r", flush=True))
+            print(f"\nCoded {r['coded_now']} turns now; {r['left']} left. Report: explorer code report {rid}")
+        elif a.step == "runs":
+            for r in K.store(col).execute("SELECT id, model, started_at, finished_at, json_array_length(eligible) FROM run ORDER BY started_at"):
+                print(f"{r[0]}  {r[1]}  {r[4]} turns  started {r[2]}  {'finished ' + r[3] if r[3] else 'not finished'}")
+        elif a.step == "report":
+            print(f"Written to {K.write_results(db, col, a.run)}")
+        else:
+            print(f"Packets written to {K.make_packets(db, col, a.name, a.run, a.students, per_block=a.per_block, shared=a.shared, blocks=a.students)}")
     else:
         r = B.get_turn(B.connect(col), col, a.id)
         print(f"{r['id']}  {r['original_label']} ({r['role']})  {r['source_path']}\n\n{r['text']}")

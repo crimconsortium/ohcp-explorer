@@ -68,7 +68,7 @@ function start(){return `<h1>Class review of the ${esc(D.collection)}</h1>
 function item(){const P=D.parts[view.p],it=P.items[view.i],a=S.answers[it.id]||{};
   $("main").innerHTML=`<h1>${esc(P.title)}</h1><p>${esc(P.intro)}</p><div class="dots" aria-label="Passages">${P.items.map((x,k)=>`<button data-i="${k}" class="${missing(P,x).length?"":"done"}" aria-current="${k===view.i}" aria-label="Passage ${x.id}${missing(P,x).length?"":", done"}">${x.id}</button>`).join("")}</div>
 <p class="hint"><b>${it.id}</b>, from the interview with ${esc(it.interview)}. <a href="${esc(it.page)}" target="_blank" rel="noopener noreferrer">Interview page</a>${it.video?` · <a href="${esc(it.video)}" target="_blank" rel="noopener noreferrer">Video</a>`:""}</p>
-${it.ask?`<div class="box"><b>Question</b><p style="font-size:19px;margin:4px 0 0">${esc(it.ask)}</p></div>`:""}
+${it.ask?`<div class="box"><b>${esc(it.ask_label||"Question")}</b><p style="font-size:19px;margin:4px 0 0">${esc(it.ask)}</p></div>`:""}
 <div class="ex">${it.turns.map(t=>`<div class="turn ${t.mark?"mark":""}"><div class="who">${esc(t.label)}${t.mark?"<small>Marked turn</small>":""}</div>${say(t.text,t.mark&&it.variant)}</div>`).join("")}</div>
 ${it.variant?`<p>Printed here: <b>${esc(it.variant)}</b><br>Possibly meant: <b>${esc(it.canonical)}</b></p>`:""}
 <form id="f"><fieldset><legend>${esc(P.question)}</legend>${radios("answer",it.options||P.options,a.answer)}</fieldset>

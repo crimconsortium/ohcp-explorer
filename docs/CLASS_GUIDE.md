@@ -113,3 +113,18 @@ Some passages may mention violence, abuse, illness or death. You may skip any pa
 
 You choose whether your answers may be used to improve the tool. Your choice does not affect your grade.
 ```
+
+## The coding assignment
+
+Coding teaches how qualitative codes are applied and tested. Each student codes passages one code at a time, decides present, absent or can't tell, and gives a reason. They can propose new codes as their own categories.
+
+1. Freeze the codebook: `explorer code freeze pilot --by "Your Name"`.
+2. Run the AI on a set of interviews: `explorer code run --codebook pilot --interviews 5`.
+3. Make packets from that run: `explorer code packets RUN --name coding-1 --students 25`.
+4. Collect the files, then `explorer class read --name coding-1`. The report gives agreement among students and between the class and the AI, code by code.
+5. In `decisions.csv`, approve agreed answers. For a disagreement, write your answer in `class_answer` and approve it. Then `explorer class adopt --name coding-1 --by "Your Name"`.
+6. `explorer code report RUN` now compares the AI with those decisions.
+
+- Each student codes 4 shared passages and 8 shared with one neighbor, for 3 codes: 36 answers.
+- Half the passages were ones the AI marked present, so students see enough examples. They are not told which, and never see the AI's answers.
+- Students appear as C01 to C25. Keep the list of names on your own computer.

@@ -22,7 +22,7 @@ This is an early build. The table says what exists, not what is planned.
 | Student packets for checking transcripts and search | Working, not yet tried by a student |
 | Asking questions, with an AI on your computer or one you connect | Working, not yet tested with the recommended model |
 | Local app in your browser | Working |
-| Coding, alone or as a class | Not built |
+| Coding, alone or as a class | Pilot built: frozen codebooks, AI coding of every eligible turn with counts and denominators, student coding packets, agreement figures. Command line only; no app screen yet |
 | Public website | Not built |
 
 ## Try it
@@ -43,6 +43,8 @@ explorer build                  builds the local database, in seconds
 explorer turn ohcp:marvinwolfgang:t0062
 explorer search "drug courts"    finds passages, best first
 explorer app                    opens the app in your browser
+explorer code run --codebook pilot --interviews 5   codes turns with a frozen codebook
+explorer code report RUN        counts, with what they are out of
 explorer report                 writes the reports folder
 pytest
 ```

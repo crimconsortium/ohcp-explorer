@@ -46,6 +46,12 @@ TASKS = {
         "question": "Does the marked turn answer the question?", "options": ["Answers it", "Answers part of it", "Does not answer it", UNSURE],
         "kinds_question": "How does it relate to the question? Choose every category that fits.",
         "kinds": ["First-hand account", "The speaker's opinion", "Same topic, different question", "Same words, different meaning", "Wrong person, place or time", "Needs the turns around it", "The question itself is unclear"], "none": None},
+    "coding": {
+        "prefix": "K", "title": "Is the code there?",
+        "intro": "Read the marked turn and decide whether the speaker says what the code describes. Code what is said outright, not what you think is implied. The turns around it are context only.",
+        "question": "Does the marked turn contain this code?", "options": ["Present", "Absent", UNSURE],
+        "kinds_question": "Anything to note? Choose every category that fits.",
+        "kinds": ["Clear case", "Borderline case", "Needs the turns around it", "The definition does not settle this", "Fits a code that does not exist yet"], "none": "Clear case"},
 }
 MEMO = {
     "hardest": "Which category was hardest to apply, and why? Point to at least one passage by its number.",
@@ -53,7 +59,11 @@ MEMO = {
     "rule": "Suggest one rule that would help the software find these problems better.",
     "ai_use": "Did you use an AI tool for any part of this? If so, say which and how. If not, write \"No\".",
 }
-MEMO_FOR = {"relevance": {
+MEMO_FOR = {"coding": {
+    "hardest": "Which code was hardest to apply, and why? Point to at least one passage by its number.",
+    "missing": "What did the codes miss? Describe a code you would add, with a definition and what it does not include.",
+    "rule": "Suggest one change to a code's definition that would help everyone apply it the same way."},
+    "relevance": {
     "hardest": "Which question was hardest to judge, and why? Point to at least one passage by its number.",
     "rule": "Suggest one change that would help the search tool find better passages.",
     "missing": "Write one new question a researcher might ask of these interviews, and say why it would be hard to answer by searching for words."}}
@@ -164,6 +174,8 @@ def show_item(db: sqlite3.Connection, col: Collection, iid: str, it: dict) -> di
         out["ask"] = it["question"]
     if it["task"] == "name":
         out |= {"variant": it["variant"], "canonical": it["canonical"]}
+    if it["task"] == "coding":
+        out |= {"ask": it["code_text"], "ask_label": "Code"}
     return out
 
 
@@ -184,13 +196,16 @@ def packet(db: sqlite3.Connection, col: Collection, a: dict, coder: str) -> str:
         if task == "relevance":     # keep each question's passages together, in no telling order
             first = list(dict.fromkeys(a["items"][i]["question_id"] for i in ids))
             ids.sort(key=lambda i: first.index(a["items"][i]["question_id"]))
+        if task == "coding":        # one code at a time, in codebook order
+            ids.sort(key=lambda i: a["codes"].index(a["items"][i]["code"]))
         extra = [c for c in adopted_categories(col) if c["task"] == task]
         parts.append({"task": task} | {k: spec[k] for k in ("title", "intro", "question", "options", "kinds_question", "none")} |
                      {"kinds": spec["kinds"] + [c["name"] for c in extra], "help": {c["name"]: c["definition"] for c in extra},
                       "items": [show_item(db, col, i, a["items"][i]) for i in ids]})
     data = {"packet": f"{col.id}/{a['assignment']}", "file": f"{col.id.upper()}_{a['assignment']}_{coder}", "coder": coder, "collection": col.cfg["name"],
             "license": col.cfg["data_license"], "attribution": col.cfg["attribution"], "commit": a["source_commit"],
-            "foot": "Software chose the passages." + (" An AI assistant drafted the questions, and nothing here shows the answer it expected." if any(p["task"] == "relevance" for p in parts) else " No AI-written suggestions are shown here."), "fields": FIELDS, "confidence": CONFIDENCE, "basis": BASIS, "skip": SKIP, "memo": memo_for(a), "parts": parts}
+            "foot": "Software chose the passages." + (" An AI assistant drafted the questions, and nothing here shows the answer it expected." if any(p["task"] == "relevance" for p in parts)
+            else " An AI also coded these passages, and nothing here shows its answers." if any(p["task"] == "coding" for p in parts) else " No AI-written suggestions are shown here."), "fields": FIELDS, "confidence": CONFIDENCE, "basis": BASIS, "skip": SKIP, "memo": memo_for(a), "parts": parts}
     html = (Path(__file__).parent / "templates" / "packet.html").read_text(encoding="utf-8")
     # Transcript text is data: escaping "<" stops any of it from being read as page code.
     return html.replace("__TITLE__", f"{col.cfg['name']}: class review {coder}").replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
@@ -345,7 +360,7 @@ def report(db: sqlite3.Connection, col: Collection, name: str, folder: Path | No
             vals.append([v["answer"] if task != "speaker" or v["answer"] in (MIXED, UNSURE) else "printed" if v["answer"] == who else "someone else" for v in r["votes"]])
         al = alpha(vals)
         agree.append((spec["title"], len(rs), sum(r["settled"] for r in rs), "Cannot be computed" if al is None else f"{al:.2f}"))
-    rand = [r for r in d["results"] if r["origin"] == "random" and r["settled"]]
+    rand = [r for r in d["results"] if r["task"] == "content" and r["origin"] == "random" and r["settled"]]
     missed = [r for r in rand if RELEASE[r["top"]] != "publish"]
     caught = [r for r in d["results"] if r["task"] == "content" and r["origin"] == "flagged" and r["settled"]]
     fine = [r for r in caught if RELEASE[r["top"]] == "publish"]
@@ -360,6 +375,9 @@ def report(db: sqlite3.Connection, col: Collection, name: str, folder: Path | No
             mine = next((r for r in some if r["turn"] == draft.get(q)), None)
             per.append((q, some[0]["question"], len(some), sum(r["settled"] for r in some), sum(r["settled"] and r["top"] == "Answers it" for r in some), mine["top"] if mine and mine["settled"] else "No agreement yet"))
         software = "The first number is passages with at least one answer.\n\n" + table(["ID", "Question", "Passages", "Agreed", "Agreed: answers it", "Class on the drafted answer"], per) + "\nAfter you approve the answers, `explorer evaluate` scores each kind of search against them.\n"
+    elif "codebook" in d["plan"]:
+        from .coding import class_vs_ai
+        software = class_vs_ai(col, d)
     else:
         software = f"""**False alarms.** Of {len(caught)} sensitive passages the software flagged, with an agreed answer, the class would simply show {len(fine)}.
 
@@ -435,6 +453,18 @@ def adopt(db: sqlite3.Connection, col: Collection, name: str, by: str) -> dict:
     from .evaluate import judged as load_judged
     seen_rel = load_judged(col)
     known = {(r["variant"], r["canonical"]) for r in col.approved_aliases()}
+    if "codebook" in a:
+        from .coding import adopt_coding
+        n = adopt_coding(col, a, rows, by)
+        cats = []
+        seen_c = {(c["task"], c["name"]) for c in adopted_categories(col)}
+        for r in csv.DictReader((out / "student_categories.csv").open(encoding="utf-8-sig", newline="")):
+            key = (r["task"], r["adopt_as"].strip().replace("|", "/"))
+            if key[1] and key not in seen_c:
+                seen_c.add(key)
+                cats.append((*key, r["definition"], r["does_not_include"], name, by, today))
+        append_rows(col.dir / "categories.csv", ["task", "name", "definition", "does_not_include", "assignment", "approved_by", "approved_on"], cats)
+        return {"decisions": n, "aliases": 0, "categories": len(cats)}
     for r in rows:
         it = a["items"][r["item_id"]]
         opts = TASKS[it["task"]]["options"] or [*people_on(db, it["turn"].rsplit(":", 1)[0])]
