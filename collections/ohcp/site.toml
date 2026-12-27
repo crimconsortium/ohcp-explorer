@@ -84,3 +84,13 @@ Passages are held back or marked by an approved rule before anything is publishe
 
 AI helped write this software, under human direction. No AI wrote or changed any transcript text shown here.
 """
+
+family_heading = "More from CrimConsortium"
+
+[family]
+CrimConsortium = "https://crimconsortium.com/"
+CrimRxiv = "https://www.crimrxiv.com"
+"Faculty Explorer" = "https://faculty.crimconsortium.com/"
+"Jobs Explorer" = "https://jobs.crimconsortium.com/"
+"Mentor Match" = "https://mentors.crimconsortium.com/"
+"Is Your Criminology Open?" = "https://open.crimconsortium.com/"

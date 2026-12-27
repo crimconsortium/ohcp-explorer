@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.0rc1 (release candidate, 2026-12-27)
+- Public site restyled in the CrimConsortium colours and fonts, with a light/dark switch and links to the CrimConsortium dashboards and tools.
 - Phase 7: launcher for Ubuntu and macOS, offline test, user guide, student setup sheet, release checklist.
 
 ## 0.1.0

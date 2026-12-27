@@ -42,3 +42,6 @@
 | 38 | Problem reports go by email until a project address is chosen; the site says reporting is not open yet | No address yet (decision 32) | Open: needs Scott |
 | 39 | No single-file installer for 1.0. Python plus a double-click launcher is the release | A bundled installer needs days of building and testing on each system; the launcher set up a fresh copy in 20 seconds | Made; revisit after the spring class |
 | 40 | Version 1.0.0rc1 is the release candidate; `v1.0.0` is tagged only on Scott's approval | Phase 7 is a hold for final review | Made |
+| 41 | The site uses the CrimConsortium family's colours, fonts and light/dark switch, and links to its dashboards and tools | Scott, 2026-12-27. The family's bright orange is 2.4 to 1 as text on light paper, below the 4.5 to 1 readability minimum, so light-mode link text uses the family's darker orange (5.5 to 1); every text colour is 4.5 to 1 or better | Made |
+| 42 | The fonts (Source Serif 4, Inter; SIL Open Font License) are served from the site's own files, not Google | Loading them from Google would tell Google about every visitor, breaking "no tracking" | Made |
+

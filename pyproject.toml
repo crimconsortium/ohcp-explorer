@@ -25,4 +25,4 @@ pythonpath = ["src"]
 testpaths = ["tests"]
 
 [tool.setuptools.package-data]
-explorer = ["*.sql", "templates/*.html", "web/*"]
+explorer = ["*.sql", "templates/*.*", "templates/fonts/*", "web/*"]

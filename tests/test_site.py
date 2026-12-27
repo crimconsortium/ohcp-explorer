@@ -57,10 +57,18 @@ def test_held_back_passages_reach_no_page_and_no_search_record(lab):
     assert "ready resort to use of violence" in shown and "ready resort to use of violence" in pages
     home = (c.data / "site" / "index.html").read_text(encoding="utf-8")
     assert f"{len(held)} of" in home and "beta" in home.lower()
+    for name in ("index.html", "beta/index.html", "help/index.html", "about/index.html"):
+        text = (c.data / "site" / name).read_text(encoding="utf-8")
+        assert "](" not in text, name                       # every written link became a real link
+        assert "data-theme-toggle" in text and "theme.js" in text and "fonts.g" not in text
+    assert (c.data / "site" / "fonts" / "Inter-normal.woff2").exists()
+    assert "faculty.crimconsortium.com" in home
     assert "sitemap.xml" in (c.data / "site" / "robots.txt").read_text(encoding="utf-8")
     assert json.loads((c.data / "site" / "release.json").read_text(encoding="utf-8"))["release_filter"]["status"] == "approved"
 
 
 def test_transcript_text_cannot_become_page_code():
     assert inline('<script>alert(1)</script> *book*') == "&lt;script&gt;alert(1)&lt;/script&gt; <em>book</em>"
-    assert "href" not in inline("[x](javascript:alert(1))")
+    for bad in ("javascript:alert(1)", "JaVaScRiPt:x", "data:text/html,x"):
+        assert "href" not in inline(f"[x]({bad})")
+    assert inline("[a](beta/)") == '<a href="beta/">a</a>'

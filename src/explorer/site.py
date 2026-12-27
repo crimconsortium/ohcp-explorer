@@ -36,7 +36,7 @@ def inline(s: str) -> str:
     h = esc(s)
     h = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", h)
     h = re.sub(r"(?<![\w*])\*([^*\n]+?)\*(?![\w*])", r"<em>\1</em>", h)
-    return re.sub(r"\[([^\]]+)\]\(((?:https?://|/|#|\.\.?/)[^)\s]*)\)", lambda m: f'<a href="{m[2]}">{m[1]}</a>', h)
+    return re.sub(r"\[([^\]]+)\]\(((?:https?://)?[^):\s]+)\)", lambda m: f'<a href="{m[2]}">{m[1]}</a>', h)     # web links, or site links with no "scheme:", so never javascript:
 
 
 def prose(md: str) -> str:
@@ -65,21 +65,29 @@ def transcript(text: str) -> str:
     return "".join(f"<p>{inline(p.strip())}</p>" for p in re.split(r"\n\s*\n", text) if p.strip())
 
 
+TOGGLE = ('<button class="theme" type="button" data-theme-toggle aria-label="Switch between light and dark">'
+          '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+          '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button>')
+
+
 def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str = "", search: bool = False) -> str:
     up = "../" * depth
     nav = [("", "Search"), ("interviews/", "Interviews"), ("beta/", "About the beta"), ("help/", "Help improve it"), ("about/", "About")]
     links = "".join(f'<a href="{up}{h}"{" aria-current=\"page\"" if h == here else ""}>{esc(n)}</a>' for h, n in nav)
+    family = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' for n, u in s.get("family", {}).items())
+    family = f'<section class="family" aria-label="{esc(s["family_heading"])}"><h2>{esc(s["family_heading"])}</h2><ul>{family}</ul></section>' if family else ""
     full = esc(title if title == s["title"] else f"{title} | {s['title']}")
     head_search = f'<script type="module" src="{up}search.js"></script>' if search else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{full}</title><meta name="description" content="{esc(desc or s['description_text'])}">
 <meta property="og:title" content="{full}"><meta property="og:description" content="{esc(desc or s['description_text'])}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="{up}site.css">{head_search}</head><body>
+<meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="{up}site.css"><script src="{up}theme.js"></script>{head_search}</head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="bar"><a class="name" href="{up}">{esc(s['title'])} <span class="beta">Beta</span></a><nav aria-label="Main">{links}</nav></div></header>
+<header><div class="bar"><a class="name" href="{up}">{esc(s['title'])} <span class="beta">Beta</span></a><nav aria-label="Main">{links}</nav>{TOGGLE}</div></header>
 <main id="main">{body}</main>
-<footer><p>{esc(s['attribution'])} Transcripts: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">{esc(s['license'])}</a>. No accounts, no tracking.</p><p>Built from transcripts version {esc(s['commit'][:12])} on {esc(s['built'])}.</p></footer>
+<footer>{family}<p>{esc(s['attribution'])} Transcripts: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">{esc(s['license'])}</a>. No accounts, no tracking.</p><p>Built from transcripts version {esc(s['commit'][:12])} on {esc(s['built'])}.</p></footer>
 </body></html>"""
 
 
@@ -163,6 +171,8 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
         (out / key / "index.html").write_text(page(s, title, body, 1, here), encoding="utf-8")
     shutil.copy(CSS, out / "site.css")
     shutil.copy(CSS.with_name("site-search.js"), out / "search.js")
+    shutil.copy(CSS.with_name("site-theme.js"), out / "theme.js")
+    shutil.copytree(CSS.with_name("fonts"), out / "fonts", dirs_exist_ok=True)
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: https://{s['domain']}/sitemap.xml\n", encoding="utf-8")
     urls = [""] + [f"{k}/" for k in pages] + [f"i/{iv['slug']}/" for iv, _, _ in listing]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
