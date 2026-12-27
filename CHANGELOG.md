@@ -2,6 +2,7 @@
 
 ## Unreleased
 - Public site: the message during a search reads "Searching..." instead of "Searching."
+- Public site: downloaded results put each passage on one line, with a space where a paragraph break was, so Excel no longer makes some rows very tall.
 
 ## 1.1.0 (2026-12-27)
 - Public site: a word found in no passage is now reported as not found; before, the search quietly used a shorter word ("bitcoin" found "bit").

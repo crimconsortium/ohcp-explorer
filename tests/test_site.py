@@ -80,7 +80,7 @@ def test_held_back_passages_reach_no_page_and_no_search_record(lab):
     assert json.loads((c.data / "site" / "release.json").read_text(encoding="utf-8"))["release_filter"]["status"] == "approved"
 
 
-def test_download_file_holds_every_search_record_with_exact_text(lab):
+def test_download_file_holds_every_search_record_word_for_word(lab):
     c, db = lab
     build_site(db, c, index=False)
     records = json.loads((c.data / "site_records.json").read_text(encoding="utf-8"))
@@ -94,7 +94,9 @@ def test_download_file_holds_every_search_record_with_exact_text(lab):
     text = dict(db.execute("SELECT id, text FROM turn"))
     for n, r in enumerate(records):
         row = dict(zip(COLUMNS, rows[f"en_{n}"], strict=True))
-        assert row["text"] == text[row["passage_id"]] and row["link"].endswith(r["url"])
+        assert row["text"].split() == text[row["passage_id"]].split() and row["link"].endswith(r["url"])
+        assert not any(b in str(v) for v in row.values() for b in "\r\n")      # Excel stretches a row that holds a line break
+    assert any("\n" in t for t in text.values())      # the rule above has something to do
     (out / "pagefind" / "fragment" / "en_0.pf_fragment").unlink()
     with pytest.raises(SystemExit, match="download file"):
         write_passages(records, out, c, {"attribution": "", "license": ""})

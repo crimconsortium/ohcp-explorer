@@ -100,6 +100,11 @@ def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str =
 COLUMNS = ["passage_id", "interview", "speaker", "role", "year", "text", "note", "link", "video"]
 
 
+def one_line(text: str) -> str:
+    """A paragraph break becomes a space: Excel stretches the row of any cell that holds a line break."""
+    return re.sub(r"\s*[\r\n]\s*", " ", text)
+
+
 def write_passages(records: list, out: Path, col: Collection, s: dict) -> None:
     """passages.json: what "Download all results" writes, one row for each search record, keyed by the ID Pagefind gives it.
 
@@ -163,7 +168,7 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
                 if t["words"] >= 8:      # replies like "Yes." are on the page but not in the search
                     records.append({"url": f"/i/{iv['slug']}/#{short}", "content": f"{who}. {t['text']}",
                                     "filters": {"interview": [iv["name"]], "speaker": [who], "role": [t["role"]]},
-                                    "row": [t["id"], iv["name"], who, t["role"], rec["year"], t["text"], " ".join(notes), f"https://{s['domain']}/i/{iv['slug']}/#{short}", rec["video_url"]]})
+                                    "row": [t["id"], iv["name"], who, t["role"], rec["year"], one_line(t["text"]), " ".join(notes), f"https://{s['domain']}/i/{iv['slug']}/#{short}", rec["video_url"]]})
                 note = ""
                 if status[t["id"]] == "notice":
                     note = "".join(f'<p class="note">{esc(NOTES[k])}</p>' for k in dict.fromkeys(flags.get(t["id"], [])) if k in NOTES) or ""
