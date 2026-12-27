@@ -12,8 +12,11 @@ if not defined PY (echo Python 3.11 or later is needed. Get it from https://www.
 if errorlevel 1 goto failed
 :ready
 ".venv\Scripts\python.exe" -c "import explorer, fastapi, uvicorn" >nul 2>nul
-if errorlevel 1 ".venv\Scripts\python.exe" -m pip install -q -e .
+if not errorlevel 1 goto installed
+".venv\Scripts\python.exe" -m pip --version >nul 2>nul || ".venv\Scripts\python.exe" -m ensurepip >nul
+".venv\Scripts\python.exe" -m pip install -q -e .
 if errorlevel 1 goto failed
+:installed
 if exist "data\ohcp\ohcp.sqlite3" goto open
 echo Downloading the transcripts and building the database.
 ".venv\Scripts\explorer.exe" fetch

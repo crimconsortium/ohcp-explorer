@@ -103,6 +103,11 @@ def test_wording_rules():
     assert A.wording(DB(), "Adler thinks some programs may have helped.", ev) == []
 
 
+def test_formatting_marks_and_harmless_words_in_a_claim(db, col):
+    d, _ = go(db, col, claims(("The *Book* covers certain groups.", ["P1.1"])))
+    assert d["claims"][0]["claim"] == "The Book covers certain groups." and not any("certain" in n for n in d["claims"][0]["notes"])
+
+
 def test_second_look_can_warn_but_never_clear(db, col):
     first = claims(("All of them always work.", ["P1.1"]))
     d, _ = go(db, col, first, second={"results": [{"number": 1, "result": "same strength", "reason": "fine"}]})

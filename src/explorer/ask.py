@@ -45,7 +45,7 @@ CHECK_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["r
     "type": "object", "additionalProperties": False, "required": ["number", "result"],
     "properties": {"number": {"type": "integer"}, "result": {"type": "string", "enum": ["same strength", "too strong", "not there"]}}}}}}
 
-STRONG = {"certainty or proof": r"prov(?:e|es|ed|en)|demonstrat\w+|certain\w*|definite\w*|undoubtedly|clearly|obviously|establish(?:ed|es)",
+STRONG = {"certainty or proof": r"prov(?:e|es|ed|en)|demonstrat\w+|certain(?:ly|ty)|definite\w*|undoubtedly|clearly|obviously|establish(?:ed|es)",
           "all or none": r"all|always|every\w*|never|none|nobody|only|entire\w*|complete\w*|must",
           "cause": r"caus(?:e|es|ed|ing)|because|due to|led to|leads? to|result(?:s|ed)? in|therefore",
           "amount": r"most|majority|many|few|several|numerous|widespread|common\w*|often|usually|typically"}
@@ -157,7 +157,7 @@ def judge(db: sqlite3.Connection, col: Collection, reply: dict, book: list[dict]
     good, held = [], []
     claims = reply.get("claims")
     for c in claims if isinstance(claims, list) else []:
-        text = " ".join(str(c.get("claim", "")).split()) if isinstance(c, dict) else ""
+        text = " ".join(str(c.get("claim", "")).replace("*", "").split()) if isinstance(c, dict) else ""
         ids = c.get("evidence") if isinstance(c, dict) else None
         why, ev = "", []
         if not text:
