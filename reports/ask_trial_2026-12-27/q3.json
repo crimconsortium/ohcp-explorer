@@ -1,0 +1,232 @@
+{
+ "id": "02c77ec686a7",
+ "question": "What did Freda Adler say about women and crime?",
+ "asked_at": "2026-12-27T18:27:54+00:00",
+ "collection": "ohcp",
+ "source_commit": "72f5b65d83ad7080e012f2e3fc302d48a18c701b",
+ "prompt": "ask-1",
+ "kind": "local",
+ "claims": [
+  {
+   "claim": "Freda Adler said that in the developed world, more women are coming into the criminal justice system.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:fredaadler:t0020",
+     "text": "The one thing we knew is that, especially in the developed world, we were seeing more women coming into the criminal justice system.",
+     "start": 528,
+     "end": 660,
+     "person": "Freda Adler",
+     "label": "Freda",
+     "role": "interviewee",
+     "interview": "Freda Adler",
+     "slug": "fredaadler",
+     "year": 1997,
+     "page_url": "https://www.criminologystories.com/fredaadler",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Freda Adler said that we really don't know much about female criminality and that we should know more.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:fredaadler:t0020",
+     "text": "Now, most of my report said we really don't know, and we should know.",
+     "start": 458,
+     "end": 527,
+     "person": "Freda Adler",
+     "label": "Freda",
+     "role": "interviewee",
+     "interview": "Freda Adler",
+     "slug": "fredaadler",
+     "year": 1997,
+     "page_url": "https://www.criminologystories.com/fredaadler",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Freda Adler said that the beginning of both developed and developing countries thinking about women coming into the criminal justice system was when countries started to report statistics by gender.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:fredaadler:t0020",
+     "text": "Since that time, we have asked about the breakdown by gender when countries report their statistics so that it was the beginning of both developed and developing countries thinking about women coming into the criminal justice system.",
+     "start": 661,
+     "end": 894,
+     "person": "Freda Adler",
+     "label": "Freda",
+     "role": "interviewee",
+     "interview": "Freda Adler",
+     "slug": "fredaadler",
+     "year": 1997,
+     "page_url": "https://www.criminologystories.com/fredaadler",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Freda Adler said that female crime had become an important study by the 1980s.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:fredaadler:t0016",
+     "text": "Female crime had become just study in itself, an important study.",
+     "start": 299,
+     "end": 364,
+     "person": "Freda Adler",
+     "label": "Freda",
+     "role": "interviewee",
+     "interview": "Freda Adler",
+     "slug": "fredaadler",
+     "year": 1997,
+     "page_url": "https://www.criminologystories.com/fredaadler",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "held": [],
+ "answered": "yes",
+ "check": "ran",
+ "coverage": {
+  "passages_read": 12,
+  "interviews_read": 10,
+  "words_read": 2230,
+  "shortened": 0,
+  "turns_matching": 1507,
+  "interviews_matching": 140,
+  "how": "keyword"
+ },
+ "search_words": {
+  "must": [],
+  "without": [],
+  "words": [
+   "freda",
+   "adler",
+   "women",
+   "crime"
+  ],
+  "also": []
+ },
+ "model": "qwen3:14b",
+ "digest": "bdbd181c33f2",
+ "tokens_in": 4706,
+ "tokens_out": 165,
+ "seconds": {
+  "search": 0.02,
+  "answer": 3.79,
+  "wording check": 1.11,
+  "total": 4.92
+ },
+ "read": [
+  {
+   "turn_id": "ohcp:fredaadler:t0020",
+   "person": "Freda Adler",
+   "label": "Freda",
+   "interview": "Freda Adler",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:fredaadler:t0018",
+   "person": "Freda Adler",
+   "label": "Freda",
+   "interview": "Freda Adler",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:fredaadler:t0016",
+   "person": "Freda Adler",
+   "label": "Freda",
+   "interview": "Freda Adler",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:dongottfredson:t0084",
+   "person": "Don Gottfredson",
+   "label": "Don",
+   "interview": "Don Gottfredson",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:margaretazahn:t0042",
+   "person": "Margaret A. Zahn",
+   "label": "Margaret",
+   "interview": "Margaret A. Zahn",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:candacekruttschnitt:t0006",
+   "person": "Candace Kruttschnitt",
+   "label": "Candace",
+   "interview": "Candace Kruttschnitt",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:sallysimpson:t0029",
+   "person": "Sally Simpson",
+   "label": "Sally",
+   "interview": "Sally Simpson",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:peterbenekos:t0132",
+   "person": "Peter Benekos",
+   "label": "Peter",
+   "interview": "Peter Benekos",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:juliusdebro:t0114",
+   "person": "Julius Debro",
+   "label": "Julius",
+   "interview": "Julius Debro",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:gilbertgeis:t0293",
+   "person": "Gilbert Geis",
+   "label": "Gilbert",
+   "interview": "Gilbert Geis",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:vesnanikolicristanovic:t0006",
+   "person": "Vesna Nikolic-Ristanovic",
+   "label": "Vesna",
+   "interview": "Vesna Nikolic-Ristanovic",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:mikloslevay:t0012",
+   "person": "Miklos Levay",
+   "label": "Miklos",
+   "interview": "Miklos Levay",
+   "whole": true,
+   "speaker_in_doubt": false
+  }
+ ],
+ "left_out": [
+  {
+   "person": "Freda Adler",
+   "printed_label": "Freda",
+   "role": "interviewer",
+   "interview": "Marvin Wolfgang",
+   "speaker_in_doubt": true,
+   "turn_id": "ohcp:marvinwolfgang:t0062"
+  }
+ ]
+}

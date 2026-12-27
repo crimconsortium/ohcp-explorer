@@ -1,0 +1,175 @@
+{
+ "id": "28a6d9a742ae",
+ "question": "Where did Travis Hirschi go to school?",
+ "asked_at": "2026-12-27T18:27:42+00:00",
+ "collection": "ohcp",
+ "source_commit": "72f5b65d83ad7080e012f2e3fc302d48a18c701b",
+ "prompt": "ask-1",
+ "kind": "local",
+ "claims": [],
+ "held": [],
+ "answered": "no",
+ "check": "not needed",
+ "coverage": {
+  "passages_read": 12,
+  "interviews_read": 9,
+  "words_read": 2265,
+  "shortened": 1,
+  "turns_matching": 2939,
+  "interviews_matching": 143,
+  "how": "keyword"
+ },
+ "search_words": {
+  "must": [],
+  "without": [],
+  "words": [
+   "travis",
+   "hirschi",
+   "go",
+   "school"
+  ],
+  "also": []
+ },
+ "model": "qwen3:14b",
+ "digest": "bdbd181c33f2",
+ "tokens_in": 5115,
+ "tokens_out": 12,
+ "seconds": {
+  "search": 0.03,
+  "answer": 3.75,
+  "wording check": 0.0,
+  "total": 3.78
+ },
+ "read": [
+  {
+   "turn_id": "ohcp:travishirschi:t0039",
+   "person": "Travis Hirschi",
+   "label": "Travis",
+   "interview": "Travis Hirschi",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:travishirschi:t0004",
+   "person": "Travis Hirschi",
+   "label": "Travis",
+   "interview": "Travis Hirschi",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:travishirschi:t0026",
+   "person": "Travis Hirschi",
+   "label": "Travis",
+   "interview": "Travis Hirschi",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:johnhagan:t0024",
+   "person": "John Hagan",
+   "label": "John",
+   "interview": "John Hagan",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:matthewdelisi:t0070",
+   "person": "Matthew DeLisi",
+   "label": "Matthew",
+   "interview": "Matthew DeLisi",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:garyjensen:t0008",
+   "person": "Gary Jensen",
+   "label": "Gary",
+   "interview": "Gary Jensen",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:karenheimer:t0026",
+   "person": "Karen Heimer",
+   "label": "Karen",
+   "interview": "Karen Heimer",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:garyjensen:t0014",
+   "person": "Gary Jensen",
+   "label": "Gary",
+   "interview": "Gary Jensen",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:jacksontoby:t0112",
+   "person": "Jackson Toby",
+   "label": "Jackson",
+   "interview": "Jackson Toby",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:cherylmaxson:t0032",
+   "person": "Cheryl Maxson",
+   "label": "Cheryl",
+   "interview": "Cheryl Maxson",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:michaelgottfredson:t0004",
+   "person": "Michael Gottfredson",
+   "label": "Michael R. Gottfredson",
+   "interview": "Michael Gottfredson",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:rossmatsueda:t0020",
+   "person": "Ross Matsueda",
+   "label": "Ross",
+   "interview": "Ross Matsueda",
+   "whole": false,
+   "speaker_in_doubt": false
+  }
+ ],
+ "left_out": [
+  {
+   "person": "Student panel member",
+   "printed_label": "?John",
+   "role": "interviewer",
+   "interview": "Travis Hirschi",
+   "speaker_in_doubt": true,
+   "turn_id": "ohcp:travishirschi:t0042"
+  },
+  {
+   "person": "Student panel member",
+   "printed_label": "?Speaker 2",
+   "role": "interviewer",
+   "interview": "Travis Hirschi",
+   "speaker_in_doubt": true,
+   "turn_id": "ohcp:travishirschi:t0037"
+  },
+  {
+   "person": "Student panel member",
+   "printed_label": "?Martha",
+   "role": "interviewer",
+   "interview": "Travis Hirschi",
+   "speaker_in_doubt": true,
+   "turn_id": "ohcp:travishirschi:t0035"
+  },
+  {
+   "person": "Student panel member",
+   "printed_label": "?Tom",
+   "role": "interviewer",
+   "interview": "Travis Hirschi",
+   "speaker_in_doubt": true,
+   "turn_id": "ohcp:travishirschi:t0040"
+  }
+ ]
+}

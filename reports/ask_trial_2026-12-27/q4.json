@@ -1,0 +1,145 @@
+{
+ "id": "88cef526b862",
+ "question": "How did Joan Petersilia's work influence policy on probation and parole?",
+ "asked_at": "2026-12-27T18:27:59+00:00",
+ "collection": "ohcp",
+ "source_commit": "72f5b65d83ad7080e012f2e3fc302d48a18c701b",
+ "prompt": "ask-1",
+ "kind": "local",
+ "claims": [],
+ "held": [],
+ "answered": "no",
+ "check": "not needed",
+ "coverage": {
+  "passages_read": 12,
+  "interviews_read": 9,
+  "words_read": 1779,
+  "shortened": 0,
+  "turns_matching": 2966,
+  "interviews_matching": 143,
+  "how": "keyword"
+ },
+ "search_words": {
+  "must": [],
+  "without": [],
+  "words": [
+   "joan",
+   "petersilia",
+   "work",
+   "influence",
+   "policy",
+   "probation",
+   "parole"
+  ],
+  "also": []
+ },
+ "model": "qwen3:14b",
+ "digest": "bdbd181c33f2",
+ "tokens_in": 3852,
+ "tokens_out": 13,
+ "seconds": {
+  "search": 0.03,
+  "answer": 1.42,
+  "wording check": 0.0,
+  "total": 1.45
+ },
+ "read": [
+  {
+   "turn_id": "ohcp:joanpetersilia:t0018",
+   "person": "Joan Petersilia",
+   "label": "Joan",
+   "interview": "Joan Petersilia",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:joanpetersilia:t0036",
+   "person": "Joan Petersilia",
+   "label": "Joan",
+   "interview": "Joan Petersilia",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:joanpetersilia:t0022",
+   "person": "Joan Petersilia",
+   "label": "Joan",
+   "interview": "Joan Petersilia",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:robertcrutchfield:t0006",
+   "person": "Robert Crutchfield",
+   "label": "Robert",
+   "interview": "Robert Crutchfield",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:denisegottfredson:t0058",
+   "person": "Denise Gottfredson",
+   "label": "Denise",
+   "interview": "Denise Gottfredson",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:craighemmens:t0040",
+   "person": "Craig Hemmens",
+   "label": "Craig",
+   "interview": "Craig Hemmens",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:toddclear:t0024",
+   "person": "Todd Clear",
+   "label": "Todd",
+   "interview": "Todd Clear",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:edwardlatessa:t0056",
+   "person": "Edward Latessa",
+   "label": "Edward",
+   "interview": "Edward Latessa",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:joanmccord:t0048",
+   "person": "Joan McCord",
+   "label": "Joan",
+   "interview": "Joan McCord",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:henrypontell:t0036",
+   "person": "Henry Pontell",
+   "label": "Henry",
+   "interview": "Henry Pontell",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:merrymorash:t0006",
+   "person": "Merry Morash",
+   "label": "Merry",
+   "interview": "Merry Morash",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:denisegottfredson:t0060",
+   "person": "Denise Gottfredson",
+   "label": "Denise",
+   "interview": "Denise Gottfredson",
+   "whole": true,
+   "speaker_in_doubt": false
+  }
+ ],
+ "left_out": []
+}

@@ -1,0 +1,117 @@
+{
+ "id": "0edc34248f9b",
+ "question": "What did interviewees say about cryptocurrency and blockchain fraud?",
+ "asked_at": "2026-12-27T18:28:42+00:00",
+ "collection": "ohcp",
+ "source_commit": "72f5b65d83ad7080e012f2e3fc302d48a18c701b",
+ "prompt": "ask-1",
+ "kind": "local",
+ "claims": [],
+ "held": [],
+ "answered": "no",
+ "check": "not needed",
+ "coverage": {
+  "passages_read": 9,
+  "interviews_read": 6,
+  "words_read": 2786,
+  "shortened": 1,
+  "turns_matching": 15,
+  "interviews_matching": 6,
+  "how": "keyword"
+ },
+ "search_words": {
+  "must": [],
+  "without": [],
+  "words": [
+   "cryptocurrency",
+   "blockchain",
+   "fraud"
+  ],
+  "also": []
+ },
+ "model": "qwen3:14b",
+ "digest": "bdbd181c33f2",
+ "tokens_in": 5763,
+ "tokens_out": 12,
+ "seconds": {
+  "search": 0.0,
+  "answer": 3.93,
+  "wording check": 0.0,
+  "total": 3.94
+ },
+ "read": [
+  {
+   "turn_id": "ohcp:janetlauritsen:t0114",
+   "person": "Janet Lauritsen",
+   "label": "Janet",
+   "interview": "Janet Lauritsen",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:henrypontell:t0038",
+   "person": "Henry Pontell",
+   "label": "Henry",
+   "interview": "Henry Pontell",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:henrypontell:t0048",
+   "person": "Henry Pontell",
+   "label": "Henry",
+   "interview": "Henry Pontell",
+   "whole": false,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:henrypontell:t0098",
+   "person": "Henry Pontell",
+   "label": "Henry",
+   "interview": "Henry Pontell",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:fredaadler:t0058",
+   "person": "Freda Adler",
+   "label": "Freda",
+   "interview": "Freda Adler",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:fredaadler:t0032",
+   "person": "Freda Adler",
+   "label": "Freda",
+   "interview": "Freda Adler",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:ernestosavona:t0018",
+   "person": "Ernesto Savona",
+   "label": "Ernesto",
+   "interview": "Ernesto Savona",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:peterreuter:t0073",
+   "person": "Peter Reuter",
+   "label": "Peter",
+   "interview": "Peter Reuter",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:ronaldvclarke:t0198",
+   "person": "Ronald V. Clarke",
+   "label": "Ronald",
+   "interview": "Ronald V. Clarke",
+   "whole": true,
+   "speaker_in_doubt": false
+  }
+ ],
+ "left_out": []
+}

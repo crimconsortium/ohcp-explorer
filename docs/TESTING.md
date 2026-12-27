@@ -55,3 +55,21 @@ It made six claims. Every quote was shown by the software from the source, all c
 So three of six matched, two overstatements were caught, and one small rewording was not. One question says little about quality; a student judging packet is the way to measure it.
 
 Earlier, in the cloud workspace only, a much smaller model (qwen3:1.7b, no graphics card) credited Wolfgang's words to Gerhard Mueller, which the rules flagged, and gave an unrelated claim to an unanswerable question.
+
+**Fuller Ask trial, qwen3:14b, RTX computer, 2026-12-27.** Five questions, one of them unanswerable, plus two re-runs for timing. Full replies are in `reports/ask_trial_2026-12-27/`. Judgments below are the assistant's reading and should go to students.
+
+| # | Question | Seconds (answer + check) | Result |
+|---|---|---|---|
+| 1 | Where did Travis Hirschi go to school? | 3.8 | Said no answer. Wrong: his opening turn (t0001) says "I did my undergraduate work at the University of Utah". Search ranked his one-word turns ("Yes?", "Yes.") first, so the model never saw it |
+| 2 | What do interviewees suggest for success in a criminology career? | 8.2 | 7 claims from 5 people. Five match. "Strong motivation" adds "strong" (unflagged). Zahn's quote is about the success of the discipline, not a career (off the point; the claim says so) |
+| 3 | What did Freda Adler say about women and crime? | 4.9 | 4 claims, all hers. One turns "we were seeing" into "are coming" (tense, unflagged). The turn with a doubtful "Freda" label was listed and left out, as designed |
+| 4 | How did Joan Petersilia's work influence policy on probation and parole? | 1.5 | Said no answer. Too cautious: she says agencies across California "will have known of my work" (t0026), but that passage was not among the 12 read |
+| 5 | What did interviewees say about cryptocurrency and blockchain fraud? (unanswerable) | 2.1 | Correctly said no answer. No claim invented |
+
+**Speed.** Once loaded, answers took 1.5 to 8.6 seconds. After unloading the model, the next question took 3.9 seconds, so reloading costs about 2 seconds. The very first question of the day took 46.7 seconds; the cause was not measured.
+
+**Same question, different answer.** The Wolfgang question asked again gave 8 claims instead of 6, with four notes instead of two, although the settings ask for fixed output (temperature 0, seed 1). Answers should not be treated as repeatable.
+
+**Tally across all six answered runs.** 29 claims. No quote was typed by the model, every quote matched its source, and no interviewer was credited. The rules or the second check flagged the clearest overstatements; small rewordings got through.
+
+**Coding speed, qwen3:14b, RTX computer, 2026-12-27.** Script: `reports/ask_trial_2026-12-27/coding_speed.py`. 40 random interviewee turns of 20 or more words (seed 20261227), three trial codes per request, answer only present, absent or uncertain. Mean 0.57 seconds per turn, median 0.45, longest 3.88; 3.2 seconds per 1,000 words. At that rate the 4,883 eligible turns (986,914 words) would take about 0.9 hours. This measures speed only: the answers were not checked, and real coding also picks evidence passages, which will be slower.

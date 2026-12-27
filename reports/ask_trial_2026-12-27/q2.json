@@ -1,0 +1,283 @@
+{
+ "id": "7e08c1fcc5a5",
+ "question": "What do interviewees suggest for success in a criminology career?",
+ "asked_at": "2026-12-27T18:27:46+00:00",
+ "collection": "ohcp",
+ "source_commit": "72f5b65d83ad7080e012f2e3fc302d48a18c701b",
+ "prompt": "ask-1",
+ "kind": "local",
+ "claims": [
+  {
+   "claim": "A speaker suggests that success in criminology requires having data to back up ideas and using sophisticated methodology.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:charlesrtittle:t0135",
+     "text": "I would say no matter how good your ideas are, nobody cares about ideas if you don't have some data to back them up, and the data has to be packaged in the format of sophisticated methodology, so essential to success is those methods.",
+     "start": 238,
+     "end": 472,
+     "person": "Charles R. Tittle",
+     "label": "Charles",
+     "role": "interviewee",
+     "interview": "Charles R. Tittle",
+     "slug": "charlesrtittle",
+     "year": 2012,
+     "page_url": "https://www.criminologystories.com/charlesrtittle",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "claim": "A speaker suggests that exposure to many ideas during training is essential for success in criminology.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:charlesrtittle:t0135",
+     "text": "And third, I would say one needs to get in your training exposed to as many ideas as possible.",
+     "start": 474,
+     "end": 568,
+     "person": "Charles R. Tittle",
+     "label": "Charles",
+     "role": "interviewee",
+     "interview": "Charles R. Tittle",
+     "slug": "charlesrtittle",
+     "year": 2012,
+     "page_url": "https://www.criminologystories.com/charlesrtittle",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "claim": "A speaker suggests that doing what one thinks is important is key to success in criminology.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:merrymorash:t0026",
+     "text": "Really do what you think is important.",
+     "start": 0,
+     "end": 38,
+     "person": "Merry Morash",
+     "label": "Merry",
+     "role": "interviewee",
+     "interview": "Merry Morash",
+     "slug": "merrymorash",
+     "year": 2021,
+     "page_url": "https://www.criminologystories.com/merrymorash",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "claim": "A speaker suggests that working hard and doing homework is essential for success in criminology.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:greggbarak:t0060",
+     "text": "Like most things, do your homework, work hard.",
+     "start": 0,
+     "end": 46,
+     "person": "Gregg Barak",
+     "label": "Gregg",
+     "role": "interviewee",
+     "interview": "Gregg Barak",
+     "slug": "greggbarak",
+     "year": 2019,
+     "page_url": "https://www.criminologystories.com/greggbarak",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "claim": "A speaker suggests that caring deeply about one's work is essential for a deeply satisfying and successful career in criminology.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:richardrosenfeld:t0071",
+     "text": "I remember telling you this, and I've told other students, you really have to care about what you're doing.",
+     "start": 264,
+     "end": 371,
+     "person": "Richard Rosenfeld",
+     "label": "Richard",
+     "role": "interviewee",
+     "interview": "Richard Rosenfeld",
+     "slug": "richardrosenfeld",
+     "year": 2013,
+     "page_url": "https://www.criminologystories.com/richardrosenfeld",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "claim": "A speaker suggests that having a strong motivation and hard work is essential for success in criminology.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:charlesrtittle:t0135",
+     "text": "And with those kinds of things and motivation and hard work, what else do you need?",
+     "start": 1044,
+     "end": 1127,
+     "person": "Charles R. Tittle",
+     "label": "Charles",
+     "role": "interviewee",
+     "interview": "Charles R. Tittle",
+     "slug": "charlesrtittle",
+     "year": 2012,
+     "page_url": "https://www.criminologystories.com/charlesrtittle",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "claim": "A speaker suggests that having a career that is publicly relevant, interdisciplinary, and deals with problems is important for the success of criminology as a discipline.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:margaretazahn:t0064",
+     "text": "It's publicly relevant, it's interdisciplinary, and it deals with problems.",
+     "start": 612,
+     "end": 687,
+     "person": "Margaret A. Zahn",
+     "label": "Margaret",
+     "role": "interviewee",
+     "interview": "Margaret A. Zahn",
+     "slug": "margaretazahn",
+     "year": 2012,
+     "page_url": "https://www.criminologystories.com/margaretazahn",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "held": [],
+ "answered": "yes",
+ "check": "ran",
+ "coverage": {
+  "passages_read": 12,
+  "interviews_read": 11,
+  "words_read": 1123,
+  "shortened": 0,
+  "turns_matching": 2243,
+  "interviews_matching": 143,
+  "how": "keyword"
+ },
+ "search_words": {
+  "must": [],
+  "without": [],
+  "words": [
+   "suggest",
+   "success",
+   "criminology",
+   "career"
+  ],
+  "also": []
+ },
+ "model": "qwen3:14b",
+ "digest": "bdbd181c33f2",
+ "tokens_in": 2843,
+ "tokens_out": 269,
+ "seconds": {
+  "search": 0.02,
+  "answer": 4.59,
+  "wording check": 3.55,
+  "total": 8.17
+ },
+ "read": [
+  {
+   "turn_id": "ohcp:charlesrtittle:t0131",
+   "person": "Charles R. Tittle",
+   "label": "Charles",
+   "interview": "Charles R. Tittle",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:charlesrtittle:t0135",
+   "person": "Charles R. Tittle",
+   "label": "Charles",
+   "interview": "Charles R. Tittle",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:jackpgibbs:t0084",
+   "person": "Jack P. Gibbs",
+   "label": "Jack",
+   "interview": "Jack P. Gibbs",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:margaretazahn:t0064",
+   "person": "Margaret A. Zahn",
+   "label": "Margaret",
+   "interview": "Margaret A. Zahn",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:jmitchellmiller:t0042",
+   "person": "J. Mitchell Miller",
+   "label": "Mitchell",
+   "interview": "J. Mitchell Miller",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:merrymorash:t0026",
+   "person": "Merry Morash",
+   "label": "Merry",
+   "interview": "Merry Morash",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:shawnbushway:t0027",
+   "person": "Shawn Bushway",
+   "label": "Shawn",
+   "interview": "Shawn Bushway",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:janetlauritsen:t0094",
+   "person": "Janet Lauritsen",
+   "label": "Janet",
+   "interview": "Janet Lauritsen",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:greggbarak:t0060",
+   "person": "Gregg Barak",
+   "label": "Gregg",
+   "interview": "Gregg Barak",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:joanpetersilia:t0030",
+   "person": "Joan Petersilia",
+   "label": "Joan",
+   "interview": "Joan Petersilia",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:jamesinciardi:t0034",
+   "person": "James Inciardi",
+   "label": "James",
+   "interview": "James Inciardi",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:richardrosenfeld:t0071",
+   "person": "Richard Rosenfeld",
+   "label": "Richard",
+   "interview": "Richard Rosenfeld",
+   "whole": true,
+   "speaker_in_doubt": false
+  }
+ ],
+ "left_out": []
+}

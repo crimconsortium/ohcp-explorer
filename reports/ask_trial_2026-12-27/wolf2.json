@@ -1,0 +1,310 @@
+{
+ "id": "4fff393d8fbe",
+ "question": "What did Marvin Wolfgang say about the subculture of violence?",
+ "asked_at": "2026-12-27T18:28:50+00:00",
+ "collection": "ohcp",
+ "source_commit": "72f5b65d83ad7080e012f2e3fc302d48a18c701b",
+ "prompt": "ask-1",
+ "kind": "local",
+ "claims": [
+  {
+   "claim": "Marvin Wolfgang began to think about the subculture of violence after the end of his first book, Patterns in Criminal Homicide.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:francoferracuti:t0026",
+     "text": "At the same time, I was beginning to think about the *Subculture of Violence*, because at the end of my first book, *Patterns in Criminal Homicide*, which was only descriptive and not theoretical at all.",
+     "start": 204,
+     "end": 407,
+     "person": "Marvin Wolfgang",
+     "label": "Marvin",
+     "role": "panelist",
+     "interview": "Franco Ferracuti",
+     "slug": "francoferracuti",
+     "year": 1996,
+     "page_url": "https://www.criminologystories.com/francoferracuti",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Marvin Wolfgang believed that people who engage in physical violence and become criminals do so out of a system of values where the ready resort to use of violence and physical aggression is a common phenomenon.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:marvinwolfgang:t0012",
+     "text": "I came to believe that many of the people who engage in physical violence and that become criminals do so out of a system of values where the ready resort to use of violence and physical aggression is a common phenomenon.",
+     "start": 742,
+     "end": 963,
+     "person": "Marvin Wolfgang",
+     "label": "Marvin",
+     "role": "interviewee",
+     "interview": "Marvin Wolfgang",
+     "slug": "marvinwolfgang",
+     "year": 1997,
+     "page_url": "https://www.criminologystories.com/marvinwolfgang",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Marvin Wolfgang thought that violence becomes a way of life in which there's no sense of guilt about using physical violence.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:marvinwolfgang:t0012",
+     "text": "Violence becomes a way of life in which there's no sense of guilt about using physical violence.",
+     "start": 1357,
+     "end": 1453,
+     "person": "Marvin Wolfgang",
+     "label": "Marvin",
+     "role": "interviewee",
+     "interview": "Marvin Wolfgang",
+     "slug": "marvinwolfgang",
+     "year": 1997,
+     "page_url": "https://www.criminologystories.com/marvinwolfgang",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Marvin Wolfgang believed that children who grow up in environments where violence is common are more likely to engage in violence themselves.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:marvinwolfgang:t0012",
+     "text": "We grow up with it, the children as infants, and children are given physical discipline more than psychological deprivation of love or anything of that sort. The child sees the husband and wife, or the persons, for their biological reasons, who are being alive, see them fighting and domestic violence.",
+     "start": 965,
+     "end": 1267,
+     "person": "Marvin Wolfgang",
+     "label": "Marvin",
+     "role": "interviewee",
+     "interview": "Marvin Wolfgang",
+     "slug": "marvinwolfgang",
+     "year": 1997,
+     "page_url": "https://www.criminologystories.com/marvinwolfgang",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": [
+    "The claim uses 'common' (amount). The passage does not use that word.",
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  {
+   "claim": "Marvin Wolfgang believed that people from the subculture of violence often engage in aggression and get into arguments over trivial reasons.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:marvinwolfgang:t0012",
+     "text": "Moreover, they often, therefore, engage in aggression and get into arguments, which many people in the parent culture, in the middle-class culture, view as trivial reasons for getting into an argument.",
+     "start": 1455,
+     "end": 1656,
+     "person": "Marvin Wolfgang",
+     "label": "Marvin",
+     "role": "interviewee",
+     "interview": "Marvin Wolfgang",
+     "slug": "marvinwolfgang",
+     "year": 1997,
+     "page_url": "https://www.criminologystories.com/marvinwolfgang",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Marvin Wolfgang believed that the subculture of violence is a major topic in criminology.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:marvinwolfgang:t0012",
+     "text": "In addition to writing about that theoretically, I set out in the book, as you well know, to explore the development of criminology as well.",
+     "start": 1735,
+     "end": 1875,
+     "person": "Marvin Wolfgang",
+     "label": "Marvin",
+     "role": "interviewee",
+     "interview": "Marvin Wolfgang",
+     "slug": "marvinwolfgang",
+     "year": 1997,
+     "page_url": "https://www.criminologystories.com/marvinwolfgang",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": [
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  {
+   "claim": "Marvin Wolfgang believed that the subculture of violence is a system of values that leads to the ready resort to aggression and physical violence.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:marvinwolfgang:t0012",
+     "text": "I came to believe that many of the people who engage in physical violence and that become criminals do so out of a system of values where the ready resort to use of violence and physical aggression is a common phenomenon.",
+     "start": 742,
+     "end": 963,
+     "person": "Marvin Wolfgang",
+     "label": "Marvin",
+     "role": "interviewee",
+     "interview": "Marvin Wolfgang",
+     "slug": "marvinwolfgang",
+     "year": 1997,
+     "page_url": "https://www.criminologystories.com/marvinwolfgang",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": [
+    "The claim uses 'leads to' (cause). The passage does not use that word."
+   ]
+  },
+  {
+   "claim": "Marvin Wolfgang believed that the subculture of violence is a concept that he felt strongly about and that he considered to be one of his most important works.",
+   "evidence": [
+    {
+     "turn_id": "ohcp:marvinwolfgang:t0054",
+     "text": "To answer you more directly from my own point of view, I think *Subculture of Violence* is the one that I feel most strongly about.",
+     "start": 398,
+     "end": 529,
+     "person": "Marvin Wolfgang",
+     "label": "Marvin",
+     "role": "interviewee",
+     "interview": "Marvin Wolfgang",
+     "slug": "marvinwolfgang",
+     "year": 1997,
+     "page_url": "https://www.criminologystories.com/marvinwolfgang",
+     "speaker_in_doubt": false
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "held": [],
+ "answered": "yes",
+ "check": "ran",
+ "coverage": {
+  "passages_read": 12,
+  "interviews_read": 8,
+  "words_read": 2343,
+  "shortened": 1,
+  "turns_matching": 422,
+  "interviews_matching": 99,
+  "how": "keyword"
+ },
+ "search_words": {
+  "must": [],
+  "without": [],
+  "words": [
+   "marvin",
+   "wolfgang",
+   "subculture",
+   "violence"
+  ],
+  "also": []
+ },
+ "model": "qwen3:14b",
+ "digest": "bdbd181c33f2",
+ "tokens_in": 4975,
+ "tokens_out": 360,
+ "seconds": {
+  "search": 0.01,
+  "answer": 6.64,
+  "wording check": 1.92,
+  "total": 8.58
+ },
+ "read": [
+  {
+   "turn_id": "ohcp:francoferracuti:t0026",
+   "person": "Marvin Wolfgang",
+   "label": "Marvin",
+   "interview": "Franco Ferracuti",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:marvinwolfgang:t0054",
+   "person": "Marvin Wolfgang",
+   "label": "Marvin",
+   "interview": "Marvin Wolfgang",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:francoferracuti:t0054",
+   "person": "Marvin Wolfgang",
+   "label": "Marvin",
+   "interview": "Franco Ferracuti",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:francoferracuti:t0005",
+   "person": "Gerhard Mueller",
+   "label": "Gerhard",
+   "interview": "Franco Ferracuti",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:marvinwolfgang:t0012",
+   "person": "Marvin Wolfgang",
+   "label": "Marvin",
+   "interview": "Marvin Wolfgang",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:marvinwolfgang:t0052",
+   "person": "Marvin Wolfgang",
+   "label": "Marvin",
+   "interview": "Marvin Wolfgang",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:franklinzimring:t0008",
+   "person": "Franklin Zimring",
+   "label": "Franklin",
+   "interview": "Franklin Zimring",
+   "whole": false,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:terriemoffitt:t0048",
+   "person": "Terrie Moffitt",
+   "label": "Terrie",
+   "interview": "Terrie Moffitt",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:margaretazahn:t0024",
+   "person": "Margaret A. Zahn",
+   "label": "Margaret",
+   "interview": "Margaret A. Zahn",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:richardfelson:t0038",
+   "person": "Richard Felson",
+   "label": "Richard",
+   "interview": "Richard Felson",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:albertcohen:t0020",
+   "person": "Albert Cohen",
+   "label": "Albert",
+   "interview": "Albert Cohen",
+   "whole": true,
+   "speaker_in_doubt": false
+  },
+  {
+   "turn_id": "ohcp:robertcrutchfield:t0130",
+   "person": "Robert Crutchfield",
+   "label": "Robert",
+   "interview": "Robert Crutchfield",
+   "whole": true,
+   "speaker_in_doubt": false
+  }
+ ],
+ "left_out": []
+}

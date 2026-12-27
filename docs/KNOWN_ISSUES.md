@@ -10,7 +10,11 @@
 - **Sensitive material** is found by word patterns and will be incomplete.
 - **Search misses reworded ideas.** Keyword search missed 9 of the 44 drafted answers in its first ten results. Students' judgments will show how many other good passages it found instead.
 - **Search questions are the assistant's.** They are provisional until students judge them.
-- **The intended local AI is barely tested.** One question with qwen3:14b on the RTX computer took 47 seconds, ran fully on the graphics card, and gave six claims: three matched, two overstatements were flagged, and one small rewording was not (TESTING.md). Quality is not measured.
+- **Search buries a simple answer under one-word turns.** For "Where did Travis Hirschi go to school?", his turns "Yes?" and "Yes." ranked first because the speaker's name is searchable and very short turns score high. The answer, in his 1,729-word opening turn, was never read, so Ask said there was no answer. A fix needs Scott's go-ahead because it changes search results students are judging.
+- **Ask can be too cautious.** For Petersilia and policy it said no answer, though a relevant passage exists that search did not pass to it.
+- **Small rewordings get through.** Added words ("strong") and changed tense were not flagged. Clear overstatements were (TESTING.md).
+- **Answers are not repeatable.** The same question gave 6 claims, then 8, with fixed settings.
+- **Quality is not measured.** Six answered runs on the RTX computer are a trial, not an evaluation. Speed is 1.5 to 9 seconds per question once the model is loaded.
 - **The brief says Windows; the RTX computer runs Ubuntu 24.04.** The app works there (110 tests passed). `Start Explorer.cmd` is Windows only; on Ubuntu use the commands in the README. A Linux launcher is not built.
 - **A claim can be wrong without a note.** The rules look for certain words. They do not understand meaning. In the cloud trial, the small model called a book "a significant contribution". The quoted words do not say that, and neither check noticed.
 - **An AI can answer beside the point.** In a trial, a small model gave an unrelated claim to a question with no answer.
