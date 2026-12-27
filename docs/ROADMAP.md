@@ -9,7 +9,7 @@
 | 4 | Coding alone and as a class | Built (pilot); awaits student coding |
 | 5 | Evaluation by a different model | Built; awaits student judgments to settle which model is right |
 | 6 | Public beta site. **Hold before anything goes live** | Built and checked on Scott's computer; awaits his preview, a reporting address and approval to deploy |
-| 7 | Installer, guides, release. **Hold for final review** | Planned |
+| 7 | Launchers, guides, release candidate. **Hold for final review** | Release candidate 1.0.0rc1 committed; awaits Scott (RELEASE_CHECKLIST.md). No single-file installer |
 
 **If time or credits run short:** Phases 1 to 3 with a basic launcher, then solo coding, class coding, then 5, 6 and 7.
 

@@ -1,6 +1,6 @@
 # Handoff
 
-**Where things stand.** Phases 0 to 6 are built. Phase 6, the public beta site, exists only on Scott's RTX computer: nothing is deployed, no DNS is changed, and the repository is private. Phase 4 lacks only the optional REFI-QDA export. Phase 5's figures wait on student judgments. Four class assignments (`review-1`, `review-2`, `review-3`, `coding-1`) and a public-site exercise are ready; none holds up the build.
+**Where things stand.** Phases 0 to 7 are built; 1.0.0rc1 is the release candidate (RELEASE_CHECKLIST.md). Phase 6, the public beta site, exists only on Scott's RTX computer: nothing is deployed, no DNS is changed, and the repository is private. Phase 4 lacks only the optional REFI-QDA export. Phase 5's figures wait on student judgments. Four class assignments (`review-1`, `review-2`, `review-3`, `coding-1`) and a public-site exercise are ready; none holds up the build.
 
 **Standing rule:** make teaching materials at every step students can learn from, at the same time as the step (list in `docs/teaching/README.md`). **Standing rule:** design manual checking as work for graduate students. Make a packet, collect evidence of the work, and feed approved answers and student categories back into the tool. Scott approves; he does not do the checking.
 
@@ -19,7 +19,7 @@
 
 **Rules that are easy to break:** never edit source text; never report a local-model result that was not run on his computer; never estimate credits; keep the repository private until he approves.
 
-**Next.** On Scott's approval, deploy `data/ohcp/site` as a static site and only then, with separate approval, point `ohcp.crimconsortium.com` at it. Then Phase 7 (installer, guides, release), a HOLD for final review. When `review-3` and `coding-1` come back, rerun `explorer review report`.
+**Next.** On Scott's approval, deploy `data/ohcp/site` as a static site and only then, with separate approval, point `ohcp.crimconsortium.com` at it. Then work through RELEASE_CHECKLIST.md with Scott, one decision at a time. When `review-3` and `coding-1` come back, rerun `explorer review report`.
 
 **Public site:** `explorer site build` (needs Node for the search index; `--no-index` skips it), then `python3 -m http.server 8801 -d data/ohcp/site`. Wording lives in `collections/ohcp/site.toml`.
 

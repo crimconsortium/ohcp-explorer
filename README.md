@@ -20,14 +20,14 @@ This is an early build. The table says what exists, not what is planned.
 | Search with filters and surrounding turns | Working |
 | Exact-quote checker | Working |
 | Student packets for checking transcripts and search | Working, not yet tried by a student |
-| Asking questions, with an AI on your computer or one you connect | Working, not yet tested with the recommended model |
+| Asking questions, with an AI on your computer or one you connect | Working; tried with qwen3:14b on an RTX 5070 Ti |
 | Local app in your browser | Working |
 | Coding, alone or as a class | Pilot built: frozen codebooks, AI coding of every eligible turn with counts and denominators, student coding packets, agreement figures. Runs start on the command line; results, with the passages behind every count, are in the app |
-| Public website | Not built |
+| Public beta website | Built and checked on the RTX computer; not online until Scott approves |
 
 ## Try it
 
-You need Python 3.11 or later. **On Windows, open `Start Explorer.cmd`.** The first time, it sets everything up. An installer that needs nothing extra is planned.
+You need Python 3.11 or later. **On Windows, open `Start Explorer.cmd`; on Ubuntu or macOS, run `./"Start Explorer.sh"`.** The first time, it sets everything up. See the [user guide](docs/USER_GUIDE.md).
 
 Search works without an AI. To ask questions, install [Ollama](https://ollama.com/download) and run `ollama pull qwen3:14b`, which suits a graphics card with 16 GB of memory.
 
@@ -55,7 +55,7 @@ It starts with the [Oral History of Criminology Project](https://www.criminology
 
 ## Read next
 
-[Quality report](reports/QA_REPORT.md) · [Search test](reports/SEARCH_TEST.md) · [Class guide](docs/CLASS_GUIDE.md) · [Teaching materials](docs/teaching/README.md) · [Project](docs/PROJECT.md) · [Requirements](docs/REQUIREMENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Methodology](docs/METHODOLOGY.md) · [Testing](docs/TESTING.md) · [Decisions](docs/DECISIONS.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md) · [Reuse check](docs/REUSE.md) · [Budget](docs/BUDGET.md) · [Handoff](docs/HANDOFF.md) · [Changelog](CHANGELOG.md)
+[Quality report](reports/QA_REPORT.md) · [Search test](reports/SEARCH_TEST.md) · [User guide](docs/USER_GUIDE.md) · [Class guide](docs/CLASS_GUIDE.md) · [Teaching materials](docs/teaching/README.md) · [Project](docs/PROJECT.md) · [Requirements](docs/REQUIREMENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Methodology](docs/METHODOLOGY.md) · [Testing](docs/TESTING.md) · [Decisions](docs/DECISIONS.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md) · [Reuse check](docs/REUSE.md) · [Budget](docs/BUDGET.md) · [Handoff](docs/HANDOFF.md) · [Release checklist](docs/RELEASE_CHECKLIST.md) · [Changelog](CHANGELOG.md)
 
 ## Licenses
 

@@ -1,0 +1,25 @@
+# Release checklist (Phase 7, hold for Scott's final review)
+
+The release candidate is version 1.0.0rc1. It is committed to the private repository only. Nothing below is done without Scott's approval, one item at a time.
+
+## Checked by the assistant on Scott's RTX computer
+
+- [x] All automated tests pass (TESTING.md has the count and date).
+- [x] Works offline after setup: a test blocks the internet and search and the app still work (`tests/test_offline.py`).
+- [x] Nothing the user opens loads files from the internet.
+- [x] `Start Explorer.sh` set up a fresh copy from nothing and opened the app in 20 seconds.
+- [x] The public site builds only with an approved release filter, and held-back passages are not published.
+
+## Not checked
+
+- [ ] `Start Explorer.cmd` first-time setup on a Windows computer with nothing installed (tried only with setup already done).
+- [ ] macOS.
+- [ ] A single-file installer that needs no Python. Not built: it would take several days to make and test across systems. Python plus a launcher is the release.
+- [ ] Any student use of the packets (spring 2027).
+
+## Decisions for Scott, one at a time
+
+1. Approve the public site after previewing it, and give a reporting email address.
+2. Approve deploying the site (free static hosting) and, separately, pointing `ohcp.crimconsortium.com` at it.
+3. Approve making the repository public, and the licences in `LICENSE` and `DATA_LICENSE.md`.
+4. Approve tagging the release `v1.0.0` on GitHub.

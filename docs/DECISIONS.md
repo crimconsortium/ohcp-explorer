@@ -40,4 +40,5 @@
 | 36 | Held-back passages are replaced by a one-line note on the interview page and never reach the page code or the search index | Decision 30; tested | Made |
 | 37 | Links in transcript text are kept only if they are web or site links | Stops a transcript from becoming a script on the page; found by a test | Made |
 | 38 | Problem reports go by email until a project address is chosen; the site says reporting is not open yet | No address yet (decision 32) | Open: needs Scott |
-
+| 39 | No single-file installer for 1.0. Python plus a double-click launcher is the release | A bundled installer needs days of building and testing on each system; the launcher set up a fresh copy in 20 seconds | Made; revisit after the spring class |
+| 40 | Version 1.0.0rc1 is the release candidate; `v1.0.0` is tagged only on Scott's approval | Phase 7 is a hold for final review | Made |
