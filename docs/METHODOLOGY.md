@@ -12,6 +12,12 @@
 
 **Searching.** Search covers speaker turns by interviewees and panelists unless you ask for everyone. Words are matched by their stem, so "gangs" finds "gang". A phrase in quotation marks must appear. The interviewee's name and the question being answered also count, with the question given less weight. At most three results come from one interview unless you change it. Results are passages to read, never a count of how many people hold a view.
 
+**Speakers in doubt.** Some turns carry an interviewer's label but may be the interviewee's answer. The app's search shows them, marked "Speaker in doubt", because a wrong label would otherwise hide an answer. Ask does not use them as evidence. If one ranks as high as a passage the AI read, the answer lists it for you to read.
+
+**Asking.** Search picks up to 12 passages and 5,000 words, at most three from one interview. A turn over 600 words is read in part, and the page says so. The AI returns claims and the ID numbers of the sentences behind them. The software looks up those sentences and shows them. A claim is held back if it points to nothing, points to a passage the AI was not given, or contains a typed quotation. Interviewers' questions go along as background only. The AI's other comments are never shown.
+
+**Checking the wording of claims.** Plain rules look for words of proof, cause, amount or totality that the passage lacks, for doubts the claim drops, and for a named person who is not the speaker. A second AI pass compares each claim with its words. Both only ask you to look. Neither can clear a claim, and a claim with no note may still be wrong.
+
 **Exact quotes.** A quote is shown only if its words are in the turn it names. Two differences are allowed: spacing, and curly versus straight quotation marks. Capital letters, punctuation, dashes and formatting marks must match. The text shown is always copied from the source. A quote that fails is refused with a reason and is never repaired. This checks wording, not whether the quote supports a claim or whether the transcript is right.
 
 **Testing search.** An AI assistant wrote the questions from passages it read. Half were used to adjust keyword search and half were held back. Students judge the top results of both kinds of search without being told which found each one. See `reports/SEARCH_TEST.md`.

@@ -8,7 +8,8 @@ source repository (fixed version)
    -> qa         flags, never changes
    -> SQLite     one local database file
         -> search, exact quotes
-        -> ask, coding                    (Phases 3 and 4)
+        -> ask -> local app in the browser
+        -> coding                         (Phase 4)
         -> release filter -> public site  (Phase 6)
 ```
 
@@ -25,6 +26,9 @@ source repository (fixed version)
 | `search.py` | Keyword search, filters, surrounding turns |
 | `semantic.py` | Optional search by meaning, on this computer |
 | `quotes.py` | Show a quote only when it is exactly in the source |
+| `ask.py` | Choose passages, check the AI's reply, look up its evidence |
+| `models.py` | Talk to an AI on this computer, or to one the user connects |
+| `app.py`, `web/` | The local app. It answers only to this computer and loads nothing from outside |
 | `evaluate.py` | Compare searches; choose passages for students to judge |
 | `classwork.py` | Student packets, returned files, approved answers |
 | `report.py` | Write the inventory and reports |

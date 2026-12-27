@@ -17,16 +17,21 @@ This is an early build. The table says what exists, not what is planned.
 |---|---|
 | Transcript database with speakers, exact positions and stable IDs | Working |
 | Quality checks, file inventory and proposed release filter | Working, awaiting human review |
-| Search with filters and surrounding turns | Working from the command line |
+| Search with filters and surrounding turns | Working |
 | Exact-quote checker | Working |
 | Student packets for checking transcripts and search | Working, not yet tried by a student |
-| Asking questions | Not built |
+| Asking questions, with an AI on your computer or one you connect | Working, not yet tested with the recommended model |
+| Local app in your browser | Working |
 | Coding, alone or as a class | Not built |
 | Public website | Not built |
 
 ## Try it
 
-You need Python 3.11 or later. An installer that needs nothing extra is planned.
+You need Python 3.11 or later. **On Windows, open `Start Explorer.cmd`.** The first time, it sets everything up. An installer that needs nothing extra is planned.
+
+Search works without an AI. To ask questions, install [Ollama](https://ollama.com/download) and run `ollama pull qwen3:14b`, which suits a graphics card with 16 GB of memory.
+
+To use the command line instead:
 
 ```
 python -m venv .venv
@@ -37,6 +42,7 @@ explorer fetch                  downloads the transcripts at a fixed version
 explorer build                  builds the local database, in seconds
 explorer turn ohcp:marvinwolfgang:t0062
 explorer search "drug courts"    finds passages, best first
+explorer app                    opens the app in your browser
 explorer report                 writes the reports folder
 pytest
 ```

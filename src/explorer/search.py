@@ -22,6 +22,10 @@ class Filters:
     interviewer: str = ""
     year_from: int | None = None
     year_to: int | None = None
+    doubtful: bool = False                                  # also turns whose speaker is in doubt, whatever role the label gives them
+
+
+DOUBT = "SELECT turn_id FROM flag WHERE decision IS NULL AND ((priority=1 AND type LIKE 'label_%') OR type IN ('speaker_unresolved','speaker_uncertain'))"
 
 
 def build_index(db: sqlite3.Connection) -> None:
@@ -81,7 +85,7 @@ def allowed(db: sqlite3.Connection, f: Filters) -> tuple[str, list]:
         where.append(f"t.interview_id IN ({','.join('?' * len(ids))})")
         args += ids
     if f.roles:
-        where.append(f"v.role IN ({','.join('?' * len(f.roles))})")
+        where.append(f"(v.role IN ({','.join('?' * len(f.roles))}){f' OR t.id IN ({DOUBT})' if f.doubtful else ''})")
         args += f.roles
     if f.person:
         where.append("v.person LIKE ?")
@@ -101,10 +105,10 @@ BASE = "FROM turn t JOIN interview i ON i.id=t.interview_id JOIN turn_speaker v 
 
 def ranked(db: sqlite3.Connection, col: Collection, query: str, f: Filters, depth: int = 1000, weights=WEIGHTS) -> list[tuple[str, str]]:
     """Best first: (turn, interview). Not yet limited per interview."""
+    where, args = allowed(db, f)     # first, so a filter that names nothing is reported even when the query is empty
     expr = fts(understood(col, query))
     if not expr:
         return []
-    where, args = allowed(db, f)
     q = f"SELECT t.id, t.interview_id {BASE} JOIN turn_fts x ON x.rowid=t.rowid WHERE turn_fts MATCH ? AND {where} ORDER BY bm25(turn_fts,?,?,?), t.id LIMIT ?"
     return [tuple(r) for r in db.execute(q, [expr, *args, *weights, depth])]
 
@@ -125,7 +129,7 @@ def spread(rows: list[tuple[str, str]], limit: int, cap: int | None) -> list[str
 def card(db: sqlite3.Connection, turn_id: str) -> dict:
     r = db.execute(f"""SELECT t.id, t.text, t.ord, t.words, t.section, i.slug, i.name AS interview, i.page_url, i.source_path, r.video_url, r.year, r.interviewers,
         v.printed_label, v.person, v.role, v.reviewed {BASE} WHERE t.id=?""", (turn_id,)).fetchone()
-    doubt = db.execute("SELECT 1 FROM flag WHERE turn_id=? AND decision IS NULL AND ((priority=1 AND type LIKE 'label_%') OR type IN ('speaker_unresolved','speaker_uncertain'))", (turn_id,)).fetchone()
+    doubt = db.execute(f"SELECT 1 WHERE ? IN ({DOUBT})", (turn_id,)).fetchone()
     return dict(r) | {"speaker_in_doubt": bool(doubt)}
 
 

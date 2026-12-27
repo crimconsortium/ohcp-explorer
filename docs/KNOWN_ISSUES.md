@@ -10,4 +10,8 @@
 - **Sensitive material** is found by word patterns and will be incomplete.
 - **Search misses reworded ideas.** Keyword search missed 9 of the 44 drafted answers in its first ten results. Students' judgments will show how many other good passages it found instead.
 - **Search questions are the assistant's.** They are provisional until students judge them.
-- **Local AI is untested.** The connected Windows laptop has no Ollama. The computer with the RTX card is not connected.
+- **The intended local AI is untested.** The computer with the RTX card is not connected. Quality and speed with qwen3:14b are unknown.
+- **A claim can be wrong without a note.** The rules look for certain words. They do not understand meaning.
+- **An AI can answer beside the point.** In a trial, a small model gave an unrelated claim to a question with no answer.
+- **Ask depends on search.** If search misses a passage, the AI never sees it.
+- **Windows launcher.** `Start Explorer.cmd` needs Python installed first. A simpler installer is planned for Phase 7.

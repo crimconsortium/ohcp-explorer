@@ -18,6 +18,10 @@ Run `pytest`. The first run downloads the source.
 | Exact quotes | 200 real passages pass; the same passages with one word changed are refused |
 | Search | Filters, phrases, odd input, context order, and a limit per interview |
 | Question set | Every test question points to an interviewee's turn, and keyword search finds at least 33 of 44 |
+| Asking | With a pretend AI: false IDs, typed quotes, hidden instructions and broken replies never reach the screen; interviewer speech is never evidence |
+| Subculture of violence | Wolfgang's answer is evidence and credited to him; Adler's question is not used |
+| Wrong label | The answer printed under "Freda" appears in search as in doubt, and Ask lists it without using it |
+| Local app | Refuses other computers and other websites; no switch from local to outside AI; a key is never returned |
 | Label forms | Each printed style is read correctly, on made-up text |
 
 ## Results
@@ -33,4 +37,4 @@ Run `pytest`. The first run downloads the source.
 
 The search comparison, including search by meaning, ran in the cloud workspace and not on Scott's computers. Building the meaning index took 10 minutes there on two processors.
 
-Local AI (Ollama) tests: none run yet.
+**Local AI.** Nothing has been run on Scott's RTX computer, and qwen3:14b has not been run at all. In the cloud workspace only, a much smaller model (qwen3:1.7b, two processors, no graphics card) was used to try the connection. It credited Wolfgang's words to Gerhard Mueller, and the rules flagged that. It also gave an unrelated claim to a question the transcripts do not answer. This says nothing about the quality or speed of the intended model.

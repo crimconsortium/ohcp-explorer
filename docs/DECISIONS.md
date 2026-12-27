@@ -17,3 +17,6 @@
 | 13 | Agreed means at least two answers and at least two thirds alike | A simple rule students can check | Proposed |
 | 14 | At most three results from one interview | Long interviews would otherwise fill the page | Made |
 | 15 | Student judgments on search go in their own file and never change a transcript or release decision | They answer a different question | Made |
+| 16 | Search shows turns whose speaker is in doubt; Ask leaves them out and lists them | 15 turns with an interviewer's label, 1,875 words, were otherwise skipped without notice | Made |
+| 17 | Show none of the AI's own remarks beyond its claims | A trial model typed a quotation and an unsupported statement in them | Made |
+| 18 | Never switch between local and outside AI automatically | Text would leave the computer without consent | Made |

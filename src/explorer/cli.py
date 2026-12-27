@@ -36,6 +36,12 @@ def main(argv: list[str] | None = None) -> int:
     u.add_argument("id")
     u.add_argument("text")
     sub.add_parser("meaning", help="build the optional index for search by meaning")
+    o = sub.add_parser("app", help="open the app in your browser")
+    o.add_argument("--port", type=int, default=8765)
+    o.add_argument("--no-browser", action="store_true")
+    q = sub.add_parser("ask", help="answer a question with a model on this computer")
+    q.add_argument("question")
+    q.add_argument("--model", default="qwen3:14b")
     e = sub.add_parser("evaluate", help="compare searches on the test questions")
     e.add_argument("--make-review", metavar="NAME", help="choose passages for students to judge")
     k = sub.add_parser("class", help="student review packets").add_subparsers(dest="step", required=True)
@@ -70,14 +76,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Reports written to {col.reports}")
     elif a.cmd == "search":
         from .search import TESTIMONY, Filters, context, search
-        f = Filters(a.interview, () if a.everyone else TESTIMONY, a.person, a.interviewer, a.year_from, a.year_to)
+        f = Filters(a.interview, () if a.everyone else TESTIMONY, a.person, a.interviewer, a.year_from, a.year_to, True)
         try:
             d = search(B.connect(col), col, a.query, f, a.limit, a.per_interview or None, a.how)
         except ValueError as err:
             raise SystemExit(str(err))
         print(f"{d['matching_turns']} turns in {d['matching_interviews']} interviews match these words. Showing {len(d['results'])}. This is not a count of views.\n")
         for n, r in enumerate(d["results"], 1):
-            print(f"{n}. {r['person'] or r['printed_label']} ({r['role']}), {r['interview']} page, {r['id']}" + ("  [speaker in doubt]" if r["speaker_in_doubt"] else ""))
+            print(f"{n}. {r['printed_label'] if r['speaker_in_doubt'] else r['person'] or r['printed_label']} ({r['role']}), {r['interview']} page, {r['id']}" + ("  [speaker in doubt]" if r["speaker_in_doubt"] else ""))
             for x in context(B.connect(col), r["id"], a.context, a.context) if a.context else [r]:
                 print(f"   {'> ' if a.context and x['match'] else ''}{x['printed_label']}: {x['text']}")
             print()
@@ -89,6 +95,16 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "meaning":
         from .semantic import build_index
         print(f"Indexed {build_index(B.connect(col), col)} pieces of text on this computer.")
+    elif a.cmd == "app":
+        from .app import serve
+        serve(col, a.port, not a.no_browser)
+    elif a.cmd == "ask":
+        from .ask import ask
+        from .models import LocalModel, ModelError
+        try:
+            print(json.dumps(ask(B.connect(col), col, a.question, LocalModel(a.model)), indent=1, ensure_ascii=False))
+        except ModelError as err:
+            raise SystemExit(str(err))
     elif a.cmd == "evaluate":
         from . import evaluate as V
         db = B.connect(col)

@@ -40,6 +40,7 @@ recital_cues = ["professor", "received", "degree", "ph.d", "doctorate", "author"
 citation_cues = ["award", "citation", "recognition", "honor", "presented", "medal", "fellow", "contributions"]
 
 [search]
+examples = ["How did the subculture of violence idea begin?", "\"drug courts\" experiments", "Why should students interview people in jail?"]
 # Words that describe nearly everyone here, so they do not help a search.
 common_words = ["interviewee", "interviewees", "criminologist", "criminologists"]
 

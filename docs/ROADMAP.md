@@ -5,7 +5,7 @@
 | 0 | Reuse check | Done |
 | 1 | Audit, database, quality report | Built. Review moved to students, see CLASS_GUIDE.md |
 | 2 | Search, filters, quote checker, 44-question test set | Built. Students judge the search results, see CLASS_GUIDE.md |
-| 3 | Local app, asking questions, simple Windows launcher | Next |
+| 3 | Local app, asking questions, simple Windows launcher | Built. Not yet tested with the intended AI model on Scott's RTX computer |
 | 4 | Coding alone and as a class. **Hold before starting** | Planned |
 | 5 | Evaluation by a different model | Planned |
 | 6 | Public site. **Hold before anything goes live** | Planned |

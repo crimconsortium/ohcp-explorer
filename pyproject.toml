@@ -8,10 +8,10 @@ version = "0.1.0"
 description = "Local-first evidence search and coding for interview transcripts"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-dependencies = []
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "httpx>=0.27"]
 meaning = ["fastembed>=0.7", "numpy"]
 
 [project.scripts]
@@ -25,4 +25,4 @@ pythonpath = ["src"]
 testpaths = ["tests"]
 
 [tool.setuptools.package-data]
-explorer = ["*.sql", "templates/*.html"]
+explorer = ["*.sql", "templates/*.html", "web/*"]
