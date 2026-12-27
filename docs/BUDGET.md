@@ -9,7 +9,7 @@ Balances are entered only when Scott reads them from his usage page. Nothing her
 | 0 | $25 | Not yet reported | |
 | 1 | $125 | Not yet reported | |
 | 2 | $125 | 128,340 left (1,660 of 130,000 used) | Scott, usage page, 2026-12-27 |
-| 3 | $175 | | |
+| 3 | $175 | Before the RTX test: 2,142 used | Scott, 2026-12-27 |
 | 4 | $150 | | |
 | 5 | $75 | | |
 | 6 | $100 | | |

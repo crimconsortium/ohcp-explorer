@@ -36,7 +36,22 @@ Run `pytest`. The first run downloads the source.
 | 2026-12-27 | Same Windows laptop, Phase 2 | 73 passed; one search took 0.4 seconds from a cold start; `Class review.cmd` read both assignments (menu not run by hand) |
 | 2026-12-27 | Cloud workspace, Phase 3 | 110 passed; search, quote copying, a full question, the class screen and phone width checked in Chromium |
 | 2026-12-27 | Same Windows laptop, Phase 3 | 109 passed, before one test was added; `Start Explorer.cmd` opened the app in 2 seconds with setup already done. Its first-time setup has not been run from nothing |
+| 2026-12-27 | Scott's RTX computer: Ubuntu 24.04.4, AMD Ryzen 7 7700X, 30 GB memory, NVIDIA RTX 5070 Ti (16 GB, driver 580.196.07), Python 3.12.3, Ollama 0.32.5 | 110 passed in 37 seconds; fetch verified the source commit; build gave 144 interviews and 14,572 turns |
 
 The search comparison, including search by meaning, ran in the cloud workspace and not on Scott's computers. Building the meaning index took 10 minutes there on two processors.
 
-**Local AI.** Nothing has been run on Scott's RTX computer, and qwen3:14b has not been run at all. In the cloud workspace only, a much smaller model (qwen3:1.7b, two processors, no graphics card) was used to try the connection. It credited Wolfgang's words to Gerhard Mueller, and the rules flagged that. It also gave an unrelated claim to a question the transcripts do not answer. This says nothing about the quality or speed of the intended model.
+**Local AI.** First run of qwen3:14b, on Scott's RTX computer, 2026-12-27. While it answered, `ollama ps` showed `100% GPU`, so the November problem of running on the processor did not recur.
+
+Question: "What did Marvin Wolfgang say about the subculture of violence?" Command: `explorer ask "..." --model qwen3:14b`. Times: search 0.01 s, answer 45.16 s, wording check 1.53 s, total 46.71 s. The model read 12 passages (2,343 words, one shortened) from 8 interviews, out of 422 matching turns in 99 interviews; 4,975 tokens (word pieces) in, 263 out.
+
+It made six claims. Every quote was shown by the software from the source, all credited to Marvin Wolfgang, none to an interviewer. My own reading, to be checked by students:
+1. "Began to think about the subculture of violence after the end of his first book" (Ferracuti t0026). He says the end of the book, meaning its closing pages, prompted the idea. Slightly reworded; no note. Arguably a misreading.
+2. Values where violence is a ready resort (Wolfgang t0012). Matches.
+3. Violence as a way of life with no guilt (Wolfgang t0012). Matches.
+4. Children who grow up with violence are "more likely" to be violent (t0012). The passage does not say "more likely". Flagged by the wording check, correctly.
+5. The subculture of violence is "a major topic in criminology" (Ferracuti t0026). Not what the passage says. Flagged as too strong, correctly.
+6. The book he feels most strongly about (Wolfgang t0054). Matches.
+
+So three of six matched, two overstatements were caught, and one small rewording was not. One question says little about quality; a student judging packet is the way to measure it.
+
+Earlier, in the cloud workspace only, a much smaller model (qwen3:1.7b, no graphics card) credited Wolfgang's words to Gerhard Mueller, which the rules flagged, and gave an unrelated claim to an unanswerable question.

@@ -10,7 +10,7 @@ Condensed from the Master Build Prompt, version 3. If the two differ, the prompt
 | 4 | Always show the speaker. Interviewer speech is never credited to an interviewee. | `test_corpus.py`, `test_ask.py` | Working; 11 labels await review |
 | 5 | Three modes: Find evidence, Ask and summarize, Systematic analysis. Only the last reports frequencies, over every eligible unit. | `test_ask.py`; Phase 4 tests | First two working; Systematic analysis in Phase 4 |
 | 6 | Counts come from ordinary code, with denominators, and click through to evidence. | Phase 4 tests | Planned |
-| 7 | Basic, Local AI and Connected AI settings. Connected is opt-in with no hidden fallback. Response times are measured. | `test_ask.py`, `test_app.py` | Built. Local AI tried only with a very small model in the cloud. Connected AI tested only for its safeguards |
+| 7 | Basic, Local AI and Connected AI settings. Connected is opt-in with no hidden fallback. Response times are measured. | `test_ask.py`, `test_app.py` | Built. Local AI tried once with qwen3:14b on the RTX computer: 47 seconds. Connected AI tested only for its safeguards |
 | 8 | No accounts, subscriptions or tracking. Works offline once installed. | Phase 7 check | Planned |
 | 9 | Source version and stable IDs on everything. | `test_corpus.py` | Working |
 | 10 | AI coding is reviewable, reversible and versioned. Human decisions are never silently overwritten. | Phase 4 tests | Data model ready |
