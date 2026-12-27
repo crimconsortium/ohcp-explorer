@@ -1,10 +1,10 @@
 # Wording for the public beta site. Numbers in {braces} are filled in by `explorer site build` from the data.
 title = "OHCP Explorer"
-domain = "ohcp.crimconsortium.com"
+domain = "ohcpexplorer.crimconsortium.com"
 tagline = "Search the words of the people who built criminology."
 description = "A free beta search tool for the Oral History of Criminology Project: {interviews} recorded interviews with leading criminologists, searchable down to the exact words."
 # Where problem reports go. Empty: the report links explain that reporting opens at launch.
-report_email = ""
+report_email = "consortium@crimrxiv.com"
 search_placeholder = "Search, such as: drug courts, mentor, Wolfgang"
 source_link_text = "Original page on criminologystories.com"
 page_description = "Oral history interview with {people}, from the Oral History of Criminology Project."

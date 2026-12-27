@@ -72,8 +72,9 @@ TOGGLE = ('<button class="theme" type="button" data-theme-toggle aria-label="Swi
           '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button>')
 
 
-def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str = "", search: bool = False) -> str:
+def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str = "", search: bool = False, path: str | None = None) -> str:
     up = "../" * depth
+    url = f"https://{s['domain']}/{here if path is None else path}"
     nav = [("", "Search"), ("interviews/", "Interviews"), ("beta/", "About the beta"), ("help/", "Help improve it"), ("about/", "About")]
     links = "".join(f'<a href="{up}{h}"{" aria-current=\"page\"" if h == here else ""}>{esc(n)}</a>' for h, n in nav)
     family = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' for n, u in s.get("family", {}).items())
@@ -83,7 +84,7 @@ def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str =
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{full}</title><meta name="description" content="{esc(desc or s['description_text'])}">
-<meta property="og:title" content="{full}"><meta property="og:description" content="{esc(desc or s['description_text'])}"><meta property="og:type" content="website">
+<meta property="og:title" content="{full}"><meta property="og:description" content="{esc(desc or s['description_text'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}">
 <meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="{up}site.css"><script src="{up}theme.js"></script>{head_search}</head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -150,7 +151,7 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
         body = f'<article>{head}{"".join(parts)}</article>'
         d = out / "i" / iv["slug"]
         d.mkdir()
-        (d / "index.html").write_text(page(s | {"description_text": ""}, iv["name"], body, 2, desc=s["page_description"].format(people=", ".join(people) or iv["name"])), encoding="utf-8")
+        (d / "index.html").write_text(page(s | {"description_text": ""}, iv["name"], body, 2, desc=s["page_description"].format(people=", ".join(people) or iv["name"]), path=f"i/{iv['slug']}/"), encoding="utf-8")
         listing.append((iv, years, held_here))
     nums = {"interviews": len(interviews), "turns": f"{len(status):,}", "held": f"{counts['withhold']:,}", "noticed": f"{counts['notice']:,}", "words": f"{shown_words:,}",
             "commit_short": col.commit[:12], "source_url": f"https://github.com/{col.cfg['source']['repo']}/tree/{col.commit}",
@@ -175,6 +176,8 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
     shutil.copy(CSS.with_name("site-search.js"), out / "search.js")
     shutil.copy(CSS.with_name("site-theme.js"), out / "theme.js")
     shutil.copytree(CSS.with_name("fonts"), out / "fonts", dirs_exist_ok=True)
+    (out / "CNAME").write_text(s["domain"] + "\n", encoding="utf-8")
+    (out / ".nojekyll").write_text("", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: https://{s['domain']}/sitemap.xml\n", encoding="utf-8")
     urls = [""] + [f"{k}/" for k in pages] + [f"i/{iv['slug']}/" for iv, _, _ in listing]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

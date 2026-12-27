@@ -4,7 +4,7 @@
 
 **Two uses, equal weight.** One researcher alone; an instructor with student coders.
 
-**Two products.** A free local app. Later, a read-only public site for ohcp.crimconsortium.com with keyword search only, no chatbot.
+**Two products.** A free local app. Later, a read-only public site for ohcpexplorer.crimconsortium.com with keyword search only, no chatbot.
 
 **Who decides.** Scott Jacques is the product owner. Work stops for him at each hold: the quality report (Phase 1), the coding plan (before Phase 4), the public site (Phase 6) and the final review (Phase 7).
 
