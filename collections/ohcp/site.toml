@@ -65,7 +65,7 @@ The project was built for teaching. Students review passages in packets that ope
 
 ## Contribute
 
-The software will be open source. Until then, researchers and developers who would like to help can contact CrimConsortium.
+The software is open source. [See the code](https://github.com/crimconsortium/ohcp-explorer), [how to help](https://github.com/crimconsortium/ohcp-explorer/blob/main/CONTRIBUTING.md) and [who has helped so far](https://github.com/crimconsortium/ohcp-explorer/blob/main/CONTRIBUTORS.md). Finding a mistake counts, and you can be credited for it.
 """
 
 about_page = """

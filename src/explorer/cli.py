@@ -93,6 +93,13 @@ def main(argv: list[str] | None = None) -> int:
     x = sub.add_parser("site", help="the free public site").add_subparsers(dest="step", required=True)
     x = x.add_parser("build", help="build it in data/<collection>/site, after the release filter")
     x.add_argument("--no-index", action="store_true", help="skip the search index (Pagefind)")
+    x = sub.add_parser("credit", help="who improved the tool").add_subparsers(dest="step", required=True)
+    x.add_parser("publish", help="rewrite CONTRIBUTORS.md from the students' choices")
+    y = x.add_parser("add", help="credit someone by hand, for example for a report or an idea")
+    y.add_argument("--name", required=True)
+    y.add_argument("--did", required=True, help="what they did, in a few words")
+    y.add_argument("--link", default="", help="their own page")
+    y.add_argument("--where", default="", help="link to the change or report")
     x = sub.add_parser("follow", help="bring in transcripts changed on the official site, and publish them")
     x.add_argument("--check", action="store_true", help="only say what is different; change nothing")
     x.add_argument("--accept", action="append", default=[], metavar="PAGE", help="publish a held page after a person has looked at it; repeat for more")
@@ -225,6 +232,16 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Written to {K.write_results(db, col, a.run)}")
         else:
             print(f"Packets written to {K.make_packets(db, col, a.name, a.run, a.students, per_block=a.per_block, shared=a.shared, blocks=a.students)}")
+    elif a.cmd == "credit":
+        from . import credit
+        if a.step == "add":
+            credit.add(col, a.name, a.did, a.link, a.where)
+            print(f"{a.name} is in CONTRIBUTORS.md. Commit and push to publish.")
+        else:
+            r = credit.publish(col)
+            print(f"CONTRIBUTORS.md now names {r['people']}. Commit and push to publish.")
+            if r["waiting"]:
+                print(f"No choice recorded yet, so not named: {', '.join(r['waiting'])}. Fill in {credit.folder(col) / 'choices.csv'}")
     elif a.cmd == "site":
         from .site import build_site
         r = build_site(B.connect(col), col, index=not a.no_index)

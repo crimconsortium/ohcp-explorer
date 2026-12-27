@@ -1,0 +1,20 @@
+name: Suggest an idea
+description: A feature, a code, a category or a way to teach with it
+title: "Idea: "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would make this better?
+      description: Say who it helps and what they could do that they cannot do now.
+    validations: {required: true}
+  - type: textarea
+    id: example
+    attributes:
+      label: An example
+      description: A question, a passage or a class activity that shows it.
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: If this leads to an improvement, we add you to CONTRIBUTORS.md. Write the name to show, or "none". Your GitHub name is visible on this page either way.

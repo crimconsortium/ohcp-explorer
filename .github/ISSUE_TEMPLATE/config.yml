@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A wrong word or speaker in a transcript
+    url: https://github.com/crimconsortium/criminologystories/issues/new?template=transcript-correction.yml
+    about: Transcripts are corrected at the source. This tool follows within about a day.

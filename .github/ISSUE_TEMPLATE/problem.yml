@@ -1,0 +1,20 @@
+name: Report a problem
+description: Something in the tool or the website is broken, wrong or misleading
+title: "Problem: "
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw.
+    validations: {required: true}
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      description: The web address, the passage number such as danmears t0025, or the screen in the app.
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: If this leads to an improvement, we add you to CONTRIBUTORS.md. Write the name to show, or "none". Your GitHub name is visible on this page either way.

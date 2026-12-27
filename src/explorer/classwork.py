@@ -370,6 +370,8 @@ def report(db: sqlite3.Connection, col: Collection, name: str, folder: Path | No
              ", ".join(sorted(i for i, x in r["answers"].items() if x["task"] == task and n in x["kinds"])))
             for c, r in sorted(d["returns"].items()) if r["consent"] == "Yes" for (task, n), v in sorted(r["categories"].items())]
     write_csv(out / "student_categories.csv", ["adopt_as", "task", "name", "definition", "does_not_include", "proposed_by", "times_used", "items"], [("", *c) for c in cats])
+    write_csv(out / "answers_by_code.csv", ["code", "item_id"],      # private: lets approved work be credited later
+              [(v["coder"], r["id"]) for r in d["results"] for v in r["votes"]])
     agree = []
     used = {i["task"] for i in d["plan"]["items"].values()}
     for task, spec in TASKS.items():
@@ -468,6 +470,17 @@ def append_rows(path: Path, head: list[str], rows: list[tuple]) -> None:
 
 
 def adopt(db: sqlite3.Connection, col: Collection, name: str, by: str) -> dict:
+    """Record approved answers, then note privately whose work they rest on, so it can be credited."""
+    done = adopt_answers(db, col, name, by)
+    from .credit import record, rows
+    out = col.data / "class" / name
+    approved = {r["item_id"] for r in rows(out / "decisions.csv") if r["approve"].strip().lower() == "yes"}
+    cats = [(r["proposed_by"], r["adopt_as"].strip()) for r in rows(out / "student_categories.csv") if r["adopt_as"].strip()]
+    record(col, name, rows(out / "answers_by_code.csv"), approved, cats)
+    return done
+
+
+def adopt_answers(db: sqlite3.Connection, col: Collection, name: str, by: str) -> dict:
     """Record approved answers. The file only grows; the latest row for a turn wins and older ones stay as history."""
     if not by.strip():
         raise SystemExit("Give the name of the person approving, with --by.")

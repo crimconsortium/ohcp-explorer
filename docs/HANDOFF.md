@@ -1,11 +1,11 @@
 # Handoff
 
-**Where things stand.** Phases 0 to 7 are built; 1.0.0rc1 is the release candidate (RELEASE_CHECKLIST.md). Phase 6, the public beta site, is live at ohcpexplorer.crimconsortium.com from the public repository `crimconsortium/ohcp-explorer-site` (built pages only, decision 46); this source repository stays private. Phase 4 lacks only the optional REFI-QDA export. Phase 5's figures wait on student judgments. Four class assignments (`review-1`, `review-2`, `review-3`, `coding-1`) and a public-site exercise are ready; none holds up the build.
+**Where things stand.** Phases 0 to 7 are built; 1.0.0rc1 is the release candidate (RELEASE_CHECKLIST.md). Phase 6, the public beta site, is live at ohcpexplorer.crimconsortium.com from the public repository `crimconsortium/ohcp-explorer-site` (built pages only, decision 46); this source repository is public (decision 53). Phase 4 lacks only the optional REFI-QDA export. Phase 5's figures wait on student judgments. Four class assignments (`review-1`, `review-2`, `review-3`, `coding-1`) and a public-site exercise are ready; none holds up the build.
 
 **Standing rule:** make teaching materials at every step students can learn from, at the same time as the step (list in `docs/teaching/README.md`). **Standing rule:** design manual checking as work for graduate students. Make a packet, collect evidence of the work, and feed approved answers and student categories back into the tool. Scott approves; he does not do the checking.
 
 **Waiting on Scott**
-1. Making this repository public, and the licences (checklist item 3).
+1. Approval to tag the release `v1.0.0` (checklist item 4).
 2. Credit readings at each phase report.
 
 **Waiting on students:** returned files for `review-1`, `review-2`, `review-3` and `coding-1`. See `CLASS_GUIDE.md`.
@@ -16,7 +16,7 @@
 3. Update `release_filter.toml`; set `status` to approved only when he says so.
 4. Run `explorer build`, `explorer report` `explorer evaluate` and `pytest`.
 
-**Rules that are easy to break:** never edit source text; never report a local-model result that was not run on his computer; never estimate credits; keep the repository private until he approves.
+**Rules that are easy to break:** never edit source text; never report a local-model result that was not run on his computer; never estimate credits; never commit student codes, names or returned files.
 
 **Deploying a new build:** `explorer site build`, then copy `data/ohcp/site` into a clone of `crimconsortium/ohcp-explorer-site` (replace everything but `.git`), commit and push; GitHub Pages republishes.
 
@@ -27,6 +27,8 @@
 **Rebuild:** `explorer fetch`, `explorer build`, `pytest`. For search by meaning: `pip install -e ".[meaning]"`, `explorer meaning`, then `explorer evaluate`. If a parser change is intended, review it, then run `explorer build --write-index`.
 
 **Following the official transcripts:** criminologystories.com is the version of record. Scott's RTX computer checks it daily at 6:30 (systemd timer `ohcp-follow.timer`, folder `~/.local/share/ohcp-follow`, set up by `follow/install.sh`) and carries changes to the dataset repository, Explorer and the public site. `explorer follow --check` only reports; `explorer follow --accept PAGE` publishes a held page after a person has looked. Notices arrive as a GitHub issue. Always `git pull` before editing: the follower commits to `main`. Never edit `turn_index.csv`, `passage_changes.csv` or `versions.csv` by hand.
+
+**Credit:** `explorer class adopt` notes privately which codes worked on approved items; `explorer credit publish` names students who said yes; `explorer credit add` credits anyone else. See `docs/teaching/CREDIT_CHOICE.md`.
 
 **Coding:** `explorer code freeze`, `explorer code run`, `explorer code report`, `explorer code packets`. AI runs live in `data/ohcp/coding.sqlite3`; human decisions in `collections/ohcp/coding_decisions.csv`.
 

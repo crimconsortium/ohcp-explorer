@@ -80,7 +80,7 @@ Do not grade on matching the class. A student who disagrees may be right. The fi
 
 ## Privacy and permission
 
-- Student work is an education record in the United States (FERPA). The tool keeps returned files in `data/`, which is never sent to GitHub. Approved answers are stored without student codes.
+- Student work is an education record in the United States (FERPA). The tool keeps returned files in `data/`, which is never sent to GitHub. Approved answers are stored without student codes. A private file in `data/` notes which codes worked on them, so students who want public credit can have it: see [Credit for students](teaching/CREDIT_CHOICE.md).
 - If you plan to publish about the students' answers, ask your ethics board first. Using them to correct the tool is a different purpose, and your board decides whether it needs review.
 - Students who answer "No" to the last question still get credit. Their answers and categories stay out of the class results.
 
