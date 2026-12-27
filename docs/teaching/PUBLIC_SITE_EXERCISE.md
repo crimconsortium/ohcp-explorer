@@ -23,7 +23,7 @@ Reports become evidence in the next student packet (decision 32): other students
 
 ## Discussion questions
 
-- Why does the site hold some passages back? Who should decide when they are shown?
+- The site publishes every passage, as the original site does, because the narrators agreed to publication. A search box makes a passage about someone who was not interviewed far easier to find than it was in a long transcript. Does that change anything? Who should decide?
 - The search found a known answer for 32 of 44 test questions. What would you need to know before trusting that number?
 - What would make you trust a quote you found here enough to put it in a paper?
 

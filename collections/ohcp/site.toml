@@ -18,7 +18,7 @@ Every result is the speaker's own words, with a link to the full interview and i
 """
 
 beta = """
-**This is a beta.** We are releasing it early, on purpose, so you can use it now and help make it better. {held} of {turns} passages are held back until people review them. Starting in spring 2027, graduate students will check speaker names, sensitive passages, search results and AI answers. [What is limited, and how it will improve](beta/).
+**This is a beta.** We are releasing it early, on purpose, so you can use it now and help make it better. All {turns} passages are shown; {noticed} carry a note where the speaker's name or a word may be wrong. Starting in spring 2027, graduate students will check speaker names, search results and AI answers. [What is limited, and how it will improve](beta/).
 """
 
 beta_page = """
@@ -28,23 +28,22 @@ A tool like this gets better when people use it and tell us where it falls short
 
 ## What is limited
 
-1. **Some speaker names may be wrong.** Transcripts sometimes put an answer under the wrong name. Software found the likely cases; {held} passages are held back until people check them, and {noticed} more carry a note.
-2. **Sensitive passages were found by word patterns.** Patterns miss things. Passages they flagged as sensitive are held back for review. If you find something that should not be easy to find, please tell us.
-3. **Search matches words, not ideas.** It finds passages that use your words. Asked where someone went to school, it can miss "I did my undergraduate work at Utah", because "school" never appears. Try other words, or browse the interview.
-4. **Results are passages to read, not counts.** The search cannot tell you how common a view is among the interviewees.
-5. **No AI here.** This site has no chatbot. The AI features, answering questions with checked quotes and coding passages, run only on a researcher's own computer, and their results are not yet validated against careful human checking.
+1. **Some speaker names may be wrong.** Transcripts sometimes put an answer under the wrong name. Software found the likely cases, and {noticed} passages carry a note until people check them.
+2. **Search matches words, not ideas.** It finds passages that use your words. Asked where someone went to school, it can miss "I did my undergraduate work at Utah", because "school" never appears. Try other words, or browse the interview.
+3. **Results are passages to read, not counts.** The search cannot tell you how common a view is among the interviewees.
+4. **No AI here.** This site has no chatbot. The AI features, answering questions with checked quotes and coding passages, run only on a researcher's own computer, and their results are not yet validated against careful human checking.
 
 ## How it will improve
 
 | Who | What they will do | What it fixes |
 |---|---|---|
-| Graduate students in a Georgia State University methods course, spring 2027 | Check who is speaking, what the public site should show, and misheard names | Wrong names; what is held back |
+| Graduate students in a Georgia State University methods course, spring 2027 | Check who is speaking and misheard names | Wrong names and words |
 | Graduate students | Judge whether search results answer the question | Search quality |
 | Graduate students | Judge whether AI claims stay true to the quoted words | The checks on AI answers |
 | Graduate students | Code passages for schooling, mentors and career advice, and revise the codes | Counts that can be trusted |
 | You | Report a mistake on any passage | Everything above |
 
-Each review is checked before it changes anything. As reviews are approved, the number of passages held back goes down.
+Each review is checked before it changes anything. As reviews are approved, the notes come off.
 
 ## What we have measured so far
 
@@ -80,7 +79,7 @@ A transcript is what someone typed after listening. It can be wrong. Before quot
 
 Built by [CrimConsortium](https://www.crimconsortium.com) as a resource of the Oral History of Criminology Project. It has no accounts, no advertising and no tracking. Searching happens in your browser.
 
-Passages are held back or marked by an approved rule before anything is published: {held} held back, {noticed} with a note. The rule follows the [Oral History Association's principles](https://oralhistory.org/principles-and-best-practices-revised-2018/) of respect for narrators and care with sensitive material.
+Every passage is shown as published on the original site, where the narrators agreed to publication. {noticed} carry a note where the speaker's name or a word may be wrong.
 
 AI helped write this software, under human direction. No AI wrote or changed any transcript text shown here.
 """

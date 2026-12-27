@@ -57,3 +57,7 @@ report_notes = [
   "**Joint interview:** the Jonathan Simon and Malcolm Feeley pages carry one identical transcript. It is stored once with two interviewees. The published total of 1,239,960 words covers the interview pages, leaves out the two panels, and counts this transcript twice.",
   "**Martin Schwartz:** 42 of his labels are printed without a colon. A simple reader would credit those answers to the interviewer. They are read here as his.",
 ]
+
+[class]
+# Scott, 2026-12-27: every passage is published, so students are not asked what the site should show.
+review_tasks = ["speaker", "name"]

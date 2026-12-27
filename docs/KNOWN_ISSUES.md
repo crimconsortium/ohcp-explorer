@@ -7,7 +7,7 @@
 - **No video moments.** Timestamps mark mostly unintelligible words, so a turn cannot link to a moment.
 - **Three bonus recordings** have no transcript: Geis, Radzinowicz and Chesney-Lind.
 - **Recital and citation tags** are approximate. Only two award citations were found at the end of interviews; others may sit inside opening recitals.
-- **Sensitive material** is found by word patterns and will be incomplete.
+- **Word-pattern flags for sensitive material** (health, family, arrests, "off the record") remain in the quality report, but no longer affect what is published (decision 43).
 - **Search misses reworded ideas.** Keyword search missed 9 of the 44 drafted answers in its first ten results. Students' judgments will show how many other good passages it found instead.
 - **Search questions are the assistant's.** They are provisional until students judge them.
 - **Search misses answers in other words, and in very long turns.** "Where did Travis Hirschi go to school?" still misses his answer: it says "undergraduate work at the University of Utah", never "school", and sits in a 1,723-word turn, which keyword ranking scores low. One-word replies no longer outrank answers (fixed 2026-12-27). Search by meaning or by paragraph may help; both are to be tested against students' `review-2` judgments.

@@ -83,7 +83,7 @@ FLAGS_FOR = {"speaker": ("label_", "speaker_"), "content": ("sensitive_",), "nam
 
 # ---------- choosing the passages ----------
 
-def plan(db: sqlite3.Connection, name: str, blocks: int = 25, seed: int = 1) -> dict:
+def plan(db: sqlite3.Connection, name: str, blocks: int = 25, seed: int = 1, tasks=("speaker", "content", "name")) -> dict:
     """Shared items go to every student. Each student also gets two neighboring blocks, so neighbors overlap."""
     rng = random.Random(seed)
     flags = db.execute("SELECT turn_id, type, priority, detail FROM flag ORDER BY priority, type, turn_id").fetchall()
@@ -102,7 +102,8 @@ def plan(db: sqlite3.Connection, name: str, blocks: int = 25, seed: int = 1) -> 
 
     is_label = lambda r: r["type"].startswith(FLAGS_FOR["speaker"]) and r["type"] != "speaker_uncertain"
     shared += once([r for r in flags if is_label(r) and r["priority"] <= 2], "speaker", "flagged")
-    shared += once([r for r in flags if r["type"].startswith("sensitive_") and r["priority"] <= 2], "content", "flagged")
+    if "content" in tasks:      # a collection that publishes everything leaves this question out
+        shared += once([r for r in flags if r["type"].startswith("sensitive_") and r["priority"] <= 2], "content", "flagged")
     labels = once([r for r in flags if is_label(r) and r["priority"] == 3], "speaker", "repeated")
     names, guesses = [], set()
     for r in flags:
@@ -117,7 +118,7 @@ def plan(db: sqlite3.Connection, name: str, blocks: int = 25, seed: int = 1) -> 
     flagged = {r["turn_id"] for r in flags if r["priority"] <= 2}
     plain = [r[0] for r in db.execute("""SELECT t.id FROM turn t JOIN speaker s ON s.id=t.speaker_id
         WHERE s.role='interviewee' AND t.words BETWEEN 40 AND 250 AND t.section='talk' ORDER BY t.id""") if r[0] not in flagged]
-    rand = [item("content", t, "random") for t in rng.sample(plain, min(3 * blocks, len(plain)))]
+    rand = [item("content", t, "random") for t in rng.sample(plain, min(3 * blocks, len(plain)))] if "content" in tasks else []
     rng.shuffle(labels)
     rng.shuffle(names)
     own = [names[2 * b:2 * b + 2] + labels[b:b + 1] + rand[3 * b:3 * b + 3] for b in range(blocks)]
@@ -229,7 +230,7 @@ def make(db: sqlite3.Connection, col: Collection, name: str, students: int = 25)
     path = plan_path(col, name)
     if not path.exists():   # an assignment is fixed once made, so late packets still match early ones
         path.parent.mkdir(exist_ok=True)
-        path.write_text(json.dumps(plan(db, name), indent=1), encoding="utf-8", newline="\n")
+        path.write_text(json.dumps(plan(db, name, tasks=col.cfg.get("class", {}).get("review_tasks", ("speaker", "content", "name"))), indent=1), encoding="utf-8", newline="\n")
     a = load_plan(col, name)
     if not 1 <= students <= len(a["blocks"]):
         raise SystemExit(f"This assignment has packets for 1 to {len(a['blocks'])} students.")

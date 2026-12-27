@@ -1,6 +1,6 @@
 """The free public site: static pages, passage search in the browser (a Pagefind index ranked by our own script), no AI and no server.
 
-The approved release filter runs first. Held-back passages never reach a page, an index or a download.
+The approved release filter runs first. Any passage it holds back never reaches a page, an index or a download.
 All wording specific to a collection comes from its site.toml.
 """
 from __future__ import annotations
@@ -19,7 +19,9 @@ from urllib.parse import quote
 from .config import Collection
 from .release import decisions, load_filter, require_approval
 
-NOTES = {"label_repeated": "The speaker's name on this passage may be wrong. People are checking it.",
+DOUBT = "The speaker's name on this passage may be wrong. People are checking it."
+NOTES = {"label_role_clash": DOUBT, "label_swap": DOUBT, "speaker_uncertain": DOUBT, "speaker_unresolved": DOUBT,
+         "label_repeated": "The speaker's name on this passage may be wrong. People are checking it.",
          "label_self_name": "The speaker's name on this passage may be wrong. People are checking it.",
          "label_self_address": "The speaker's name on this passage may be wrong. People are checking it.",
          "name_variant": "A name in this passage may be spelled differently elsewhere.",

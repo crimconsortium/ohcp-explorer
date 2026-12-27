@@ -9,20 +9,19 @@ Students need only a web browser. They do not install anything, create accounts 
 | Part | Passages | What it improves |
 |---|---|---|
 | Who is speaking? | 21 | Wrong names on answers |
-| Should the public site show this? | 45 | What the public site holds back |
-| Is this the same name? | 6 or 8 | Searching for misheard names |
+| Is this the same name? | 8 | Searching for misheard names |
 | Your categories | As needed | The categories offered next time |
 | Four short questions | 4 | The software's rules, and your view of their thinking |
 
-Everyone checks the same 62 passages, so you can compare the whole class. Each student also gets 10 or 12 more, shared with neighboring codes. Any class size up to 25 works.
+Everyone checks the same 23 passages, so you can compare the whole class. Each student also gets 6 more, shared with neighboring codes. (There is no question about what the public site should show: every passage is published, as decided on 2026-12-27.) Any class size up to 25 works.
 
-Set aside two to three hours. That is an estimate; nobody has timed it yet. Try packet C01 yourself first.
+Set aside about an hour and a half. That is an estimate; nobody has timed it yet. Try packet C01 yourself first.
 
 ## Two assignments
 
 | Name | Students | Improves |
 |---|---|---|
-| `review-1` | Check speakers, sensitive passages and names | The transcripts and the public site |
+| `review-1` | Check speakers and names | The transcripts and the notes on the public site |
 | `review-2` | Judge whether passages answer a question | Search |
 
 The table above and the text below describe `review-1`. For `review-2`, see "The search assignment" at the end. They can be given in either order.

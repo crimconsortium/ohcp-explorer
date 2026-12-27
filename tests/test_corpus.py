@@ -1,6 +1,7 @@
 """Promises made about the real transcripts."""
 import csv
 import re
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -86,7 +87,11 @@ def test_interviewer_words_are_never_an_interviewees(db):
 def test_public_export_is_blocked_until_approved(db, col):
     rules = load_filter(col)
     d = decisions(db, rules)
-    assert d["ohcp:juliusdebro:t0039"] == d["ohcp:juliusdebro:t0038"] == d["ohcp:marvinwolfgang:t0062"] == "withhold"
+    assert "withhold" not in d.values()                                  # Scott, 2026-12-27: don't censor the data
+    assert d["ohcp:juliusdebro:t0038"] == "publish" and d["ohcp:marvinwolfgang:t0062"] == "notice"
+    strict = tomllib.loads((Path(__file__).parent / "fixtures" / "release_filter_strict.toml").read_text(encoding="utf-8"))
+    s = decisions(db, strict)
+    assert s["ohcp:juliusdebro:t0039"] == s["ohcp:juliusdebro:t0038"] == s["ohcp:marvinwolfgang:t0062"] == "withhold"
     if rules["status"] == "proposed":
         with pytest.raises(SystemExit):
             require_approval(rules)

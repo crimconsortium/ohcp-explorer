@@ -36,8 +36,17 @@ def test_nothing_is_built_without_approval(lab):
     assert not (c.data / "site").exists()
 
 
+def test_everything_is_published_with_notes_where_in_doubt(lab):
+    c, db = lab
+    r = build_site(db, c, index=False)
+    assert r["held_back"] == 0 and r["with_note"] > 0
+    page = (c.data / "site" / "i" / "marvinwolfgang" / "index.html").read_text(encoding="utf-8")
+    assert "may be wrong" in page and "held back" not in page
+
+
 def test_held_back_passages_reach_no_page_and_no_search_record(lab):
     c, db = lab
+    shutil.copy(Path(__file__).parent / "fixtures" / "release_filter_strict.toml", c.dir / "release_filter.toml")
     r = build_site(db, c, index=False)
     status = decisions(db, load_filter(c))
     held = [t for t, v in status.items() if v == "withhold"]
@@ -56,7 +65,7 @@ def test_held_back_passages_reach_no_page_and_no_search_record(lab):
     shown = db.execute("SELECT text FROM turn WHERE id='ohcp:marvinwolfgang:t0012'").fetchone()[0]
     assert "ready resort to use of violence" in shown and "ready resort to use of violence" in pages
     home = (c.data / "site" / "index.html").read_text(encoding="utf-8")
-    assert f"{len(held)} of" in home and "beta" in home.lower()
+    assert "beta" in home.lower() and "One passage is held back" in pages
     for name in ("index.html", "beta/index.html", "help/index.html", "about/index.html"):
         text = (c.data / "site" / name).read_text(encoding="utf-8")
         assert "](" not in text, name                       # every written link became a real link

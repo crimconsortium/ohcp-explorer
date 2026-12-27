@@ -26,6 +26,9 @@ def lab(col):
     tmp_path.mkdir(parents=True)
     source = c.source
     c.dir = Path(shutil.copytree(col.dir, tmp_path / "ohcp"))
+    fixtures = Path(__file__).parent / "fixtures"
+    shutil.copy(fixtures / "review-1_with_content.json", c.dir / "assignments" / "review-1.json")   # includes the "should the site show this?" question
+    shutil.copy(fixtures / "release_filter_strict.toml", c.dir / "release_filter.toml")            # a rule that holds passages back
     for f in ("class_decisions.csv", "categories.csv", "relevance.csv"):
         (c.dir / f).unlink(missing_ok=True)
     c.data = tmp_path / "data"

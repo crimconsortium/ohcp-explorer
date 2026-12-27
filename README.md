@@ -74,4 +74,4 @@ explorer site build
 python3 -m http.server 8801 -d data/ohcp/site
 ```
 
-Then open http://127.0.0.1:8801. Passages the release filter holds back are not published. Nothing is deployed without approval.
+Then open http://127.0.0.1:8801. Every passage is published; passages whose speaker or wording is in doubt carry a note. Nothing is deployed without approval.

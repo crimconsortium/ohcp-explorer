@@ -1,19 +1,16 @@
-# What the public site may show. Approved by Scott for the beta: flagged and speaker-in-doubt passages are held back until people review them.
+# What the public site may show. Scott, 2026-12-27: don't censor the data, keep it simple. Every passage is shown; passages whose speaker
+# or wording is in doubt carry a short note. The interviews are already published with the narrators' agreement.
 # It applies before any page, search index or download is built.
 status = "approved"
 approved_by = "Scott Jacques"
 approved_on = "2026-12-27"
 
 # Order matters: withhold beats notice, notice beats publish.
-withhold = ["sensitive_off_record", "sensitive_health", "sensitive_family", "sensitive_third_party", "sensitive_own_offending",
-            "label_role_clash", "label_swap", "speaker_uncertain", "speaker_unresolved"]
-withhold_priority_1 = ["label_repeated"]
-notice = ["label_repeated", "name_variant", "likely_mishearing", "label_self_name", "label_self_address"]
+withhold = []
+withhold_priority_1 = []
+notice = ["label_repeated", "label_role_clash", "label_swap", "speaker_uncertain", "speaker_unresolved",
+          "label_self_name", "label_self_address", "name_variant", "likely_mishearing"]
 
 # Decisions on single turns override the rules above.
-extra_withhold = [
-  "ohcp:juliusdebro:t0038",      # the remark the interviewer says may need editing out
-  "ohcp:michaellbenson:t0075",   # may mix two speakers
-  "ohcp:johnconley:t0098",       # probably the interviewee, labeled as the interviewer
-]
+extra_withhold = []
 cleared = []

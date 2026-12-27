@@ -1,0 +1,18 @@
+# Test fixture: the stricter beta rule used before 2026-12-27, kept to test that held-back passages stay out.
+status = "approved"
+approved_by = "Scott Jacques"
+approved_on = "2026-12-27"
+
+# Order matters: withhold beats notice, notice beats publish.
+withhold = ["sensitive_off_record", "sensitive_health", "sensitive_family", "sensitive_third_party", "sensitive_own_offending",
+            "label_role_clash", "label_swap", "speaker_uncertain", "speaker_unresolved"]
+withhold_priority_1 = ["label_repeated"]
+notice = ["label_repeated", "name_variant", "likely_mishearing", "label_self_name", "label_self_address"]
+
+# Decisions on single turns override the rules above.
+extra_withhold = [
+  "ohcp:juliusdebro:t0038",      # the remark the interviewer says may need editing out
+  "ohcp:michaellbenson:t0075",   # may mix two speakers
+  "ohcp:johnconley:t0098",       # probably the interviewee, labeled as the interviewer
+]
+cleared = []
