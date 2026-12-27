@@ -1,0 +1,53 @@
+# OHCP Explorer (working name)
+
+Ask questions of interview transcripts and see the exact words, and who said them, behind every claim. Then code the transcripts, with or without AI, and get counts you can check.
+
+It runs on your own computer. There are no accounts, subscriptions or tracking, and nothing you do is sent anywhere unless you turn on a connected AI yourself.
+
+## Two ways to use it
+
+- **Working on my own.** Search, ask, code and count by yourself.
+- **Running a class or team.** Send coding packets to students as files, collect the files they return, compare their coding, and settle disagreements. No server and no student accounts.
+
+## What works today
+
+This is an early build. The table says what exists, not what is planned.
+
+| Part | Status |
+|---|---|
+| Transcript database with speakers, exact positions and stable IDs | Working |
+| Quality checks, file inventory and proposed release filter | Working, awaiting human review |
+| Search | Not built |
+| Asking questions | Not built |
+| Coding, alone or as a class | Not built |
+| Public website | Not built |
+
+## Try it
+
+You need Python 3.11 or later. An installer that needs nothing extra is planned.
+
+```
+python -m venv .venv
+.venv\Scripts\activate          (Windows)
+source .venv/bin/activate       (macOS or Linux)
+pip install -e ".[dev]"
+explorer fetch                  downloads the transcripts at a fixed version
+explorer build                  builds the local database, in seconds
+explorer turn ohcp:marvinwolfgang:t0062
+explorer report                 writes the reports folder
+pytest
+```
+
+## The first collection
+
+It starts with the [Oral History of Criminology Project](https://www.criminologystories.com). Everything specific to that collection sits in `collections/ohcp/`, so another collection needs a new folder, not new code.
+
+## Read next
+
+[Quality report](reports/QA_REPORT.md) · [Project](docs/PROJECT.md) · [Requirements](docs/REQUIREMENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Methodology](docs/METHODOLOGY.md) · [Testing](docs/TESTING.md) · [Decisions](docs/DECISIONS.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md) · [Reuse check](docs/REUSE.md) · [Budget](docs/BUDGET.md) · [Handoff](docs/HANDOFF.md) · [Changelog](CHANGELOG.md)
+
+## Licenses
+
+Code: [MIT](LICENSE). Transcripts and material derived from them: [CC BY-NC-SA 4.0](DATA_LICENSE.md).
+
+This software was built with AI assistance under human direction.

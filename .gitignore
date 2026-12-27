@@ -1,0 +1,17 @@
+.env
+.env.*
+# Built or downloaded data (rebuild with: explorer build)
+data/
+*.db
+*.sqlite3
+# Coder name keys must never leave the lead researcher's computer
+*coder_key*
+*coder-key*
+coder_names*
+private/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+dist/
+*.egg-info/
