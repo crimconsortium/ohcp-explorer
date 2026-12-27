@@ -1,6 +1,6 @@
 # Handoff
 
-**Where things stand.** Phases 0 to 7 are built; 1.0.0rc1 is the release candidate (RELEASE_CHECKLIST.md). Phase 6, the public beta site, exists only on Scott's RTX computer: it is deployed at ohcpexplorer.crimconsortium.com from the public repository `crimconsortium/ohcp-explorer-site` (built pages only, decision 46); this source repository stays private. Phase 4 lacks only the optional REFI-QDA export. Phase 5's figures wait on student judgments. Four class assignments (`review-1`, `review-2`, `review-3`, `coding-1`) and a public-site exercise are ready; none holds up the build.
+**Where things stand.** Phases 0 to 7 are built; 1.0.0rc1 is the release candidate (RELEASE_CHECKLIST.md). Phase 6, the public beta site, is live at ohcpexplorer.crimconsortium.com from the public repository `crimconsortium/ohcp-explorer-site` (built pages only, decision 46); this source repository stays private. Phase 4 lacks only the optional REFI-QDA export. Phase 5's figures wait on student judgments. Four class assignments (`review-1`, `review-2`, `review-3`, `coding-1`) and a public-site exercise are ready; none holds up the build.
 
 **Standing rule:** make teaching materials at every step students can learn from, at the same time as the step (list in `docs/teaching/README.md`). **Standing rule:** design manual checking as work for graduate students. Make a packet, collect evidence of the work, and feed approved answers and student categories back into the tool. Scott approves; he does not do the checking.
 
