@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Public site: the message during a search reads "Searching..." instead of "Searching."
+
 ## 1.1.0 (2026-12-27)
 - Public site: a word found in no passage is now reported as not found; before, the search quietly used a shorter word ("bitcoin" found "bit").
 - Public site: Pagefind updated from 1.3.0 to 1.6.0. Before, a search on a freshly opened page could miss passages ("schools" missed "school"). Very short words no longer match the start of longer ones ("go", "good").
