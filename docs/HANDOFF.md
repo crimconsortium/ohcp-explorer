@@ -5,8 +5,8 @@
 **Standing rule:** make teaching materials at every step students can learn from, at the same time as the step (list in `docs/teaching/README.md`). **Standing rule:** design manual checking as work for graduate students. Make a packet, collect evidence of the work, and feed approved answers and student categories back into the tool. Scott approves; he does not do the checking.
 
 **Waiting on Scott**
-1. Preview the site locally (README, "Public site") and approve or not.
-2. A project email address for problem reports (decision 38).
+1. A project email address for problem reports (decision 38).
+2. Approval to deploy the site (the preview was approved 2026-12-27, decision 44).
 3. Credit readings at each phase report.
 
 **Waiting on students:** returned files for `review-1`, `review-2`, `review-3` and `coding-1`. See `CLASS_GUIDE.md`.

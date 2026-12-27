@@ -19,7 +19,7 @@ The release candidate is version 1.0.0rc1. It is committed to the private reposi
 
 ## Decisions for Scott, one at a time
 
-1. Approve the public site after previewing it, and give a reporting email address.
+1. ~~Approve the public site after previewing it~~ (approved 2026-12-27, decision 44), and give a reporting email address.
 2. Approve deploying the site (free static hosting) and, separately, pointing `ohcp.crimconsortium.com` at it.
 3. Approve making the repository public, and the licences in `LICENSE` and `DATA_LICENSE.md`.
 4. Approve tagging the release `v1.0.0` on GitHub.
