@@ -10,7 +10,7 @@
 - **Sensitive material** is found by word patterns and will be incomplete.
 - **Search misses reworded ideas.** Keyword search missed 9 of the 44 drafted answers in its first ten results. Students' judgments will show how many other good passages it found instead.
 - **Search questions are the assistant's.** They are provisional until students judge them.
-- **Search buries a simple answer under one-word turns.** For "Where did Travis Hirschi go to school?", his turns "Yes?" and "Yes." ranked first because the speaker's name is searchable and very short turns score high. The answer, in his 1,729-word opening turn, was never read, so Ask said there was no answer. A fix needs Scott's go-ahead because it changes search results students are judging.
+- **Search misses answers in other words, and in very long turns.** "Where did Travis Hirschi go to school?" still misses his answer: it says "undergraduate work at the University of Utah", never "school", and sits in a 1,723-word turn, which keyword ranking scores low. One-word replies no longer outrank answers (fixed 2026-12-27). Search by meaning or by paragraph may help; both are to be tested against students' `review-2` judgments.
 - **Ask can be too cautious.** For Petersilia and policy it said no answer, though a relevant passage exists that search did not pass to it.
 - **Answers beside the point.** Asked about online harassment, Ask gave 8 claims mostly about news media or harassment in general. Each quote was real; the answer did not address the question.
 - **Small rewordings get through.** Added words ("strong") and changed tense were not flagged. Clear overstatements were (TESTING.md).

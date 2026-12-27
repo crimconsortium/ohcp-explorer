@@ -4,6 +4,17 @@ Written by `explorer evaluate`. Source version `72f5b65d83ad`.
 
 **Provisional.** An AI assistant wrote the 44 questions after reading one passage for each. Students have not checked them yet.
 
+## Ranking change, 2026-12-27
+
+Very short turns now score lower, so a reply like "Yes." cannot outrank an answer just because the speaker's name matches. Keyword search, measured on the RTX computer:
+
+| Questions | Before: found in first ten | Before: MRR | After: found in first ten | After: MRR |
+|---|---|---|---|---|
+| Held back for testing (22) | 17 | 0.57 | 18 | 0.61 |
+| Used while adjusting (22) | 18 | 0.50 | 18 | 0.53 |
+
+Also tried and not adopted: a list of related words (school, university, college), which lowered the held-back score; ranking by paragraph, which found Hirschi's answer but lowered both scores; and combining the two rankings. The tables below are from before the change and include search by meaning, which was measured in the cloud workspace.
+
 ## Results against the drafted answers
 
 | Questions | Search | Number | Found in first ten | Ranked first | Recall@10 | MRR |

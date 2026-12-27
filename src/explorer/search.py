@@ -11,6 +11,7 @@ STOP = set("""a about after all also am an and any are as at be because been bef
 i if in into is it its just like me more most my no not of on one or our out over say said says she should so some speak talk tell than that the their them then there these they this those
 through to too up us was we were what when where which who whom whose why will with would you your anyone anybody someone""".split())
 WEIGHTS = (1.0, 1.5, 0.3)   # the turn's words, whose interview it is, the question being answered
+# Turns under 35 words get a weaker score, so a reply like "Yes." cannot outrank an answer just because the speaker's name matches.
 TESTIMONY = ("interviewee", "panelist")
 
 
@@ -109,7 +110,7 @@ def ranked(db: sqlite3.Connection, col: Collection, query: str, f: Filters, dept
     expr = fts(understood(col, query))
     if not expr:
         return []
-    q = f"SELECT t.id, t.interview_id {BASE} JOIN turn_fts x ON x.rowid=t.rowid WHERE turn_fts MATCH ? AND {where} ORDER BY bm25(turn_fts,?,?,?), t.id LIMIT ?"
+    q = f"SELECT t.id, t.interview_id {BASE} JOIN turn_fts x ON x.rowid=t.rowid WHERE turn_fts MATCH ? AND {where} ORDER BY bm25(turn_fts,?,?,?) * min(1.0, (t.words + 5) / 40.0), t.id LIMIT ?"
     return [tuple(r) for r in db.execute(q, [expr, *args, *weights, depth])]
 
 

@@ -6,7 +6,7 @@
 | 2 | The turn is the unit for search and coding | It keeps the speaker attached | Made |
 | 3 | Store the Simon and Feeley transcript once | The text is identical | Made |
 | 4 | Read damaged labels when the name is already used on the page | Otherwise answers go to the wrong person | Made |
-| 5 | Withhold sensitive and doubtful turns from the public site by default | A 30-minute review cannot cover 1.24 million words | Awaiting Scott |
+| 5 | Withhold sensitive and doubtful turns from the public site by default | A 30-minute review cannot cover 1.24 million words | Made: approved by Scott for the beta, 2026-12-27 (62 turns held back) |
 | 6 | Speaker rules in `speakers.toml` | Nicknames, spelling differences and unlisted interviewers | Awaiting Scott |
 | 7 | Keyword search is the default. Search by meaning is an optional extra | On the 22 held-back questions, keyword found 17 answers, meaning 13, both together 15. See `reports/SEARCH_TEST.md` | Made; revisit after students judge `review-2` |
 | 8 | Do not ignore formatting marks such as italics. A quote that leaves them out is refused, and the reason says so | The brief allows only spacing and curly quotes. Loosening it needs Scott's approval | Made; Scott can loosen it |
@@ -31,3 +31,6 @@
 | 27 | phi4:14b, made by Microsoft, is the second model for evaluation; qwen3:14b, made by Alibaba, does the work | The brief asks for a different model; it is already on the RTX computer and costs nothing | Made |
 | 28 | Agreement between models is reported, never called accuracy. Students' approved judgments are the reference | Two models can share a mistake | Made |
 | 29 | The checks are not changed in response to these results yet. A change is tested on claims students have judged | Changing the checks on the same claims used to find their faults would make them look better than they are | Made |
+| 30 | Beta site: approved by Scott. Release filter approved for the beta: flagged and speaker-in-doubt passages are held back by default (decision 5 settled) | Scott, 2026-12-27: release early as a beta, say what is limited and how it will improve, so people are motivated to contribute | Made |
+| 31 | Very short turns score lower in keyword search | Fixes one-word replies outranking answers; improved both question sets slightly. `review-2` passages were chosen before this change, which its scoring will note | Made |
+| 32 | Public error reports go into the next student packet as evidence; students check; Scott approves | Keeps students learning and Scott signing off, and gives the public a real job | Made; needs a reporting email address |
