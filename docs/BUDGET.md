@@ -16,6 +16,8 @@ Balances are entered only when Scott reads them from his usage page. Nothing her
 | 7 | $75 | | |
 | Reserve | $150 | | |
 
+**After the fuller Ask trial and Phase 4 plan (2026-12-27, 1:33 PM ET):** Perplexity for Engineering 2,312 of 130,000 used; regular balance 736, down 7 from 743. Scott, usage page. Cause not known. Phase 4 approved but paused until Scott says why the regular balance fell.
+
 **Regular balance.** Scott's regular balance was 743 on 2026-12-27 and must not go down. Auto-refill is off. Each balance report checks both numbers.
 
 **Pool confirmed.** On 2026-12-27 the RTX test was charged to "Perplexity for Engineering" (2,142 to 2,223 used), so this work draws on the promotional credits.
