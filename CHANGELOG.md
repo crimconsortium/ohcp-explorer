@@ -1,19 +1,20 @@
 # Changelog
 
-## 1.0.0rc1 (release candidate, 2026-12-27)
+## 1.0.0 (2026-12-27)
+- Credit for contributors: a public contributors page, a written choice for students, a private record linking approved work to codes, and forms for reports and ideas.
+- Transcripts follow the official site: a daily check brings corrections into the dataset, the PDFs, Explorer and the public site; passage numbers stay put; changed passages are logged with old and new words; anything that looks wrong waits for a person.
 - Every passage is now published; 176 carry a note where the speaker's name or a word may be wrong. `review-1` no longer asks what the site should show.
 - Public site restyled in the CrimConsortium colours and fonts, with a light/dark switch and links to the CrimConsortium dashboards and tools.
 - Public site: text runs to the page's right margin, darker gray text in light mode, a new headline, and a site icon (a speech bubble with quotation marks).
 - Phase 7: launcher for Ubuntu and macOS, offline test, user guide, student setup sheet, release checklist.
+- Not yet tested: use by students, macOS, and first-time setup on a Windows computer with nothing installed.
 
-## 0.1.0
+## 0.1.0 (development, never released)
 - Phase 0: compared existing tools and decided what to reuse.
 - Phase 1: pinned source, exact parser, speaker roles, quality checks, inventory, proposed release filter, tests, documents.
 - Class review: offline student packets, a reader for returned files, agreement results, and approved answers and categories feeding back into the tool.
 - Phase 2: keyword search with filters and context, exact-quote checker, optional search by meaning, a 44-question comparison, and a second class assignment for judging search results.
 - Phase 3: local app with search, Ask and a class screen, rules that check every AI claim, and a Windows launcher. Search now shows turns whose speaker is in doubt.
 - Phase 4 (pilot): frozen, versioned codebooks; AI coding of every eligible turn with a status for every code; counts with denominators; CSV and JSONL exports; student coding packets; Cohen's kappa and Krippendorff's alpha; approved class answers recorded as human decisions that AI runs never change. A Systematic analysis screen shows each count and the passages behind it.
-- Credit for contributors: a public contributors page, a written choice for students, a private record linking approved work to codes, and forms for reports and ideas.
-- Transcripts follow the official site: a daily check brings corrections into the dataset, the PDFs, Explorer and the public site; passage numbers stay put; changed passages are logged with old and new words; anything that looks wrong waits for a person.
 - Phase 6: static public beta site with a beta banner, limitations and roadmap, help and about pages; 143 interview pages with a link to every passage; held-back passages never published; passage search in the browser that finds 32 of 44 test questions; class exercise for using it. Live at https://ohcpexplorer.crimconsortium.com since 2026-12-27.
 - Class assignment `review-3`: students judge real AI claims against the quoted words.

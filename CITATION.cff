@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it. Please also credit the Oral History of Criminology Project for the interviews."
 title: "OHCP Explorer"
 type: software
-version: "1.0.0rc1"
+version: "1.0.0"
+date-released: "2026-12-27"
 authors:
   - family-names: Jacques
     given-names: Scott
