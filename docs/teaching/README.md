@@ -1,0 +1,12 @@
+# Teaching materials
+
+Standing rule (Scott, 2026-12-27): every build step that students can learn from gets its teaching materials at the same time, not later. This page lists them by step, and what is still missing.
+
+| Build step | Assignment | For students | For the instructor | Status |
+|---|---|---|---|---|
+| Phase 1: transcripts and speakers | `review-1`: who is speaking, what the public site should show, misheard names | Instructions inside the packet | [Class guide](../CLASS_GUIDE.md) | Ready; not yet given |
+| Phase 2: search | `review-2`: does this passage answer the question? | Instructions inside the packet | [Class guide](../CLASS_GUIDE.md), "The search assignment" | Ready; not yet given |
+| Phase 3: Ask | Judging AI answers: is each claim supported by its quote? | Not made | Not made | **Missing.** Real qwen3:14b answers now exist (`reports/ask_trial_2026-12-27/`). Planned for Phase 5, which evaluates the checks |
+| Phase 4: coding | `coding-1`: is the code there? | [Coding handout](CODING_HANDOUT.md), instructions inside the packet | [Coding session plan](CODING_SESSION.md), [Class guide](../CLASS_GUIDE.md), "The coding assignment" | Ready; not yet given |
+
+Every packet works offline in a browser, needs no account, and identifies the student only by a code such as C01.

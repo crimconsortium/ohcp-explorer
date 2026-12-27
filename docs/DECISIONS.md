@@ -27,3 +27,4 @@
 | 23 | The pilot codebook was frozen by the assistant as a draft. Scott will not review it first: students test and improve it, whatever its starting quality | Scott, 2026-12-27: checking the codes with students is part of the purpose. Version 1 is a training round. Agreement measured on one version is never claimed for another, and the final check of a revised version uses passages not used to revise it | Made |
 | 24 | Very long turns are coded in pieces of up to 1,500 words; a code is present if any piece has it | The longest interviewee turn is 3,427 words | Made |
 | 25 | The AI may only mark a code present by pointing to sentences. Without valid sentences it counts as failed, never present | Same rule as Ask: no evidence, no claim | Made |
+| 26 | Teaching materials are made at every step students can learn from, at the same time as the step | Scott, 2026-12-27: they are essential to the project and easy to forget | Made |

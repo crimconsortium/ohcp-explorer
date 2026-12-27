@@ -1,0 +1,2878 @@
+{
+ "assignment": "coding-1",
+ "source_commit": "72f5b65d83ad7080e012f2e3fc302d48a18c701b",
+ "seed": 1,
+ "random_pool": 130,
+ "codebook": "pilot",
+ "version": 1,
+ "run": "pilot-v1-20261227-1342-41e9",
+ "codes": [
+  "school",
+  "mentor",
+  "career"
+ ],
+ "shared": [
+  "K101S",
+  "K101M",
+  "K101C",
+  "K032S",
+  "K032M",
+  "K032C",
+  "K084S",
+  "K084M",
+  "K084C",
+  "K009S",
+  "K009M",
+  "K009C"
+ ],
+ "blocks": [
+  [
+   "K034S",
+   "K034M",
+   "K034C",
+   "K088S",
+   "K088M",
+   "K088C",
+   "K021S",
+   "K021M",
+   "K021C",
+   "K017S",
+   "K017M",
+   "K017C"
+  ],
+  [
+   "K068S",
+   "K068M",
+   "K068C",
+   "K023S",
+   "K023M",
+   "K023C",
+   "K064S",
+   "K064M",
+   "K064C",
+   "K077S",
+   "K077M",
+   "K077C"
+  ],
+  [
+   "K050S",
+   "K050M",
+   "K050C",
+   "K044S",
+   "K044M",
+   "K044C",
+   "K090S",
+   "K090M",
+   "K090C",
+   "K081S",
+   "K081M",
+   "K081C"
+  ],
+  [
+   "K019S",
+   "K019M",
+   "K019C",
+   "K072S",
+   "K072M",
+   "K072C",
+   "K055S",
+   "K055M",
+   "K055C",
+   "K102S",
+   "K102M",
+   "K102C"
+  ],
+  [
+   "K027S",
+   "K027M",
+   "K027C",
+   "K037S",
+   "K037M",
+   "K037C",
+   "K042S",
+   "K042M",
+   "K042C",
+   "K094S",
+   "K094M",
+   "K094C"
+  ],
+  [
+   "K054S",
+   "K054M",
+   "K054C",
+   "K041S",
+   "K041M",
+   "K041C",
+   "K074S",
+   "K074M",
+   "K074C",
+   "K020S",
+   "K020M",
+   "K020C"
+  ],
+  [
+   "K006S",
+   "K006M",
+   "K006C",
+   "K103S",
+   "K103M",
+   "K103C",
+   "K078S",
+   "K078M",
+   "K078C",
+   "K051S",
+   "K051M",
+   "K051C"
+  ],
+  [
+   "K030S",
+   "K030M",
+   "K030C",
+   "K096S",
+   "K096M",
+   "K096C",
+   "K097S",
+   "K097M",
+   "K097C",
+   "K079S",
+   "K079M",
+   "K079C"
+  ],
+  [
+   "K045S",
+   "K045M",
+   "K045C",
+   "K049S",
+   "K049M",
+   "K049C",
+   "K018S",
+   "K018M",
+   "K018C",
+   "K022S",
+   "K022M",
+   "K022C"
+  ],
+  [
+   "K100S",
+   "K100M",
+   "K100C",
+   "K013S",
+   "K013M",
+   "K013C",
+   "K053S",
+   "K053M",
+   "K053C",
+   "K046S",
+   "K046M",
+   "K046C"
+  ],
+  [
+   "K075S",
+   "K075M",
+   "K075C",
+   "K066S",
+   "K066M",
+   "K066C",
+   "K063S",
+   "K063M",
+   "K063C",
+   "K099S",
+   "K099M",
+   "K099C"
+  ],
+  [
+   "K040S",
+   "K040M",
+   "K040C",
+   "K062S",
+   "K062M",
+   "K062C",
+   "K010S",
+   "K010M",
+   "K010C",
+   "K098S",
+   "K098M",
+   "K098C"
+  ],
+  [
+   "K073S",
+   "K073M",
+   "K073C",
+   "K028S",
+   "K028M",
+   "K028C",
+   "K016S",
+   "K016M",
+   "K016C",
+   "K091S",
+   "K091M",
+   "K091C"
+  ],
+  [
+   "K070S",
+   "K070M",
+   "K070C",
+   "K005S",
+   "K005M",
+   "K005C",
+   "K036S",
+   "K036M",
+   "K036C",
+   "K067S",
+   "K067M",
+   "K067C"
+  ],
+  [
+   "K071S",
+   "K071M",
+   "K071C",
+   "K052S",
+   "K052M",
+   "K052C",
+   "K093S",
+   "K093M",
+   "K093C",
+   "K061S",
+   "K061M",
+   "K061C"
+  ],
+  [
+   "K076S",
+   "K076M",
+   "K076C",
+   "K038S",
+   "K038M",
+   "K038C",
+   "K004S",
+   "K004M",
+   "K004C",
+   "K007S",
+   "K007M",
+   "K007C"
+  ],
+  [
+   "K104S",
+   "K104M",
+   "K104C",
+   "K048S",
+   "K048M",
+   "K048C",
+   "K039S",
+   "K039M",
+   "K039C",
+   "K033S",
+   "K033M",
+   "K033C"
+  ],
+  [
+   "K029S",
+   "K029M",
+   "K029C",
+   "K012S",
+   "K012M",
+   "K012C",
+   "K056S",
+   "K056M",
+   "K056C",
+   "K058S",
+   "K058M",
+   "K058C"
+  ],
+  [
+   "K057S",
+   "K057M",
+   "K057C",
+   "K059S",
+   "K059M",
+   "K059C",
+   "K086S",
+   "K086M",
+   "K086C",
+   "K060S",
+   "K060M",
+   "K060C"
+  ],
+  [
+   "K001S",
+   "K001M",
+   "K001C",
+   "K024S",
+   "K024M",
+   "K024C",
+   "K025S",
+   "K025M",
+   "K025C",
+   "K008S",
+   "K008M",
+   "K008C"
+  ],
+  [
+   "K014S",
+   "K014M",
+   "K014C",
+   "K031S",
+   "K031M",
+   "K031C",
+   "K011S",
+   "K011M",
+   "K011C",
+   "K083S",
+   "K083M",
+   "K083C"
+  ],
+  [
+   "K003S",
+   "K003M",
+   "K003C",
+   "K095S",
+   "K095M",
+   "K095C",
+   "K035S",
+   "K035M",
+   "K035C",
+   "K085S",
+   "K085M",
+   "K085C"
+  ],
+  [
+   "K089S",
+   "K089M",
+   "K089C",
+   "K026S",
+   "K026M",
+   "K026C",
+   "K082S",
+   "K082M",
+   "K082C",
+   "K092S",
+   "K092M",
+   "K092C"
+  ],
+  [
+   "K043S",
+   "K043M",
+   "K043C",
+   "K069S",
+   "K069M",
+   "K069C",
+   "K080S",
+   "K080M",
+   "K080C",
+   "K047S",
+   "K047M",
+   "K047C"
+  ],
+  [
+   "K087S",
+   "K087M",
+   "K087C",
+   "K065S",
+   "K065M",
+   "K065C",
+   "K002S",
+   "K002M",
+   "K002C",
+   "K015S",
+   "K015M",
+   "K015C"
+  ]
+ ],
+ "items": {
+  "K001C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0056",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K001M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0056",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K001S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0056",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K002C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0037",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K002M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0037",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K002S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0037",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K003C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0048",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K003M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0048",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K003S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0048",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K004C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0044",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K004M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0044",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K004S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0044",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K005C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0031",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K005M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0031",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K005S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0031",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K006C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0012",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K006M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0012",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K006S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0012",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K007C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0078",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K007M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0078",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K007S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0078",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K008C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0034",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K008M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0034",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K008S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0034",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K009C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0084",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K009M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0084",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K009S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0084",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K010C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0042",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K010M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0042",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K010S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0042",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K011C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0060",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K011M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0060",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K011S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0060",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K012C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0030",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K012M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0030",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K012S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0030",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K013C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0070",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K013M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0070",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K013S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0070",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K014C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0008",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K014M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0008",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K014S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0008",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K015C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0032",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K015M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0032",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K015S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0032",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K016C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0008",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K016M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0008",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K016S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0008",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K017C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0026",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K017M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0026",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K017S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0026",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K018C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0054",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K018M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0054",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K018S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0054",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K019C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0116",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K019M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0116",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K019S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0116",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K020C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0038",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K020M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0038",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K020S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0038",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K021C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0017",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K021M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0017",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K021S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0017",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K022C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0058",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K022M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0058",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K022S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0058",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K023C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0022",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K023M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0022",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K023S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0022",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K024C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0004",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K024M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0004",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K024S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0004",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K025C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0052",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K025M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0052",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K025S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0052",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K026C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0044",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K026M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0044",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K026S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0044",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K027C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0060",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K027M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0060",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K027S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0060",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K028C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0070",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K028M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0070",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K028S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0070",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K029C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0050",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K029M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0050",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K029S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0050",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K030C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0020",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K030M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0020",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K030S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0020",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K031C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0050",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K031M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0050",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K031S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0050",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K032C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0052",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K032M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0052",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K032S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0052",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K033C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0014",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K033M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0014",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K033S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0014",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K034C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0012",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K034M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0012",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K034S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0012",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K035C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0050",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K035M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0050",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K035S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0050",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K036C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0010",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K036M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0010",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K036S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0010",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K037C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0038",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K037M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0038",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K037S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0038",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K038C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0016",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K038M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0016",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K038S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0016",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K039C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0096",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K039M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0096",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K039S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0096",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K040C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0035",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K040M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0035",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K040S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0035",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K041C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0042",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K041M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0042",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K041S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0042",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K042C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0100",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K042M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0100",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K042S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0100",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K043C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0064",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K043M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0064",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K043S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0064",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K044C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0024",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K044M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0024",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K044S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0024",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K045C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0044",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K045M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0044",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K045S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0044",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K046C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0048",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K046M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0048",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K046S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0048",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K047C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0032",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K047M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0032",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K047S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0032",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K048C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0072",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K048M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0072",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K048S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0072",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K049C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0020",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K049M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0020",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K049S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0020",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K050C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0082",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K050M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0082",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K050S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0082",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K051C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0008",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K051M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0008",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K051S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0008",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K052C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0074",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K052M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0074",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K052S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0074",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K053C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0080",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K053M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0080",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K053S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0080",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K054C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0048",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K054M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0048",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K054S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0048",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K055C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0012",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K055M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0012",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K055S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0012",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K056C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0006",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K056M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0006",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K056S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0006",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K057C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0042",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K057M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0042",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K057S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0042",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K058C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0001",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K058M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0001",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K058S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0001",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K059C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0062",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K059M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0062",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K059S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0062",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K060C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0036",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K060M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0036",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K060S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0036",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K061C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0016",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K061M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0016",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K061S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0016",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K062C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0057",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K062M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0057",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K062S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0057",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K063C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0007",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K063M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0007",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K063S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0007",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K064C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0002",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K064M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0002",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K064S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0002",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K065C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0042",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K065M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0042",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K065S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0042",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K066C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0016",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K066M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0016",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K066S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0016",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K067C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0046",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K067M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0046",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K067S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0046",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K068C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0098",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K068M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0098",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K068S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0098",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K069C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0034",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K069M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0034",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K069S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0034",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K070C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0040",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K070M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0040",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K070S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0040",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K071C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0070",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K071M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0070",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K071S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0070",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K072C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0063",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K072M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0063",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K072S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0063",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K073C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0022",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K073M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0022",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K073S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0022",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K074C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0060",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K074M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0060",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K074S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0060",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K075C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0064",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K075M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0064",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K075S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0064",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K076C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0038",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K076M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0038",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K076S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0038",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K077C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0065",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K077M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0065",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K077S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0065",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K078C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0040",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K078M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0040",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K078S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0040",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K079C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0024",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K079M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0024",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K079S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0024",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K080C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0030",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K080M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0030",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K080S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0030",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K081C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0014",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K081M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0014",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K081S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0014",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K082C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0028",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K082M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0028",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K082S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0028",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K083C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0054",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K083M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0054",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K083S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0054",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K084C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0018",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K084M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0018",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K084S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0018",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K085C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0048",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K085M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0048",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K085S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0048",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K086C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0010",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K086M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0010",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K086S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0010",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K087C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0006",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K087M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0006",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K087S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0006",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K088C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0054",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K088M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0054",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K088S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0054",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K089C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0004",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K089M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0004",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K089S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0004",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K090C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0009",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K090M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0009",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K090S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0009",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K091C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0064",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K091M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0064",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K091S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0064",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K092C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0104",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K092M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0104",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K092S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0104",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K093C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0112",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K093M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0112",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K093S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0112",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K094C": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0029",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K094M": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0029",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K094S": {
+   "task": "coding",
+   "turn": "ohcp:alexrpiquero:t0029",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K095C": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0040",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K095M": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0040",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K095S": {
+   "task": "coding",
+   "turn": "ohcp:robertbursik:t0040",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K096C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0028",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K096M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0028",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K096S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0028",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K097C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0076",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K097M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0076",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K097S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0076",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K098C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0074",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K098M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0074",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K098S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0074",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K099C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0102",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K099M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0102",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K099S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0102",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K100C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0066",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K100M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0066",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K100S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0066",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K101C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0056",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K101M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0056",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K101S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0056",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K102C": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0036",
+   "origin": "ai_present",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K102M": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0036",
+   "origin": "ai_present",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K102S": {
+   "task": "coding",
+   "turn": "ohcp:davidweisburd:t0036",
+   "origin": "ai_present",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K103C": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0060",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K103M": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0060",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K103S": {
+   "task": "coding",
+   "turn": "ohcp:leonradzinowicz:t0060",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  },
+  "K104C": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0030",
+   "origin": "random",
+   "code": "career",
+   "code_text": "Gives career advice. The speaker gives advice, a recommendation or a lesson for other people building a career in criminology or research. Include: Advice to students or young scholars, whether direct ('you should') or reported ('what I tell my students'). Exclude: Descriptions of the speaker's own career that draw no lesson for others.",
+   "code_name": "Gives career advice"
+  },
+  "K104M": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0030",
+   "origin": "random",
+   "code": "mentor",
+   "code_text": "Names a mentor or influence. The speaker names a specific person who taught, advised, mentored or strongly influenced their own thinking or career, and says so. Include: Teachers, advisers, dissertation chairs, colleagues or authors, when the speaker says the person shaped them. Exclude: People only mentioned; co-authors with no stated influence; influences that are not people, such as books or events, unless a named person is credited.",
+   "code_name": "Names a mentor or influence"
+  },
+  "K104S": {
+   "task": "coding",
+   "turn": "ohcp:danglaser:t0030",
+   "origin": "random",
+   "code": "school",
+   "code_text": "Names a school attended. The speaker names a school, college or university that they themselves attended as a student, at any level. Include: Degrees earned, graduate programs, and schools they transferred to or from, when the school is named. Exclude: Schools where they only taught or worked; schools other people attended; unnamed schools such as 'a small college'.",
+   "code_name": "Names a school attended"
+  }
+ }
+}

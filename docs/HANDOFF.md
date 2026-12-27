@@ -2,12 +2,12 @@
 
 **Where things stand.** Phases 0 to 3 are built, and the Phase 4 pilot (manifest coding) is built and tested. Phase 3 was tried once with qwen3:14b on Scott's RTX computer, which runs Ubuntu 24.04, not Windows (TESTING.md). Two class assignments are ready: `review-1` (transcripts) and `review-2` (search). Neither holds up the build.
 
-**Standing rule:** design manual checking as work for graduate students. Make a packet, collect evidence of the work, and feed approved answers and student categories back into the tool. Scott approves; he does not do the checking.
+**Standing rule:** make teaching materials at every step students can learn from, at the same time as the step (list in `docs/teaching/README.md`). **Standing rule:** design manual checking as work for graduate students. Make a packet, collect evidence of the work, and feed approved answers and student categories back into the tool. Scott approves; he does not do the checking.
 
 **Waiting on Scott**
 1. Read the usage page after the first local AI test (his "before" figure: 2,142 used) and confirm which credits the work draws on.
 
-**Waiting on students:** returned files for `review-1` and `review-2`. See `CLASS_GUIDE.md`.
+**Waiting on students:** returned files for `review-1`, `review-2` and `coding-1`. See `CLASS_GUIDE.md`.
 
 **When decisions arrive**
 1. Speaker, release and name answers go through `explorer class adopt`, which records them with his name and date.

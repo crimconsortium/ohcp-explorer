@@ -55,7 +55,7 @@ It starts with the [Oral History of Criminology Project](https://www.criminology
 
 ## Read next
 
-[Quality report](reports/QA_REPORT.md) · [Search test](reports/SEARCH_TEST.md) · [Class guide](docs/CLASS_GUIDE.md) · [Project](docs/PROJECT.md) · [Requirements](docs/REQUIREMENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Methodology](docs/METHODOLOGY.md) · [Testing](docs/TESTING.md) · [Decisions](docs/DECISIONS.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md) · [Reuse check](docs/REUSE.md) · [Budget](docs/BUDGET.md) · [Handoff](docs/HANDOFF.md) · [Changelog](CHANGELOG.md)
+[Quality report](reports/QA_REPORT.md) · [Search test](reports/SEARCH_TEST.md) · [Class guide](docs/CLASS_GUIDE.md) · [Teaching materials](docs/teaching/README.md) · [Project](docs/PROJECT.md) · [Requirements](docs/REQUIREMENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Methodology](docs/METHODOLOGY.md) · [Testing](docs/TESTING.md) · [Decisions](docs/DECISIONS.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md) · [Reuse check](docs/REUSE.md) · [Budget](docs/BUDGET.md) · [Handoff](docs/HANDOFF.md) · [Changelog](CHANGELOG.md)
 
 ## Licenses
 

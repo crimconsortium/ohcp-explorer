@@ -128,3 +128,26 @@ Coding teaches how qualitative codes are applied and tested. Each student codes 
 - Each student codes 4 shared passages and 8 shared with one neighbor, for 3 codes: 36 answers.
 - Half the passages were ones the AI marked present, so students see enough examples. They are not told which, and never see the AI's answers.
 - Students appear as C01 to C25. Keep the list of names on your own computer.
+
+The assignment `coding-1` is made from the pilot run. See the [coding handout](teaching/CODING_HANDOUT.md) for students and the [session plan](teaching/CODING_SESSION.md).
+
+Assignment text to paste:
+
+```
+Class coding: applying a codebook to oral history interviews
+
+You will apply three codes to passages from the Oral History of Criminology Project, the same way a research team does.
+
+1. Read the coding handout.
+2. Download the packet with your code. Open it in Chrome, Edge or Firefox on a computer.
+3. For each passage and code, decide Present, Absent or Can't tell, and give a reason that points to the speaker's words.
+4. When a definition does not settle a case, say so. If a passage fits a code that does not exist yet, define it as your own category.
+5. Answer the four questions on the Finish page.
+6. Choose "Save my file". Submit the file that ends in _complete.csv. Do not put your name in it.
+
+Work on your own. An AI coded the same passages; you will not see its answers, and your answers are used to check it.
+
+Some passages may mention violence, illness or death. You may skip any passage without giving a reason.
+
+You choose whether your answers may be used to improve the tool. Your choice does not affect your grade.
+```
