@@ -151,3 +151,28 @@ Some passages may mention violence, illness or death. You may skip any passage w
 
 You choose whether your answers may be used to improve the tool. Your choice does not affect your grade.
 ```
+
+## The AI answers assignment
+
+`review-3` teaches how to check an AI summary against its sources. Each student judges 14 real claims from Ask, each shown beside the highlighted words it rests on. Made with `explorer class claims --name review-3`. See the [handout](teaching/AI_ANSWERS_HANDOUT.md) and [session plan](teaching/AI_ANSWERS_SESSION.md).
+
+Assignment text to paste:
+
+```
+Class review: judging AI answers
+
+An AI answered questions about the Oral History of Criminology Project. You will check whether its claims say only what the speakers said.
+
+1. Read the handout on judging AI answers.
+2. Download the packet with your code. Open it in Chrome, Edge or Firefox on a computer.
+3. For each claim, decide whether the highlighted words support it, support something weaker, or do not support it. Give a reason that points to the words.
+4. When the given categories do not fit, add your own.
+5. Answer the four questions on the Finish page.
+6. Choose "Save my file". Submit the file that ends in _complete.csv. Do not put your name in it.
+
+Work on your own. The highlighted words are always the speaker's real words; the question is whether the claim stays true to them.
+
+Some passages may mention violence, illness or death. You may skip any passage without giving a reason.
+
+You choose whether your answers may be used to improve the tool. Your choice does not affect your grade.
+```

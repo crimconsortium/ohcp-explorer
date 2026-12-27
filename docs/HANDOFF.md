@@ -7,7 +7,7 @@
 **Waiting on Scott**
 1. Read the usage page after the first local AI test (his "before" figure: 2,142 used) and confirm which credits the work draws on.
 
-**Waiting on students:** returned files for `review-1`, `review-2` and `coding-1`. See `CLASS_GUIDE.md`.
+**Waiting on students:** returned files for `review-1`, `review-2`, `review-3` and `coding-1`. See `CLASS_GUIDE.md`.
 
 **When decisions arrive**
 1. Speaker, release and name answers go through `explorer class adopt`, which records them with his name and date.

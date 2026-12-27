@@ -12,6 +12,7 @@
 - **Search questions are the assistant's.** They are provisional until students judge them.
 - **Search buries a simple answer under one-word turns.** For "Where did Travis Hirschi go to school?", his turns "Yes?" and "Yes." ranked first because the speaker's name is searchable and very short turns score high. The answer, in his 1,729-word opening turn, was never read, so Ask said there was no answer. A fix needs Scott's go-ahead because it changes search results students are judging.
 - **Ask can be too cautious.** For Petersilia and policy it said no answer, though a relevant passage exists that search did not pass to it.
+- **Answers beside the point.** Asked about online harassment, Ask gave 8 claims mostly about news media or harassment in general. Each quote was real; the answer did not address the question.
 - **Small rewordings get through.** Added words ("strong") and changed tense were not flagged. Clear overstatements were (TESTING.md).
 - **Answers are not repeatable.** The same question gave 6 claims, then 8, with fixed settings.
 - **Quality is not measured.** Six answered runs on the RTX computer are a trial, not an evaluation. Speed is 1.5 to 9 seconds per question once the model is loaded.

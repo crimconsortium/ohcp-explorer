@@ -41,8 +41,9 @@ let S=fresh(),view={p:-1,i:0},stored=true;
 try{const x=localStorage.getItem(KEY);if(x)S=Object.assign(fresh(),JSON.parse(x))}catch(e){stored=false}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){stored=false}head()}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const say=(s,v)=>{let h=esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+?)\*/g,"<em>$1</em>");
-  if(v)h=h.split(esc(v)).join("<mark>"+esc(v)+"</mark>");return h.split(/\n\s*\n/).map(p=>"<p>"+p+"</p>").join("")};
+const say=(s,v)=>{let h=esc(s);for(const x of (Array.isArray(v)?v:v?[v]:[]))h=h.split(esc(x)).join("\u0001"+esc(x)+"\u0002");
+  h=h.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n\u0001\u0002]+?)\*/g,"<em>$1</em>").replace(/\u0001/g,"<mark>").replace(/\u0002/g,"</mark>");
+  return h.split(/\n\s*\n/).map(p=>"<p>"+p+"</p>").join("")};
 const kindsOf=P=>P.kinds.concat((S.cats[P.task]||[]).map(c=>c.name));
 function missing(P,it){const a=S.answers[it.id]||{};if(a.answer===D.skip)return[];const m=[];if(!a.answer)m.push("an answer");
   if(P.kinds_question&&!(a.kinds||[]).length)m.push("a category");if(!a.confidence)m.push("how sure you are");if(!a.basis)m.push("what you relied on");
@@ -69,7 +70,7 @@ function item(){const P=D.parts[view.p],it=P.items[view.i],a=S.answers[it.id]||{
   $("main").innerHTML=`<h1>${esc(P.title)}</h1><p>${esc(P.intro)}</p><div class="dots" aria-label="Passages">${P.items.map((x,k)=>`<button data-i="${k}" class="${missing(P,x).length?"":"done"}" aria-current="${k===view.i}" aria-label="Passage ${x.id}${missing(P,x).length?"":", done"}">${x.id}</button>`).join("")}</div>
 <p class="hint"><b>${it.id}</b>, from the interview with ${esc(it.interview)}. <a href="${esc(it.page)}" target="_blank" rel="noopener noreferrer">Interview page</a>${it.video?` · <a href="${esc(it.video)}" target="_blank" rel="noopener noreferrer">Video</a>`:""}</p>
 ${it.ask?`<div class="box"><b>${esc(it.ask_label||"Question")}</b><p style="font-size:19px;margin:4px 0 0">${esc(it.ask)}</p></div>`:""}
-<div class="ex">${it.turns.map(t=>`<div class="turn ${t.mark?"mark":""}"><div class="who">${esc(t.label)}${t.mark?"<small>Marked turn</small>":""}</div>${say(t.text,t.mark&&it.variant)}</div>`).join("")}</div>
+<div class="ex">${it.turns.map(t=>`<div class="turn ${t.mark?"mark":""}"><div class="who">${esc(t.label)}${t.mark?"<small>Marked turn</small>":""}</div>${say(t.text,t.mark&&(it.variant||it.highlight))}</div>`).join("")}</div>
 ${it.variant?`<p>Printed here: <b>${esc(it.variant)}</b><br>Possibly meant: <b>${esc(it.canonical)}</b></p>`:""}
 <form id="f"><fieldset><legend>${esc(P.question)}</legend>${radios("answer",it.options||P.options,a.answer)}</fieldset>
 ${P.kinds_question?`<fieldset><legend>${esc(P.kinds_question)}</legend>${radios("kinds",kindsOf(P),a.kinds,"checkbox",P.help)}<div class="row" style="margin-top:8px"><button type="button" id="addcat">Add my own category</button></div><div id="catbox"></div></fieldset>`:""}

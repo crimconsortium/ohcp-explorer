@@ -264,3 +264,36 @@ def test_coder_names_never_appear(lab):
     c, db = lab
     assert "*coder_key*" in (c.root / ".gitignore").read_text(encoding="utf-8")
     assert not list(c.dir.rglob("*coder_key*"))
+
+
+def test_a_class_judges_saved_ai_claims(lab):
+    """review-3: students judge real-looking Ask claims without seeing the software's checks."""
+    from explorer import judging as J
+    c, db = lab
+    turns = [r[0] for r in db.execute("SELECT t.id FROM turn t JOIN turn_speaker v ON v.turn_id=t.id WHERE v.role='interviewee' AND t.words>40 ORDER BY t.id LIMIT 80")]
+    with (c.data / "asked.jsonl").open("w", encoding="utf-8") as f:
+        for n, t in enumerate(turns):
+            text = db.execute("SELECT text FROM turn WHERE id=?", (t,)).fetchone()[0]
+            ev = {"turn_id": t, "start": 0, "end": min(80, len(text)), "text": text[:80]}
+            f.write(json.dumps({"id": f"x{n}", "question": f"Question {n // 2}?", "model": "qwen3:14b", "kind": "local", "digest": "d", "source_commit": c.commit,
+                                "claims": [{"claim": f"Claim {n}", "evidence": [ev], "notes": ["AI wording check: the claim may be too strong."] if n % 3 == 0 else []}]}) + "\n")
+    zpath = J.make(db, c, "review-t", "qwen3:14b", students=5)
+    a = W.load_plan(c, "review-t")
+    with __import__("zipfile").ZipFile(zpath) as z:
+        html = z.read(z.namelist()[0]).decode("utf-8")
+    data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S)[1])
+    shown = json.dumps(data)
+    assert "wording check" not in shown and '"notes"' not in shown and '"origin"' not in shown      # students never see the software's checks
+    it = data["parts"][0]["items"][0]
+    assert it["highlight"] and it["ask_label"].startswith("The AI's claim")
+    folder = c.data / "class" / "review-t" / "returns"
+
+    def answer(item, coder):
+        return "Too strong" if item["notes"] or item["claim_text"].endswith("1") else "Supported"
+    for n in range(1, 6):
+        (folder / f"C{n:02d}.csv").write_bytes(returned(a, f"C{n:02d}", answer).replace(b"coding", b"claim").replace(b"Clear case", b"Nothing wrong"))
+    md = (W.report(db, c, "review-t") / "CLASS_REPORT.md").read_text(encoding="utf-8")
+    assert "5 files read, 0 refused" in md and "Software had flagged" in md and "Missed by the software" in md
+    n = W.adopt(db, c, "review-t", "Test Lead")["decisions"]
+    assert n > 0 and W.adopt(db, c, "review-t", "Test Lead")["decisions"] == 0
+    assert len((c.dir / "claim_judgments.csv").read_text(encoding="utf-8").splitlines()) == n + 1

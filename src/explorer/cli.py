@@ -54,6 +54,10 @@ def main(argv: list[str] | None = None) -> int:
             x.add_argument("--folder", type=Path, help="where the returned files are")
         if step == "adopt":
             x.add_argument("--by", required=True, help="your name, as the person approving")
+    x = k.add_parser("claims", help="write packets for judging saved AI answers")
+    x.add_argument("--name", default="review-3")
+    x.add_argument("--model", default="qwen3:14b")
+    x.add_argument("--students", type=int, default=25)
     c = sub.add_parser("code", help="systematic analysis with a frozen codebook").add_subparsers(dest="step", required=True)
     x = c.add_parser("freeze", help="fix a codebook version so runs can use it")
     x.add_argument("codebook")
@@ -139,7 +143,10 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "class":
         from . import classwork as W
         db = B.connect(col)
-        if a.step == "make":
+        if a.step == "claims":
+            from .judging import make as make_claims
+            print(f"Packets written to {make_claims(db, col, a.name, a.model, a.students)}")
+        elif a.step == "make":
             print(f"Packets written to {W.make(db, col, a.name, a.students)}")
         elif a.step == "read":
             print(f"Results written to {W.report(db, col, a.name, a.folder)}")

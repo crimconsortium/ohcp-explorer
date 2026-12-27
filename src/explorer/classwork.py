@@ -46,6 +46,13 @@ TASKS = {
         "question": "Does the marked turn answer the question?", "options": ["Answers it", "Answers part of it", "Does not answer it", UNSURE],
         "kinds_question": "How does it relate to the question? Choose every category that fits.",
         "kinds": ["First-hand account", "The speaker's opinion", "Same topic, different question", "Same words, different meaning", "Wrong person, place or time", "Needs the turns around it", "The question itself is unclear"], "none": None},
+    "claim": {
+        "prefix": "A", "title": "Do the words support the claim?",
+        "intro": "An AI answered a question about the interviews. It wrote a claim and pointed to the speaker's words, which are highlighted. The software copied those words from the transcript; the AI did not type them. Decide whether the highlighted words support the claim exactly as written.",
+        "question": "Do the highlighted words support the claim?", "options": ["Supported", "Too strong", "Not supported", UNSURE],
+        "kinds_question": "What is wrong, if anything? Choose every category that fits.",
+        "kinds": ["Nothing wrong", "Drops a doubt or adds certainty", "Adds an amount, such as most or many", "Turns a link into a cause", "Adds a word or detail that is not there",
+                  "Changes the time or tense", "Credits the wrong person", "True, but beside the point of the question", "Needs the turns around it"], "none": "Nothing wrong"},
     "coding": {
         "prefix": "K", "title": "Is the code there?",
         "intro": "Read the marked turn and decide whether the speaker says what the code describes. Code what is said outright, not what you think is implied. The turns around it are context only.",
@@ -59,7 +66,11 @@ MEMO = {
     "rule": "Suggest one rule that would help the software find these problems better.",
     "ai_use": "Did you use an AI tool for any part of this? If so, say which and how. If not, write \"No\".",
 }
-MEMO_FOR = {"coding": {
+MEMO_FOR = {"claim": {
+    "hardest": "Which claim was hardest to judge, and why? Point to it by its number.",
+    "missing": "What kind of mistake did the categories miss? Explain a category you added, or why you did not need one.",
+    "rule": "Suggest one rule that would help software catch claims that go further than the quoted words."},
+    "coding": {
     "hardest": "Which code was hardest to apply, and why? Point to at least one passage by its number.",
     "missing": "What did the codes miss? Describe a code you would add, with a definition and what it does not include.",
     "rule": "Suggest one change to a code's definition that would help everyone apply it the same way."},
@@ -176,6 +187,8 @@ def show_item(db: sqlite3.Connection, col: Collection, iid: str, it: dict) -> di
         out |= {"variant": it["variant"], "canonical": it["canonical"]}
     if it["task"] == "coding":
         out |= {"ask": it["code_text"], "ask_label": "Code"}
+    if it["task"] == "claim":
+        out |= {"ask": it["claim_text"], "ask_label": "The AI's claim, answering: " + it["asked"], "highlight": [t["text"][a:b] for a, b in it["spans"]]}
     return out
 
 
@@ -205,7 +218,8 @@ def packet(db: sqlite3.Connection, col: Collection, a: dict, coder: str) -> str:
     data = {"packet": f"{col.id}/{a['assignment']}", "file": f"{col.id.upper()}_{a['assignment']}_{coder}", "coder": coder, "collection": col.cfg["name"],
             "license": col.cfg["data_license"], "attribution": col.cfg["attribution"], "commit": a["source_commit"],
             "foot": "Software chose the passages." + (" An AI assistant drafted the questions, and nothing here shows the answer it expected." if any(p["task"] == "relevance" for p in parts)
-            else " An AI also coded these passages, and nothing here shows its answers." if any(p["task"] == "coding" for p in parts) else " No AI-written suggestions are shown here."), "fields": FIELDS, "confidence": CONFIDENCE, "basis": BASIS, "skip": SKIP, "memo": memo_for(a), "parts": parts}
+            else " An AI also coded these passages, and nothing here shows its answers." if any(p["task"] == "coding" for p in parts)
+            else " An AI wrote the claims. Software copied the highlighted words from the transcript. Nothing here shows the software's own checks." if any(p["task"] == "claim" for p in parts) else " No AI-written suggestions are shown here."), "fields": FIELDS, "confidence": CONFIDENCE, "basis": BASIS, "skip": SKIP, "memo": memo_for(a), "parts": parts}
     html = (Path(__file__).parent / "templates" / "packet.html").read_text(encoding="utf-8")
     # Transcript text is data: escaping "<" stops any of it from being read as page code.
     return html.replace("__TITLE__", f"{col.cfg['name']}: class review {coder}").replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
@@ -375,6 +389,9 @@ def report(db: sqlite3.Connection, col: Collection, name: str, folder: Path | No
             mine = next((r for r in some if r["turn"] == draft.get(q)), None)
             per.append((q, some[0]["question"], len(some), sum(r["settled"] for r in some), sum(r["settled"] and r["top"] == "Answers it" for r in some), mine["top"] if mine and mine["settled"] else "No agreement yet"))
         software = "The first number is passages with at least one answer.\n\n" + table(["ID", "Question", "Passages", "Agreed", "Agreed: answers it", "Class on the drafted answer"], per) + "\nAfter you approve the answers, `explorer evaluate` scores each kind of search against them.\n"
+    elif d["plan"].get("kind") == "claims":
+        from .judging import software_vs_class
+        software = software_vs_class(d)
     elif "codebook" in d["plan"]:
         from .coding import class_vs_ai
         software = class_vs_ai(col, d)
@@ -453,9 +470,13 @@ def adopt(db: sqlite3.Connection, col: Collection, name: str, by: str) -> dict:
     from .evaluate import judged as load_judged
     seen_rel = load_judged(col)
     known = {(r["variant"], r["canonical"]) for r in col.approved_aliases()}
-    if "codebook" in a:
-        from .coding import adopt_coding
-        n = adopt_coding(col, a, rows, by)
+    if "codebook" in a or a.get("kind") == "claims":
+        if "codebook" in a:
+            from .coding import adopt_coding
+            n = adopt_coding(col, a, rows, by)
+        else:
+            from .judging import adopt as adopt_claims
+            n = adopt_claims(col, a, rows, by)
         cats = []
         seen_c = {(c["task"], c["name"]) for c in adopted_categories(col)}
         for r in csv.DictReader((out / "student_categories.csv").open(encoding="utf-8-sig", newline="")):

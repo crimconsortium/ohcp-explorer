@@ -1,0 +1,2039 @@
+{
+ "assignment": "review-3",
+ "source_commit": "72f5b65d83ad7080e012f2e3fc302d48a18c701b",
+ "seed": 1,
+ "random_pool": 157,
+ "kind": "claims",
+ "model": "qwen3:14b",
+ "digest": "bdbd181c33f2",
+ "pool": {
+  "questions": 54,
+  "claims": 157,
+  "left_out": {
+   "more than one turn": 5
+  }
+ },
+ "shared": [
+  "A001",
+  "A002",
+  "A003",
+  "A004",
+  "A005",
+  "A006"
+ ],
+ "blocks": [
+  [
+   "A007",
+   "A008",
+   "A009",
+   "A010"
+  ],
+  [
+   "A011",
+   "A012",
+   "A013",
+   "A014"
+  ],
+  [
+   "A015",
+   "A016",
+   "A017",
+   "A018"
+  ],
+  [
+   "A019",
+   "A020",
+   "A021",
+   "A022"
+  ],
+  [
+   "A023",
+   "A024",
+   "A025",
+   "A026"
+  ],
+  [
+   "A027",
+   "A028",
+   "A029",
+   "A030"
+  ],
+  [
+   "A031",
+   "A032",
+   "A033",
+   "A034"
+  ],
+  [
+   "A035",
+   "A036",
+   "A037",
+   "A038"
+  ],
+  [
+   "A039",
+   "A040",
+   "A041",
+   "A042"
+  ],
+  [
+   "A043",
+   "A044",
+   "A045",
+   "A046"
+  ],
+  [
+   "A047",
+   "A048",
+   "A049",
+   "A050"
+  ],
+  [
+   "A051",
+   "A052",
+   "A053",
+   "A054"
+  ],
+  [
+   "A055",
+   "A056",
+   "A057",
+   "A058"
+  ],
+  [
+   "A059",
+   "A060",
+   "A061",
+   "A062"
+  ],
+  [
+   "A063",
+   "A064",
+   "A065",
+   "A066"
+  ],
+  [
+   "A067",
+   "A068",
+   "A069",
+   "A070"
+  ],
+  [
+   "A071",
+   "A072",
+   "A073",
+   "A074"
+  ],
+  [
+   "A075",
+   "A076",
+   "A077",
+   "A078"
+  ],
+  [
+   "A079",
+   "A080",
+   "A081",
+   "A082"
+  ],
+  [
+   "A083",
+   "A084",
+   "A085",
+   "A086"
+  ],
+  [
+   "A087",
+   "A088",
+   "A089",
+   "A090"
+  ],
+  [
+   "A091",
+   "A092",
+   "A093",
+   "A094"
+  ],
+  [
+   "A095",
+   "A096",
+   "A097",
+   "A098"
+  ],
+  [
+   "A099",
+   "A100",
+   "A101",
+   "A102"
+  ],
+  [
+   "A103",
+   "A104",
+   "A105",
+   "A106"
+  ]
+ ],
+ "items": {
+  "A001": {
+   "task": "claim",
+   "turn": "ohcp:fredaadler:t0016",
+   "origin": "plain",
+   "ask_id": "02c77ec686a7",
+   "claim_no": 4,
+   "asked": "What did Freda Adler say about women and crime?",
+   "claim_text": "Freda Adler said that female crime had become an important study by the 1980s.",
+   "spans": [
+    [
+     299,
+     364
+    ]
+   ],
+   "notes": []
+  },
+  "A002": {
+   "task": "claim",
+   "turn": "ohcp:emarkwarr:t0072",
+   "origin": "plain",
+   "ask_id": "d8fbc619031b",
+   "claim_no": 4,
+   "asked": "Is there a difference between criminology and criminal justice?",
+   "claim_text": "E. Mark Warr believes that criminology and criminal justice have split off from sociology.",
+   "spans": [
+    [
+     0,
+     115
+    ]
+   ],
+   "notes": []
+  },
+  "A003": {
+   "task": "claim",
+   "turn": "ohcp:danielnagin:t0005",
+   "origin": "flagged",
+   "ask_id": "5901612f7322",
+   "claim_no": 7,
+   "asked": "How did Nagin get started studying crime?",
+   "claim_text": "Nagin said he and Al Blumstein wrote a grant to the NIJ to study deterrence.",
+   "spans": [
+    [
+     84,
+     160
+    ]
+   ],
+   "notes": [
+    "The claim names Alfred Blumstein, who is not the speaker of this passage."
+   ]
+  },
+  "A004": {
+   "task": "claim",
+   "turn": "ohcp:jamesinciardi:t0032",
+   "origin": "plain",
+   "ask_id": "21fd982b21f7",
+   "claim_no": 3,
+   "asked": "Who wrote a thesis about people who set fires?",
+   "claim_text": "James Inciardi's master's thesis involved analyzing data on people who set fires in New York State prisons.",
+   "spans": [
+    [
+     287,
+     351
+    ],
+    [
+     422,
+     619
+    ]
+   ],
+   "notes": []
+  },
+  "A005": {
+   "task": "claim",
+   "turn": "ohcp:danielnagin:t0004",
+   "origin": "plain",
+   "ask_id": "5901612f7322",
+   "claim_no": 2,
+   "asked": "How did Nagin get started studying crime?",
+   "claim_text": "Nagin originally intended to study health economics.",
+   "spans": [
+    [
+     35,
+     175
+    ]
+   ],
+   "notes": []
+  },
+  "A006": {
+   "task": "claim",
+   "turn": "ohcp:dinasiegel:t0018",
+   "origin": "plain",
+   "ask_id": "4f5cdf94484b",
+   "claim_no": 1,
+   "asked": "When did Dutch universities start offering degrees in criminology?",
+   "claim_text": "Dutch universities started offering degrees in criminology in 2001.",
+   "spans": [
+    [
+     5,
+     114
+    ]
+   ],
+   "notes": []
+  },
+  "A007": {
+   "task": "claim",
+   "turn": "ohcp:michaelgottfredson:t0004",
+   "origin": "plain",
+   "ask_id": "a3479ad68e45",
+   "claim_no": 5,
+   "asked": "How did the Ford Foundation try to create criminal justice specialists in law schools?",
+   "claim_text": "The Ford Foundation funded the creation of a center on the criminal justice system at UC Davis.",
+   "spans": [
+    [
+     710,
+     846
+    ]
+   ],
+   "notes": []
+  },
+  "A008": {
+   "task": "claim",
+   "turn": "ohcp:marvinwolfgang:t0012",
+   "origin": "flagged",
+   "ask_id": "4fff393d8fbe",
+   "claim_no": 6,
+   "asked": "What did Marvin Wolfgang say about the subculture of violence?",
+   "claim_text": "Marvin Wolfgang believed that the subculture of violence is a major topic in criminology.",
+   "spans": [
+    [
+     1735,
+     1875
+    ]
+   ],
+   "notes": [
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A009": {
+   "task": "claim",
+   "turn": "ohcp:joanmccord:t0038",
+   "origin": "flagged",
+   "ask_id": "0ab3cec596ad",
+   "claim_no": 8,
+   "asked": "What did Joan McCord say about the Cambridge-Somerville Youth Study?",
+   "claim_text": "Joan McCord said that it's fair to assess that she is most identified with the follow-up studies of the Cambridge-Somerville Youth Study.",
+   "spans": [
+    [
+     0,
+     22
+    ]
+   ],
+   "notes": [
+    "The claim uses 'most' (amount). The passage does not use that word."
+   ]
+  },
+  "A010": {
+   "task": "claim",
+   "turn": "ohcp:cassia-spohn:t0018",
+   "origin": "flagged",
+   "ask_id": "60e1e40242e4",
+   "claim_no": 1,
+   "asked": "Whose work shaped Spohn's thinking about how judges decide punishments?",
+   "claim_text": "John Hagan and Darrell Steffensmeier's work influenced Cassia Spohn's thinking about how judges decide punishments.",
+   "spans": [
+    [
+     465,
+     826
+    ]
+   ],
+   "notes": [
+    "The claim names Frank E. Hagan, who is not the speaker of this passage.",
+    "The speaker hedges (i think). The claim does not."
+   ]
+  },
+  "A011": {
+   "task": "claim",
+   "turn": "ohcp:gilbertgeis:t0151",
+   "origin": "flagged",
+   "ask_id": "e46b57ca4182",
+   "claim_no": 2,
+   "asked": "Why is there so little research on corporate offending?",
+   "claim_text": "There is a lack of research on corporate offending because it is easier for prosecutors to go after corporations rather than individuals.",
+   "spans": [
+    [
+     511,
+     775
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (i think). The claim does not.",
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A012": {
+   "task": "claim",
+   "turn": "ohcp:normcarlson:t0015",
+   "origin": "plain",
+   "ask_id": "abf7fe2401f7",
+   "claim_no": 5,
+   "asked": "How could you tell which prisoners were informers?",
+   "claim_text": "You could just follow him around and tell exactly who the inmate informants were in that penitentiary at the time.",
+   "spans": [
+    [
+     583,
+     697
+    ]
+   ],
+   "notes": []
+  },
+  "A013": {
+   "task": "claim",
+   "turn": "ohcp:normcarlson:t0015",
+   "origin": "plain",
+   "ask_id": "abf7fe2401f7",
+   "claim_no": 4,
+   "asked": "How could you tell which prisoners were informers?",
+   "claim_text": "The deputy warden would put canteen books underneath the pillows of some of the inmates who had been informants.",
+   "spans": [
+    [
+     485,
+     582
+    ]
+   ],
+   "notes": []
+  },
+  "A014": {
+   "task": "claim",
+   "turn": "ohcp:jackpgibbs:t0018",
+   "origin": "plain",
+   "ask_id": "d32d0a0ed727",
+   "claim_no": 2,
+   "asked": "What theory links suicide rates to how well people's social roles fit together?",
+   "claim_text": "Status integration is defined as the proportion of people in one status who are also in another status, and it is a measure of the compatibility of those statuses.",
+   "spans": [
+    [
+     771,
+     1102
+    ]
+   ],
+   "notes": []
+  },
+  "A015": {
+   "task": "claim",
+   "turn": "ohcp:danielnagin:t0004",
+   "origin": "flagged",
+   "ask_id": "5901612f7322",
+   "claim_no": 3,
+   "asked": "How did Nagin get started studying crime?",
+   "claim_text": "Nagin said he walked into Al Blumstein's office and asked him about the relationship between the baby boom and crime rates.",
+   "spans": [
+    [
+     176,
+     403
+    ]
+   ],
+   "notes": [
+    "The claim names Alfred Blumstein, who is not the speaker of this passage."
+   ]
+  },
+  "A016": {
+   "task": "claim",
+   "turn": "ohcp:tonytravisano:t0032",
+   "origin": "flagged",
+   "ask_id": "b3e8e722d324",
+   "claim_no": 8,
+   "asked": "What did interviewees say about social media and online harassment?",
+   "claim_text": "Tony Travisano says that the field should be more aggressive with the public media to try to get more understanding from them.",
+   "spans": [
+    [
+     374,
+     477
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (probably). The claim does not."
+   ]
+  },
+  "A017": {
+   "task": "claim",
+   "turn": "ohcp:sonjasnacken:t0048",
+   "origin": "flagged",
+   "ask_id": "71a95b104be9",
+   "claim_no": 2,
+   "asked": "How does European criminology differ from American criminology?",
+   "claim_text": "European criminology is more interested in comparative and transnational approaches than American criminology.",
+   "spans": [
+    [
+     509,
+     746
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (i think). The claim does not.",
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A018": {
+   "task": "claim",
+   "turn": "ohcp:charlesrtittle:t0135",
+   "origin": "plain",
+   "ask_id": "7e08c1fcc5a5",
+   "claim_no": 6,
+   "asked": "What do interviewees suggest for success in a criminology career?",
+   "claim_text": "A speaker suggests that having a strong motivation and hard work is essential for success in criminology.",
+   "spans": [
+    [
+     1044,
+     1127
+    ]
+   ],
+   "notes": []
+  },
+  "A019": {
+   "task": "claim",
+   "turn": "ohcp:fredaadler:t0020",
+   "origin": "plain",
+   "ask_id": "02c77ec686a7",
+   "claim_no": 2,
+   "asked": "What did Freda Adler say about women and crime?",
+   "claim_text": "Freda Adler said that we really don't know much about female criminality and that we should know more.",
+   "spans": [
+    [
+     458,
+     527
+    ]
+   ],
+   "notes": []
+  },
+  "A020": {
+   "task": "claim",
+   "turn": "ohcp:michaellbenson:t0036",
+   "origin": "flagged",
+   "ask_id": "5efbc7f52b0b",
+   "claim_no": 1,
+   "asked": "Who thinks of himself as a writer first and only later discovered he loved research?",
+   "claim_text": "Michael L. Benson thinks of himself as a writer first and only later discovered he loved research.",
+   "spans": [
+    [
+     95,
+     203
+    ],
+    [
+     430,
+     907
+    ]
+   ],
+   "notes": [
+    "The claim uses 'only' (all or none). The passage does not use that word."
+   ]
+  },
+  "A021": {
+   "task": "claim",
+   "turn": "ohcp:larryhoover:t0030",
+   "origin": "plain",
+   "ask_id": "d8fbc619031b",
+   "claim_no": 7,
+   "asked": "Is there a difference between criminology and criminal justice?",
+   "claim_text": "Larry Hoover notes that there are two separate professional organizations for criminology and criminal justice.",
+   "spans": [
+    [
+     0,
+     97
+    ]
+   ],
+   "notes": []
+  },
+  "A022": {
+   "task": "claim",
+   "turn": "ohcp:gerhardowmueller:t0036",
+   "origin": "plain",
+   "ask_id": "a3479ad68e45",
+   "claim_no": 2,
+   "asked": "How did the Ford Foundation try to create criminal justice specialists in law schools?",
+   "claim_text": "The Ford Foundation provided $10 million to support the creation of criminal justice specialists in law schools.",
+   "spans": [
+    [
+     377,
+     522
+    ]
+   ],
+   "notes": []
+  },
+  "A023": {
+   "task": "claim",
+   "turn": "ohcp:fredaadler:t0034",
+   "origin": "plain",
+   "ask_id": "10ee31954550",
+   "claim_no": 1,
+   "asked": "Was it hard to get historical research accepted by criminology journals?",
+   "claim_text": "It was hard to get theoretical research accepted by criminology journals.",
+   "spans": [
+    [
+     0,
+     79
+    ],
+    [
+     480,
+     533
+    ]
+   ],
+   "notes": []
+  },
+  "A024": {
+   "task": "claim",
+   "turn": "ohcp:robertbohm:t0028",
+   "origin": "flagged",
+   "ask_id": "a13d7fb14fc3",
+   "claim_no": 3,
+   "asked": "What happened when a student left C. Ray Jeffery for another dissertation advisor?",
+   "claim_text": "C. Ray Jeffery and Ted Chiricos did not like each other at all.",
+   "spans": [
+    [
+     336,
+     399
+    ]
+   ],
+   "notes": [
+    "The claim names C. Ray Jeffery, who is not the speaker of this passage."
+   ]
+  },
+  "A025": {
+   "task": "claim",
+   "turn": "ohcp:ronaldakers:t0008",
+   "origin": "flagged",
+   "ask_id": "1b2c3bc5d0b1",
+   "claim_no": 1,
+   "asked": "How did Richard Quinney influence Akers?",
+   "claim_text": "Richard Quinney was Ronald Akers's dissertation director, mentor, and supervisor of his dissertation committee.",
+   "spans": [
+    [
+     0,
+     213
+    ]
+   ],
+   "notes": [
+    "The claim names Richard Quinney, who is not the speaker of this passage."
+   ]
+  },
+  "A026": {
+   "task": "claim",
+   "turn": "ohcp:sonjasnacken:t0046",
+   "origin": "flagged",
+   "ask_id": "b3e8e722d324",
+   "claim_no": 4,
+   "asked": "What did interviewees say about social media and online harassment?",
+   "claim_text": "Sonja Snacken says that in Belgian media, academics are still seen as experts and have quite some prestige and legitimacy.",
+   "spans": [
+    [
+     345,
+     464
+    ],
+    [
+     528,
+     609
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (i think). The claim does not."
+   ]
+  },
+  "A027": {
+   "task": "claim",
+   "turn": "ohcp:christopheruggen:t0021",
+   "origin": "flagged",
+   "ask_id": "b3e8e722d324",
+   "claim_no": 6,
+   "asked": "What did interviewees say about social media and online harassment?",
+   "claim_text": "Christopher Uggen says that sexual harassment is a challenging issue to address, even in the Me Too era, because there are no intermediate sanctions for those who have been credibly accused or adjudicated for sexual harassment.",
+   "spans": [
+    [
+     1960,
+     2346
+    ]
+   ],
+   "notes": [
+    "The claim uses 'because' (cause). The passage does not use that word."
+   ]
+  },
+  "A028": {
+   "task": "claim",
+   "turn": "ohcp:gerhardowmueller:t0036",
+   "origin": "flagged",
+   "ask_id": "a3479ad68e45",
+   "claim_no": 3,
+   "asked": "How did the Ford Foundation try to create criminal justice specialists in law schools?",
+   "claim_text": "The Ford Foundation funded the creation of a new profession, criminal justice specialists, at NYU.",
+   "spans": [
+    [
+     523,
+     575
+    ]
+   ],
+   "notes": [
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A029": {
+   "task": "claim",
+   "turn": "ohcp:scottdecker:t0038",
+   "origin": "flagged",
+   "ask_id": "9590e2e653db",
+   "claim_no": 4,
+   "asked": "Why should students go into jails to interview people?",
+   "claim_text": "Megan Mitchell matured and grew from her experience going into a prison every night.",
+   "spans": [
+    [
+     956,
+     1080
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (i think). The claim does not."
+   ]
+  },
+  "A030": {
+   "task": "claim",
+   "turn": "ohcp:vincentwebb:t0058",
+   "origin": "plain",
+   "ask_id": "f040a77121f4",
+   "claim_no": 1,
+   "asked": "Did Justice Quarterly refuse to publish articles about teaching?",
+   "claim_text": "Justice Quarterly would not publish any articles on criminal justice education.",
+   "spans": [
+    [
+     226,
+     438
+    ]
+   ],
+   "notes": []
+  },
+  "A031": {
+   "task": "claim",
+   "turn": "ohcp:margaretazahn:t0030",
+   "origin": "plain",
+   "ask_id": "e6706ee318a5",
+   "claim_no": 5,
+   "asked": "How did the Girls Study Group begin?",
+   "claim_text": "Margaret A. Zahn and her team won a $1.5 million grant to pull together information about delinquent girls.",
+   "spans": [
+    [
+     821,
+     922
+    ]
+   ],
+   "notes": []
+  },
+  "A032": {
+   "task": "claim",
+   "turn": "ohcp:danielnagin:t0004",
+   "origin": "flagged",
+   "ask_id": "5901612f7322",
+   "claim_no": 5,
+   "asked": "How did Nagin get started studying crime?",
+   "claim_text": "Nagin said that conversation with Al Blumstein is how he got involved in criminology.",
+   "spans": [
+    [
+     475,
+     501
+    ]
+   ],
+   "notes": [
+    "The claim names Alfred Blumstein, who is not the speaker of this passage."
+   ]
+  },
+  "A033": {
+   "task": "claim",
+   "turn": "ohcp:albertcohen:t0020",
+   "origin": "flagged",
+   "ask_id": "c7e607b3e5bb",
+   "claim_no": 1,
+   "asked": "How did Cohen come to ask where delinquent subcultures come from?",
+   "claim_text": "Albert Cohen asked where delinquent subcultures come from because he was interested in understanding the origins of these subcultures within the larger social system.",
+   "spans": [
+    [
+     1068,
+     1287
+    ]
+   ],
+   "notes": [
+    "The claim uses 'because' (cause). The passage does not use that word."
+   ]
+  },
+  "A034": {
+   "task": "claim",
+   "turn": "ohcp:matthewdelisi:t0048",
+   "origin": "flagged",
+   "ask_id": "b3e8e722d324",
+   "claim_no": 2,
+   "asked": "What did interviewees say about social media and online harassment?",
+   "claim_text": "Matthew DeLisi says that social media can be valuable in promoting research, books, and getting work out there.",
+   "spans": [
+    [
+     2102,
+     2159
+    ],
+    [
+     2204,
+     2379
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (i think). The claim does not."
+   ]
+  },
+  "A035": {
+   "task": "claim",
+   "turn": "ohcp:matthewdelisi:t0048",
+   "origin": "plain",
+   "ask_id": "b3e8e722d324",
+   "claim_no": 1,
+   "asked": "What did interviewees say about social media and online harassment?",
+   "claim_text": "Matthew DeLisi thinks that the media can be an ally and that it is overall a valuable thing.",
+   "spans": [
+    [
+     1335,
+     1451
+    ]
+   ],
+   "notes": []
+  },
+  "A036": {
+   "task": "claim",
+   "turn": "ohcp:denisegottfredson:t0062",
+   "origin": "plain",
+   "ask_id": "e2c42d111712",
+   "claim_no": 2,
+   "asked": "Do drug courts work according to experiments?",
+   "claim_text": "Denise Gottfredson said she was involved in one of the first randomized controlled trials of drug treatment courts.",
+   "spans": [
+    [
+     0,
+     196
+    ]
+   ],
+   "notes": []
+  },
+  "A037": {
+   "task": "claim",
+   "turn": "ohcp:margaretazahn:t0030",
+   "origin": "plain",
+   "ask_id": "e6706ee318a5",
+   "claim_no": 6,
+   "asked": "How did the Girls Study Group begin?",
+   "claim_text": "Margaret A. Zahn and her team analyzed 1,600 pieces of literature about delinquent girls.",
+   "spans": [
+    [
+     923,
+     1072
+    ]
+   ],
+   "notes": []
+  },
+  "A038": {
+   "task": "claim",
+   "turn": "ohcp:martinkillias:t0014",
+   "origin": "flagged",
+   "ask_id": "9d93704d343a",
+   "claim_no": 2,
+   "asked": "Why was Lausanne a good place to start a criminology program?",
+   "claim_text": "The presence of a strong forensic science group in Lausanne was appreciated and likely contributed to the development of a criminology program.",
+   "spans": [
+    [
+     340,
+     427
+    ]
+   ],
+   "notes": [
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A039": {
+   "task": "claim",
+   "turn": "ohcp:greggbarak:t0064",
+   "origin": "flagged",
+   "ask_id": "b3e8e722d324",
+   "claim_no": 3,
+   "asked": "What did interviewees say about social media and online harassment?",
+   "claim_text": "Gregg Barak says that he is not savvy with social media and that it is a different world to him.",
+   "spans": [
+    [
+     43,
+     105
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (i'm not sure). The claim does not."
+   ]
+  },
+  "A040": {
+   "task": "claim",
+   "turn": "ohcp:marvinwolfgang:t0012",
+   "origin": "plain",
+   "ask_id": "4fff393d8fbe",
+   "claim_no": 3,
+   "asked": "What did Marvin Wolfgang say about the subculture of violence?",
+   "claim_text": "Marvin Wolfgang thought that violence becomes a way of life in which there's no sense of guilt about using physical violence.",
+   "spans": [
+    [
+     1357,
+     1453
+    ]
+   ],
+   "notes": []
+  },
+  "A041": {
+   "task": "claim",
+   "turn": "ohcp:robertbohm:t0028",
+   "origin": "flagged",
+   "ask_id": "a13d7fb14fc3",
+   "claim_no": 5,
+   "asked": "What happened when a student left C. Ray Jeffery for another dissertation advisor?",
+   "claim_text": "After switching advisors, C. Ray Jeffery never liked the student, never gave them the time of day, and wrote them off.",
+   "spans": [
+    [
+     466,
+     617
+    ]
+   ],
+   "notes": [
+    "The claim names C. Ray Jeffery, who is not the speaker of this passage."
+   ]
+  },
+  "A042": {
+   "task": "claim",
+   "turn": "ohcp:albertcohen:t0020",
+   "origin": "flagged",
+   "ask_id": "c7e607b3e5bb",
+   "claim_no": 2,
+   "asked": "How did Cohen come to ask where delinquent subcultures come from?",
+   "claim_text": "Albert Cohen asked where delinquent subcultures come from because this was a question that reflected a Harvard-type of inquiry.",
+   "spans": [
+    [
+     1288,
+     1381
+    ]
+   ],
+   "notes": [
+    "The claim uses 'because' (cause). The passage does not use that word.",
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A043": {
+   "task": "claim",
+   "turn": "ohcp:marvinwolfgang:t0012",
+   "origin": "plain",
+   "ask_id": "4fff393d8fbe",
+   "claim_no": 2,
+   "asked": "What did Marvin Wolfgang say about the subculture of violence?",
+   "claim_text": "Marvin Wolfgang believed that people who engage in physical violence and become criminals do so out of a system of values where the ready resort to use of violence and physical aggression is a common phenomenon.",
+   "spans": [
+    [
+     742,
+     963
+    ]
+   ],
+   "notes": []
+  },
+  "A044": {
+   "task": "claim",
+   "turn": "ohcp:marvinwolfgang:t0012",
+   "origin": "flagged",
+   "ask_id": "4fff393d8fbe",
+   "claim_no": 4,
+   "asked": "What did Marvin Wolfgang say about the subculture of violence?",
+   "claim_text": "Marvin Wolfgang believed that children who grow up in environments where violence is common are more likely to engage in violence themselves.",
+   "spans": [
+    [
+     965,
+     1267
+    ]
+   ],
+   "notes": [
+    "The claim uses 'common' (amount). The passage does not use that word.",
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A045": {
+   "task": "claim",
+   "turn": "ohcp:margaretazahn:t0030",
+   "origin": "plain",
+   "ask_id": "e6706ee318a5",
+   "claim_no": 2,
+   "asked": "How did the Girls Study Group begin?",
+   "claim_text": "Margaret A. Zahn agreed to help out with the division at RTI.",
+   "spans": [
+    [
+     377,
+     407
+    ]
+   ],
+   "notes": []
+  },
+  "A046": {
+   "task": "claim",
+   "turn": "ohcp:terriemoffitt:t0112",
+   "origin": "plain",
+   "ask_id": "e403a9d33aa4",
+   "claim_no": 5,
+   "asked": "Why is it getting harder to recruit people for long-term studies?",
+   "claim_text": "Longer-term studies from the past may be more valuable now because recruiting for new studies is difficult.",
+   "spans": [
+    [
+     671,
+     934
+    ]
+   ],
+   "notes": []
+  },
+  "A047": {
+   "task": "claim",
+   "turn": "ohcp:robertbohm:t0028",
+   "origin": "flagged",
+   "ask_id": "a13d7fb14fc3",
+   "claim_no": 4,
+   "asked": "What happened when a student left C. Ray Jeffery for another dissertation advisor?",
+   "claim_text": "C. Ray Jeffery tried to talk the student out of switching advisors, but the student had already made up their mind.",
+   "spans": [
+    [
+     400,
+     465
+    ]
+   ],
+   "notes": [
+    "The claim names C. Ray Jeffery, who is not the speaker of this passage."
+   ]
+  },
+  "A048": {
+   "task": "claim",
+   "turn": "ohcp:joanmccord:t0080",
+   "origin": "plain",
+   "ask_id": "0ab3cec596ad",
+   "claim_no": 6,
+   "asked": "What did Joan McCord say about the Cambridge-Somerville Youth Study?",
+   "claim_text": "Joan McCord said that she has been doing some replication with other people, too, from time to time, with more current samples.",
+   "spans": [
+    [
+     404,
+     506
+    ]
+   ],
+   "notes": []
+  },
+  "A049": {
+   "task": "claim",
+   "turn": "ohcp:normcarlson:t0003",
+   "origin": "flagged",
+   "ask_id": "c919c8972d56",
+   "claim_no": 1,
+   "asked": "Who dropped accounting for sociology as an undergraduate?",
+   "claim_text": "Norm Carlson dropped accounting for sociology as an undergraduate.",
+   "spans": [
+    [
+     159,
+     441
+    ],
+    [
+     447,
+     603
+    ]
+   ],
+   "notes": [
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A050": {
+   "task": "claim",
+   "turn": "ohcp:robertcrutchfield:t0020",
+   "origin": "flagged",
+   "ask_id": "9ccef82d378b",
+   "claim_no": 3,
+   "asked": "What was Krohn's neighborhood like growing up?",
+   "claim_text": "Krohn saw that life chances are shaped by the context in which one grows up.",
+   "spans": [
+    [
+     212,
+     320
+    ]
+   ],
+   "notes": [
+    "The claim names Marvin Krohn, who is not the speaker of this passage."
+   ]
+  },
+  "A051": {
+   "task": "claim",
+   "turn": "ohcp:matthewdelisi:t0010",
+   "origin": "flagged",
+   "ask_id": "d8fbc619031b",
+   "claim_no": 5,
+   "asked": "Is there a difference between criminology and criminal justice?",
+   "claim_text": "Matthew DeLisi believes that criminology and criminal justice are part of an interdisciplinary field.",
+   "spans": [
+    [
+     113,
+     426
+    ]
+   ],
+   "notes": [
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A052": {
+   "task": "claim",
+   "turn": "ohcp:margaretazahn:t0064",
+   "origin": "plain",
+   "ask_id": "7e08c1fcc5a5",
+   "claim_no": 7,
+   "asked": "What do interviewees suggest for success in a criminology career?",
+   "claim_text": "A speaker suggests that having a career that is publicly relevant, interdisciplinary, and deals with problems is important for the success of criminology as a discipline.",
+   "spans": [
+    [
+     612,
+     687
+    ]
+   ],
+   "notes": []
+  },
+  "A053": {
+   "task": "claim",
+   "turn": "ohcp:ronaldakers:t0008",
+   "origin": "flagged",
+   "ask_id": "1b2c3bc5d0b1",
+   "claim_no": 2,
+   "asked": "How did Richard Quinney influence Akers?",
+   "claim_text": "Richard Quinney had a tremendous impact on Ronald Akers's thinking, his way of viewing society and criminology, and the issues he got involved in.",
+   "spans": [
+    [
+     518,
+     752
+    ]
+   ],
+   "notes": [
+    "The claim names Richard Quinney, who is not the speaker of this passage."
+   ]
+  },
+  "A054": {
+   "task": "claim",
+   "turn": "ohcp:fredaadler:t0020",
+   "origin": "plain",
+   "ask_id": "02c77ec686a7",
+   "claim_no": 3,
+   "asked": "What did Freda Adler say about women and crime?",
+   "claim_text": "Freda Adler said that the beginning of both developed and developing countries thinking about women coming into the criminal justice system was when countries started to report statistics by gender.",
+   "spans": [
+    [
+     661,
+     894
+    ]
+   ],
+   "notes": []
+  },
+  "A055": {
+   "task": "claim",
+   "turn": "ohcp:robertcrutchfield:t0020",
+   "origin": "flagged",
+   "ask_id": "9ccef82d378b",
+   "claim_no": 4,
+   "asked": "What was Krohn's neighborhood like growing up?",
+   "claim_text": "Krohn had a caseload as a juvenile PO with kids from middle class communities who would get in trouble because they would drink and do silly stuff with the cars that their parents bought them.",
+   "spans": [
+    [
+     341,
+     535
+    ]
+   ],
+   "notes": [
+    "The claim names Marvin Krohn, who is not the speaker of this passage."
+   ]
+  },
+  "A056": {
+   "task": "claim",
+   "turn": "ohcp:alidavmerlo:t0023",
+   "origin": "flagged",
+   "ask_id": "c4a78732336a",
+   "claim_no": 1,
+   "asked": "Who talks about children going to court without a lawyer, including a judge scandal in Pennsylvania?",
+   "claim_text": "Alida V. Merlo talks about children going to court without a lawyer, including a judge scandal in Pennsylvania.",
+   "spans": [
+    [
+     6,
+     587
+    ],
+    [
+     1445,
+     1533
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (i think). The claim does not."
+   ]
+  },
+  "A057": {
+   "task": "claim",
+   "turn": "ohcp:larryhoover:t0040",
+   "origin": "plain",
+   "ask_id": "60a211e3c2fd",
+   "claim_no": 1,
+   "asked": "Which colleagues helped Hoover during his years at Sam Houston State?",
+   "claim_text": "Professor Jerry Dowling helped Hoover during his years at Sam Houston State.",
+   "spans": [
+    [
+     128,
+     313
+    ]
+   ],
+   "notes": []
+  },
+  "A058": {
+   "task": "claim",
+   "turn": "ohcp:danglaser:t0028",
+   "origin": "flagged",
+   "ask_id": "81525348176b",
+   "claim_no": 2,
+   "asked": "Which professional meetings did Glaser attend early in his career?",
+   "claim_text": "Dan Glaser attended meetings of the Illinois Academy of Criminology in Chicago early in his career.",
+   "spans": [
+    [
+     274,
+     430
+    ]
+   ],
+   "notes": [
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A059": {
+   "task": "claim",
+   "turn": "ohcp:robertbohm:t0036",
+   "origin": "flagged",
+   "ask_id": "1b2c3bc5d0b1",
+   "claim_no": 4,
+   "asked": "How did Richard Quinney influence Akers?",
+   "claim_text": "Richard Quinney was a huge influence on Robert Bohm.",
+   "spans": [
+    [
+     56,
+     103
+    ]
+   ],
+   "notes": [
+    "The claim names Richard Quinney, who is not the speaker of this passage."
+   ]
+  },
+  "A060": {
+   "task": "claim",
+   "turn": "ohcp:sonjasnacken:t0048",
+   "origin": "flagged",
+   "ask_id": "71a95b104be9",
+   "claim_no": 6,
+   "asked": "How does European criminology differ from American criminology?",
+   "claim_text": "European criminology has a more diverse range of topics and approaches than American criminology.",
+   "spans": [
+    [
+     509,
+     746
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (i think). The claim does not.",
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A061": {
+   "task": "claim",
+   "turn": "ohcp:terriemoffitt:t0112",
+   "origin": "plain",
+   "ask_id": "e403a9d33aa4",
+   "claim_no": 2,
+   "asked": "Why is it getting harder to recruit people for long-term studies?",
+   "claim_text": "Modern people are less trusting of government and scientists.",
+   "spans": [
+    [
+     261,
+     337
+    ]
+   ],
+   "notes": []
+  },
+  "A062": {
+   "task": "claim",
+   "turn": "ohcp:sonjasnacken:t0048",
+   "origin": "plain",
+   "ask_id": "71a95b104be9",
+   "claim_no": 3,
+   "asked": "How does European criminology differ from American criminology?",
+   "claim_text": "American criminology is more quantitative than European criminology.",
+   "spans": [
+    [
+     389,
+     442
+    ]
+   ],
+   "notes": []
+  },
+  "A063": {
+   "task": "claim",
+   "turn": "ohcp:martinkillias:t0014",
+   "origin": "flagged",
+   "ask_id": "9d93704d343a",
+   "claim_no": 3,
+   "asked": "Why was Lausanne a good place to start a criminology program?",
+   "claim_text": "Criminology was not as established in law faculties in other continental universities as it was in Lausanne.",
+   "spans": [
+    [
+     607,
+     788
+    ]
+   ],
+   "notes": [
+    "The claim uses 'established' (certainty or proof). The passage does not use that word.",
+    "The speaker hedges (perhaps). The claim does not."
+   ]
+  },
+  "A064": {
+   "task": "claim",
+   "turn": "ohcp:robertcrutchfield:t0020",
+   "origin": "flagged",
+   "ask_id": "9ccef82d378b",
+   "claim_no": 1,
+   "asked": "What was Krohn's neighborhood like growing up?",
+   "claim_text": "Krohn's neighborhood was understood as a context that shaped life chances.",
+   "spans": [
+    [
+     0,
+     40
+    ],
+    [
+     212,
+     320
+    ]
+   ],
+   "notes": [
+    "The claim names Marvin Krohn, who is not the speaker of this passage."
+   ]
+  },
+  "A065": {
+   "task": "claim",
+   "turn": "ohcp:cherylmaxson:t0076",
+   "origin": "flagged",
+   "ask_id": "2b4c5aeebff1",
+   "claim_no": 4,
+   "asked": "Can network methods help explain how organized crime groups like the Mafia are structured?",
+   "claim_text": "The Eurogang group aimed to foster research on street gangs and the use of common definitions and multi-method comparative research.",
+   "spans": [
+    [
+     847,
+     1456
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (i think, maybe). The claim does not."
+   ]
+  },
+  "A066": {
+   "task": "claim",
+   "turn": "ohcp:marshallclinard:t0096",
+   "origin": "flagged",
+   "ask_id": "e46b57ca4182",
+   "claim_no": 4,
+   "asked": "Why is there so little research on corporate offending?",
+   "claim_text": "There is a lack of research on white-collar corporate crime in many parts of the world.",
+   "spans": [
+    [
+     994,
+     1113
+    ]
+   ],
+   "notes": [
+    "The claim uses 'many' (amount). The passage does not use that word."
+   ]
+  },
+  "A067": {
+   "task": "claim",
+   "turn": "ohcp:martinkillias:t0014",
+   "origin": "flagged",
+   "ask_id": "9d93704d343a",
+   "claim_no": 1,
+   "asked": "Why was Lausanne a good place to start a criminology program?",
+   "claim_text": "Lausanne had a program of criminalistics and forensic science that existed since the beginning of the century, which made it a fertile ground for developing a criminology program.",
+   "spans": [
+    [
+     0,
+     339
+    ],
+    [
+     607,
+     788
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (perhaps). The claim does not."
+   ]
+  },
+  "A068": {
+   "task": "claim",
+   "turn": "ohcp:margaretazahn:t0030",
+   "origin": "plain",
+   "ask_id": "e6706ee318a5",
+   "claim_no": 7,
+   "asked": "How did the Girls Study Group begin?",
+   "claim_text": "The book The Delinquent Girl resulted from the work of Margaret A. Zahn and her team.",
+   "spans": [
+    [
+     923,
+     1098
+    ]
+   ],
+   "notes": []
+  },
+  "A069": {
+   "task": "claim",
+   "turn": "ohcp:terencethornberry:t0012",
+   "origin": "flagged",
+   "ask_id": "a3479ad68e45",
+   "claim_no": 4,
+   "asked": "How did the Ford Foundation try to create criminal justice specialists in law schools?",
+   "claim_text": "The Ford Foundation funded the creation of a research center focused on criminology and criminal law at NYU.",
+   "spans": [
+    [
+     82,
+     166
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (i think). The claim does not.",
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A070": {
+   "task": "claim",
+   "turn": "ohcp:joachimsavelsberg:t0042",
+   "origin": "plain",
+   "ask_id": "2fe303b35f81",
+   "claim_no": 4,
+   "asked": "How did federal money in the 1970s fuel the growth of criminal justice programs?",
+   "claim_text": "The LEAA's funding contributed to the expansion of criminal justice education, including the establishment of graduate programs in criminology and criminal justice.",
+   "spans": [
+    [
+     860,
+     1087
+    ]
+   ],
+   "notes": []
+  },
+  "A071": {
+   "task": "claim",
+   "turn": "ohcp:tonytravisano:t0004",
+   "origin": "flagged",
+   "ask_id": "c130d78149bb",
+   "claim_no": 2,
+   "asked": "How badly were social workers paid around 1950?",
+   "claim_text": "A speaker said that they were making $35 a week as a social worker around 1950.",
+   "spans": [
+    [
+     257,
+     391
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (i think). The claim does not.",
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A072": {
+   "task": "claim",
+   "turn": "ohcp:adrianraine:t0044",
+   "origin": "plain",
+   "ask_id": "b1ca08ef78b6",
+   "claim_no": 1,
+   "asked": "Which biosocial researcher had no science training at school?",
+   "claim_text": "Adrian Raine had no science training at school.",
+   "spans": [
+    [
+     192,
+     239
+    ],
+    [
+     441,
+     486
+    ]
+   ],
+   "notes": []
+  },
+  "A073": {
+   "task": "claim",
+   "turn": "ohcp:greshamsykes:t0045",
+   "origin": "plain",
+   "ask_id": "4081ab72cbf5",
+   "claim_no": 3,
+   "asked": "What were the prison guards like in Sykes's study?",
+   "claim_text": "Sykes said he did not find the guards he studied to be brutal.",
+   "spans": [
+    [
+     234,
+     266
+    ]
+   ],
+   "notes": []
+  },
+  "A074": {
+   "task": "claim",
+   "turn": "ohcp:joanmccord:t0080",
+   "origin": "plain",
+   "ask_id": "0ab3cec596ad",
+   "claim_no": 3,
+   "asked": "What did Joan McCord say about the Cambridge-Somerville Youth Study?",
+   "claim_text": "Joan McCord said that she thinks we always have to ask whether or not whatever we discover at one time will be applicable to another time.",
+   "spans": [
+    [
+     0,
+     144
+    ]
+   ],
+   "notes": []
+  },
+  "A075": {
+   "task": "claim",
+   "turn": "ohcp:francoferracuti:t0026",
+   "origin": "plain",
+   "ask_id": "4fff393d8fbe",
+   "claim_no": 1,
+   "asked": "What did Marvin Wolfgang say about the subculture of violence?",
+   "claim_text": "Marvin Wolfgang began to think about the subculture of violence after the end of his first book, Patterns in Criminal Homicide.",
+   "spans": [
+    [
+     204,
+     407
+    ]
+   ],
+   "notes": []
+  },
+  "A076": {
+   "task": "claim",
+   "turn": "ohcp:fredaadler:t0020",
+   "origin": "plain",
+   "ask_id": "02c77ec686a7",
+   "claim_no": 1,
+   "asked": "What did Freda Adler say about women and crime?",
+   "claim_text": "Freda Adler said that in the developed world, more women are coming into the criminal justice system.",
+   "spans": [
+    [
+     528,
+     660
+    ]
+   ],
+   "notes": []
+  },
+  "A077": {
+   "task": "claim",
+   "turn": "ohcp:margaretazahn:t0030",
+   "origin": "plain",
+   "ask_id": "e6706ee318a5",
+   "claim_no": 4,
+   "asked": "How did the Girls Study Group begin?",
+   "claim_text": "Margaret A. Zahn assembled a team of noted experts to form a girl study group.",
+   "spans": [
+    [
+     545,
+     820
+    ]
+   ],
+   "notes": []
+  },
+  "A078": {
+   "task": "claim",
+   "turn": "ohcp:sonjasnacken:t0048",
+   "origin": "plain",
+   "ask_id": "71a95b104be9",
+   "claim_no": 7,
+   "asked": "How does European criminology differ from American criminology?",
+   "claim_text": "European criminology has a more qualitative approach than American criminology.",
+   "spans": [
+    [
+     286,
+     388
+    ]
+   ],
+   "notes": []
+  },
+  "A079": {
+   "task": "claim",
+   "turn": "ohcp:sonjasnacken:t0048",
+   "origin": "flagged",
+   "ask_id": "71a95b104be9",
+   "claim_no": 4,
+   "asked": "How does European criminology differ from American criminology?",
+   "claim_text": "European criminology emphasizes the importance of understanding criminology in other countries.",
+   "spans": [
+    [
+     747,
+     887
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (i think). The claim does not."
+   ]
+  },
+  "A080": {
+   "task": "claim",
+   "turn": "ohcp:janvandijk:t0096",
+   "origin": "plain",
+   "ask_id": "b88b0574c152",
+   "claim_no": 1,
+   "asked": "Who is puzzled by hostility toward academics who advise governments?",
+   "claim_text": "Jan Van Dijk is puzzled by hostility toward academics who advise governments.",
+   "spans": [
+    [
+     27,
+     76
+    ]
+   ],
+   "notes": []
+  },
+  "A081": {
+   "task": "claim",
+   "turn": "ohcp:greshamsykes:t0045",
+   "origin": "flagged",
+   "ask_id": "4081ab72cbf5",
+   "claim_no": 4,
+   "asked": "What were the prison guards like in Sykes's study?",
+   "claim_text": "Sykes said that not all prisons have guards with incredible behavior, but that was not true at the New Jersey prison he studied.",
+   "spans": [
+    [
+     317,
+     460
+    ]
+   ],
+   "notes": [
+    "The claim uses 'all' (all or none). The passage does not use that word."
+   ]
+  },
+  "A082": {
+   "task": "claim",
+   "turn": "ohcp:scottdecker:t0038",
+   "origin": "plain",
+   "ask_id": "9590e2e653db",
+   "claim_no": 3,
+   "asked": "Why should students go into jails to interview people?",
+   "claim_text": "Scott Decker wants his students to have the opportunity to conduct interviews in jails.",
+   "spans": [
+    [
+     333,
+     462
+    ]
+   ],
+   "notes": []
+  },
+  "A083": {
+   "task": "claim",
+   "turn": "ohcp:margaretazahn:t0030",
+   "origin": "plain",
+   "ask_id": "e6706ee318a5",
+   "claim_no": 3,
+   "asked": "How did the Girls Study Group begin?",
+   "claim_text": "A request for a proposal on bringing together what's known about delinquent girls came across Margaret A. Zahn's desk.",
+   "spans": [
+    [
+     408,
+     543
+    ]
+   ],
+   "notes": []
+  },
+  "A084": {
+   "task": "claim",
+   "turn": "ohcp:scottdecker:t0038",
+   "origin": "flagged",
+   "ask_id": "9590e2e653db",
+   "claim_no": 5,
+   "asked": "Why should students go into jails to interview people?",
+   "claim_text": "Being honest and straightforward is particularly important when dealing with individuals who have broken the law.",
+   "spans": [
+    [
+     1195,
+     1373
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (maybe). The claim does not."
+   ]
+  },
+  "A085": {
+   "task": "claim",
+   "turn": "ohcp:christopheruggen:t0021",
+   "origin": "plain",
+   "ask_id": "b3e8e722d324",
+   "claim_no": 7,
+   "asked": "What did interviewees say about social media and online harassment?",
+   "claim_text": "Christopher Uggen says that he observed sexual harassment and sometimes sexual assault in various settings, which he thought was normalized or treated as part of the culture.",
+   "spans": [
+    [
+     979,
+     1385
+    ]
+   ],
+   "notes": []
+  },
+  "A086": {
+   "task": "claim",
+   "turn": "ohcp:ronaldakers:t0010",
+   "origin": "flagged",
+   "ask_id": "1b2c3bc5d0b1",
+   "claim_no": 3,
+   "asked": "How did Richard Quinney influence Akers?",
+   "claim_text": "Richard Quinney influenced Ronald Akers to shift his focus to studying how laws that regulate professions came to be.",
+   "spans": [
+    [
+     1674,
+     1859
+    ]
+   ],
+   "notes": [
+    "The claim names Richard Quinney, who is not the speaker of this passage.",
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A087": {
+   "task": "claim",
+   "turn": "ohcp:dinasiegel:t0020",
+   "origin": "plain",
+   "ask_id": "71a95b104be9",
+   "claim_no": 5,
+   "asked": "How does European criminology differ from American criminology?",
+   "claim_text": "American criminology has influenced the development of European criminology.",
+   "spans": [
+    [
+     219,
+     256
+    ]
+   ],
+   "notes": []
+  },
+  "A088": {
+   "task": "claim",
+   "turn": "ohcp:robertcrutchfield:t0020",
+   "origin": "flagged",
+   "ask_id": "9ccef82d378b",
+   "claim_no": 2,
+   "asked": "What was Krohn's neighborhood like growing up?",
+   "claim_text": "Krohn knew the difference between where he lived and where other people he came to know lived.",
+   "spans": [
+    [
+     41,
+     129
+    ]
+   ],
+   "notes": [
+    "The claim names Marvin Krohn, who is not the speaker of this passage."
+   ]
+  },
+  "A089": {
+   "task": "claim",
+   "turn": "ohcp:shawnbushway:t0099",
+   "origin": "plain",
+   "ask_id": "ea690ca0eea1",
+   "claim_no": 1,
+   "asked": "Which scholar testified to a federal agency about criminal records and hiring without being prepared for it?",
+   "claim_text": "Shawn Bushway testified about criminal history records for Uber and Lyft about the different types of background checks people could do.",
+   "spans": [
+    [
+     505,
+     629
+    ]
+   ],
+   "notes": []
+  },
+  "A090": {
+   "task": "claim",
+   "turn": "ohcp:denisegottfredson:t0062",
+   "origin": "plain",
+   "ask_id": "e2c42d111712",
+   "claim_no": 1,
+   "asked": "Do drug courts work according to experiments?",
+   "claim_text": "Denise Gottfredson said drug treatment courts are an effective intervention.",
+   "spans": [
+    [
+     0,
+     196
+    ]
+   ],
+   "notes": []
+  },
+  "A091": {
+   "task": "claim",
+   "turn": "ohcp:martin-schwartz:t0006",
+   "origin": "flagged",
+   "ask_id": "c919c8972d56",
+   "claim_no": 2,
+   "asked": "Who dropped accounting for sociology as an undergraduate?",
+   "claim_text": "Martin Schwartz dropped accounting for sociology as an undergraduate.",
+   "spans": [
+    [
+     107,
+     214
+    ],
+    [
+     411,
+     469
+    ]
+   ],
+   "notes": [
+    "AI wording check: the passage may not say this."
+   ]
+  },
+  "A092": {
+   "task": "claim",
+   "turn": "ohcp:joanmccord:t0080",
+   "origin": "plain",
+   "ask_id": "0ab3cec596ad",
+   "claim_no": 7,
+   "asked": "What did Joan McCord say about the Cambridge-Somerville Youth Study?",
+   "claim_text": "Joan McCord said that at least for many of the variables, we seem to be finding the same thing across time and across locations.",
+   "spans": [
+    [
+     507,
+     613
+    ]
+   ],
+   "notes": []
+  },
+  "A093": {
+   "task": "claim",
+   "turn": "ohcp:robertbohm:t0036",
+   "origin": "flagged",
+   "ask_id": "1b2c3bc5d0b1",
+   "claim_no": 5,
+   "asked": "How did Richard Quinney influence Akers?",
+   "claim_text": "Richard Quinney's books Critique of Legal Order and Class, State, & Crime were huge influences on Robert Bohm.",
+   "spans": [
+    [
+     104,
+     218
+    ]
+   ],
+   "notes": [
+    "The claim names Richard Quinney, who is not the speaker of this passage."
+   ]
+  },
+  "A094": {
+   "task": "claim",
+   "turn": "ohcp:frankehagan:t0098",
+   "origin": "flagged",
+   "ask_id": "2d67227b3449",
+   "claim_no": 1,
+   "asked": "Which criminologist moved into a neighborhood with gangs and ended up studying it?",
+   "claim_text": "Frank E. Hagan moved to Cleveland and lived in a gang neighborhood.",
+   "spans": [
+    [
+     127,
+     235
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (probably). The claim does not."
+   ]
+  },
+  "A095": {
+   "task": "claim",
+   "turn": "ohcp:fredaadler:t0034",
+   "origin": "plain",
+   "ask_id": "10ee31954550",
+   "claim_no": 2,
+   "asked": "Was it hard to get historical research accepted by criminology journals?",
+   "claim_text": "Criminology journals historically had a preference for empirical research over theoretical research.",
+   "spans": [
+    [
+     155,
+     289
+    ],
+    [
+     323,
+     479
+    ]
+   ],
+   "notes": []
+  },
+  "A096": {
+   "task": "claim",
+   "turn": "ohcp:danielnagin:t0007",
+   "origin": "plain",
+   "ask_id": "a669d2daa5c9",
+   "claim_no": 1,
+   "asked": "Which scholar was robbed or threatened with a weapon as a child in New York?",
+   "claim_text": "Daniel Nagin was robbed in the subway in New York as a child.",
+   "spans": [
+    [
+     14,
+     247
+    ]
+   ],
+   "notes": []
+  },
+  "A097": {
+   "task": "claim",
+   "turn": "ohcp:marvinwolfgang:t0054",
+   "origin": "plain",
+   "ask_id": "4fff393d8fbe",
+   "claim_no": 8,
+   "asked": "What did Marvin Wolfgang say about the subculture of violence?",
+   "claim_text": "Marvin Wolfgang believed that the subculture of violence is a concept that he felt strongly about and that he considered to be one of his most important works.",
+   "spans": [
+    [
+     398,
+     529
+    ]
+   ],
+   "notes": []
+  },
+  "A098": {
+   "task": "claim",
+   "turn": "ohcp:sonjasnacken:t0048",
+   "origin": "plain",
+   "ask_id": "71a95b104be9",
+   "claim_no": 8,
+   "asked": "How does European criminology differ from American criminology?",
+   "claim_text": "American criminology is more focused on quantitative methods than European criminology.",
+   "spans": [
+    [
+     389,
+     442
+    ]
+   ],
+   "notes": []
+  },
+  "A099": {
+   "task": "claim",
+   "turn": "ohcp:frankscarpitti:t0024",
+   "origin": "flagged",
+   "ask_id": "2fe303b35f81",
+   "claim_no": 3,
+   "asked": "How did federal money in the 1970s fuel the growth of criminal justice programs?",
+   "claim_text": "The federal funding from the LEAA encouraged universities to develop criminal justice curricula, which often shifted from criminology programs due to the availability of money.",
+   "spans": [
+    [
+     1341,
+     1548
+    ]
+   ],
+   "notes": [
+    "The claim uses 'due to' (cause). The passage does not use that word.",
+    "The claim uses 'often' (amount). The passage does not use that word."
+   ]
+  },
+  "A100": {
+   "task": "claim",
+   "turn": "ohcp:normcarlson:t0015",
+   "origin": "plain",
+   "ask_id": "abf7fe2401f7",
+   "claim_no": 1,
+   "asked": "How could you tell which prisoners were informers?",
+   "claim_text": "A deputy warden had a group of snitches, inmates who were informants for him.",
+   "spans": [
+    [
+     83,
+     187
+    ]
+   ],
+   "notes": []
+  },
+  "A101": {
+   "task": "claim",
+   "turn": "ohcp:robertbohm:t0028",
+   "origin": "flagged",
+   "ask_id": "a13d7fb14fc3",
+   "claim_no": 1,
+   "asked": "What happened when a student left C. Ray Jeffery for another dissertation advisor?",
+   "claim_text": "A student switched dissertation advisors from C. Ray Jeffery to Ted Chiricos, which was not an easy thing to do.",
+   "spans": [
+    [
+     43,
+     187
+    ]
+   ],
+   "notes": [
+    "The claim names C. Ray Jeffery, who is not the speaker of this passage."
+   ]
+  },
+  "A102": {
+   "task": "claim",
+   "turn": "ohcp:greshamsykes:t0045",
+   "origin": "plain",
+   "ask_id": "4081ab72cbf5",
+   "claim_no": 5,
+   "asked": "What were the prison guards like in Sykes's study?",
+   "claim_text": "Sykes said he does not think it is true at many institutions that guards have incredible behavior.",
+   "spans": [
+    [
+     461,
+     506
+    ]
+   ],
+   "notes": []
+  },
+  "A103": {
+   "task": "claim",
+   "turn": "ohcp:terriemoffitt:t0112",
+   "origin": "flagged",
+   "ask_id": "e403a9d33aa4",
+   "claim_no": 3,
+   "asked": "Why is it getting harder to recruit people for long-term studies?",
+   "claim_text": "Recruitment rates for new studies are often less than 50%.",
+   "spans": [
+    [
+     338,
+     508
+    ]
+   ],
+   "notes": [
+    "The claim uses 'often' (amount). The passage does not use that word."
+   ]
+  },
+  "A104": {
+   "task": "claim",
+   "turn": "ohcp:jackpgibbs:t0020",
+   "origin": "plain",
+   "ask_id": "d32d0a0ed727",
+   "claim_no": 1,
+   "asked": "What theory links suicide rates to how well people's social roles fit together?",
+   "claim_text": "The theory suggests that the greater the status integration, the greater the stability and durability of social relations, which is related to the suicide rate.",
+   "spans": [
+    [
+     362,
+     573
+    ]
+   ],
+   "notes": []
+  },
+  "A105": {
+   "task": "claim",
+   "turn": "ohcp:joanmccord:t0080",
+   "origin": "flagged",
+   "ask_id": "0ab3cec596ad",
+   "claim_no": 4,
+   "asked": "What did Joan McCord say about the Cambridge-Somerville Youth Study?",
+   "claim_text": "Joan McCord said that David Farrington initiated a study in London on the model of the Cambridge-Somerville examination has many of the same variables collected in a different culture at a different period of time.",
+   "spans": [
+    [
+     145,
+     337
+    ]
+   ],
+   "notes": [
+    "The claim names David Farrington, who is not the speaker of this passage."
+   ]
+  },
+  "A106": {
+   "task": "claim",
+   "turn": "ohcp:sallysimpson:t0029",
+   "origin": "flagged",
+   "ask_id": "e46b57ca4182",
+   "claim_no": 1,
+   "asked": "Why is there so little research on corporate offending?",
+   "claim_text": "There is a lack of research on why women offend, as the literature at the time was focused more on women's victimization.",
+   "spans": [
+    [
+     510,
+     897
+    ]
+   ],
+   "notes": [
+    "The speaker hedges (i think). The claim does not."
+   ]
+  }
+ }
+}
