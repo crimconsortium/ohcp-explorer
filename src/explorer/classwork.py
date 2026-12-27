@@ -40,6 +40,12 @@ TASKS = {
         "intro": "Transcribers sometimes mishear names. Software guessed that two spellings refer to the same person or thing. Similar names can also belong to two different people, so look for evidence.",
         "question": "Do the two spellings refer to the same person or thing here?", "options": [SAME, "Different", UNSURE],
         "kinds_question": None, "kinds": [], "none": None},
+    "relevance": {
+        "prefix": "R", "title": "Does this answer the question?",
+        "intro": "A search tool is only as good as the passages it finds. You will see a question and a passage, and decide whether the passage answers it. An AI assistant drafted the questions. You are not told how each passage was found.",
+        "question": "Does the marked turn answer the question?", "options": ["Answers it", "Answers part of it", "Does not answer it", UNSURE],
+        "kinds_question": "How does it relate to the question? Choose every category that fits.",
+        "kinds": ["First-hand account", "The speaker's opinion", "Same topic, different question", "Same words, different meaning", "Wrong person, place or time", "Needs the turns around it", "The question itself is unclear"], "none": None},
 }
 MEMO = {
     "hardest": "Which category was hardest to apply, and why? Point to at least one passage by its number.",
@@ -47,6 +53,10 @@ MEMO = {
     "rule": "Suggest one rule that would help the software find these problems better.",
     "ai_use": "Did you use an AI tool for any part of this? If so, say which and how. If not, write \"No\".",
 }
+MEMO_FOR = {"relevance": {
+    "hardest": "Which question was hardest to judge, and why? Point to at least one passage by its number.",
+    "rule": "Suggest one change that would help the search tool find better passages.",
+    "missing": "Write one new question a researcher might ask of these interviews, and say why it would be hard to answer by searching for words."}}
 FLAGS_FOR = {"speaker": ("label_", "speaker_"), "content": ("sensitive_",), "name": ("name_variant", "likely_mishearing")}
 
 
@@ -103,6 +113,11 @@ def plan(db: sqlite3.Connection, name: str, blocks: int = 25, seed: int = 1) -> 
             "items": {i["id"]: {k: v for k, v in i.items() if k != "id"} for i in sorted(pool, key=lambda i: i["id"])}}
 
 
+def memo_for(a: dict) -> dict:
+    tasks = {i["task"] for i in a["items"].values()}
+    return MEMO | (MEMO_FOR.get(tasks.pop(), {}) if len(tasks) == 1 else {})
+
+
 def plan_path(col: Collection, name: str) -> Path:
     return col.dir / "assignments" / f"{name}.json"
 
@@ -145,6 +160,8 @@ def show_item(db: sqlite3.Connection, col: Collection, iid: str, it: dict) -> di
            "turns": [{"label": n["label"].strip(), "text": n["text"], "mark": n["id"] == it["turn"]} for n in near]}
     if it["task"] == "speaker":
         out["options"] = [*people_on(db, t["interview_id"]), MIXED, UNSURE]
+    if it["task"] == "relevance":
+        out["ask"] = it["question"]
     if it["task"] == "name":
         out |= {"variant": it["variant"], "canonical": it["canonical"]}
     return out
@@ -161,14 +178,19 @@ def packet(db: sqlite3.Connection, col: Collection, a: dict, coder: str) -> str:
     parts = []
     for task, spec in TASKS.items():
         ids = [i for i in mine if a["items"][i]["task"] == task]
+        if not ids:
+            continue
         rng.shuffle(ids)
+        if task == "relevance":     # keep each question's passages together, in no telling order
+            first = list(dict.fromkeys(a["items"][i]["question_id"] for i in ids))
+            ids.sort(key=lambda i: first.index(a["items"][i]["question_id"]))
         extra = [c for c in adopted_categories(col) if c["task"] == task]
         parts.append({"task": task} | {k: spec[k] for k in ("title", "intro", "question", "options", "kinds_question", "none")} |
                      {"kinds": spec["kinds"] + [c["name"] for c in extra], "help": {c["name"]: c["definition"] for c in extra},
                       "items": [show_item(db, col, i, a["items"][i]) for i in ids]})
     data = {"packet": f"{col.id}/{a['assignment']}", "file": f"{col.id.upper()}_{a['assignment']}_{coder}", "coder": coder, "collection": col.cfg["name"],
             "license": col.cfg["data_license"], "attribution": col.cfg["attribution"], "commit": a["source_commit"],
-            "fields": FIELDS, "confidence": CONFIDENCE, "basis": BASIS, "skip": SKIP, "memo": MEMO, "parts": parts}
+            "foot": "Software chose the passages." + (" An AI assistant drafted the questions, and nothing here shows the answer it expected." if any(p["task"] == "relevance" for p in parts) else " No AI-written suggestions are shown here."), "fields": FIELDS, "confidence": CONFIDENCE, "basis": BASIS, "skip": SKIP, "memo": memo_for(a), "parts": parts}
     html = (Path(__file__).parent / "templates" / "packet.html").read_text(encoding="utf-8")
     # Transcript text is data: escaping "<" stops any of it from being read as page code.
     return html.replace("__TITLE__", f"{col.cfg['name']}: class review {coder}").replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
@@ -304,15 +326,18 @@ def report(db: sqlite3.Connection, col: Collection, name: str, folder: Path | No
         people.append((c, f"{len(ans)} of {r['assigned']}", sum(x["answer"] == SKIP for x in ans), round(sum(len(x["text"].split()) for x in ans) / max(1, len(ans))),
                        sum(x["basis"] == BASIS[1] for x in ans), sum(1 for k in r["categories"]), f"{sum(bool(v) for v in r['memo'].values())} of {len(MEMO)}", len(days),
                        f"{sum(v == x['top'] for x, v in mine)} of {len(mine)}" if mine else "", r["consent"] or "Not answered"))
-    write_csv(out / "decisions.csv", ["approve", "status", "item_id", "turn_id", "task", "class_answer", "votes_for", "votes_total", "all_answers", "categories", "software_suggestion", "reasons"],
+    write_csv(out / "decisions.csv", ["approve", "status", "item_id", "turn_id", "task", "class_answer", "votes_for", "votes_total", "all_answers", "categories", "software_suggestion", "reasons", "question"],
               [("yes" if r["settled"] else "", r["status"], r["id"], r["turn"], r["task"], r["top"], r["for"], r["of"], tally(r), kinds(r), notes.get(r["turn"], ""),
-                " // ".join(v["text"] for v in r["votes"] if v["text"])) for r in d["results"]])
+                " // ".join(v["text"] for v in r["votes"] if v["text"]), r.get("question", "")) for r in d["results"]])
     cats = [(task, n, v["definition"], v["excludes"], c, sum(n in x["kinds"] for x in r["answers"].values() if x["task"] == task),
              ", ".join(sorted(i for i, x in r["answers"].items() if x["task"] == task and n in x["kinds"])))
             for c, r in sorted(d["returns"].items()) if r["consent"] == "Yes" for (task, n), v in sorted(r["categories"].items())]
     write_csv(out / "student_categories.csv", ["adopt_as", "task", "name", "definition", "does_not_include", "proposed_by", "times_used", "items"], [("", *c) for c in cats])
     agree = []
+    used = {i["task"] for i in d["plan"]["items"].values()}
     for task, spec in TASKS.items():
+        if task not in used:
+            continue
         rs = [r for r in d["results"] if r["task"] == task and r["of"] >= 2]
         vals = []
         for r in rs:
@@ -324,10 +349,25 @@ def report(db: sqlite3.Connection, col: Collection, name: str, folder: Path | No
     missed = [r for r in rand if RELEASE[r["top"]] != "publish"]
     caught = [r for r in d["results"] if r["task"] == "content" and r["origin"] == "flagged" and r["settled"]]
     fine = [r for r in caught if RELEASE[r["top"]] == "publish"]
-    memos = [(c, r["memo"][k]) for k in MEMO for c, r in sorted(d["returns"].items()) if r["memo"].get(k)]
-    wrote = "\n".join(f"**{q}**\n\n" + (table(["Code", "Answer"], [(c, r["memo"][k]) for c, r in sorted(d["returns"].items()) if r["memo"].get(k)]) or "") for k, q in MEMO.items()) if memos else "No answers yet.\n"
     link = lambda t: f"`{t.split(':', 1)[1]}`"
-    row = lambda r: (r["id"], link(r["turn"]), tally(r), kinds(r), notes.get(r["turn"], ""))
+    row = lambda r: (r["id"], link(r["turn"]) + (f" {r['question_id']}: {r['question']}" if "question" in r else ""), tally(r), kinds(r), notes.get(r["turn"], ""))
+    if any(i["task"] == "relevance" for i in d["plan"]["items"].values()):
+        rel = [r for r in d["results"] if r["task"] == "relevance"]
+        draft = {q["id"]: q["turn_id"] for q in csv.DictReader((col.dir / "questions.csv").open(encoding="utf-8", newline=""))}
+        per = []
+        for q in sorted({r["question_id"] for r in rel}):
+            some = [r for r in rel if r["question_id"] == q]
+            mine = next((r for r in some if r["turn"] == draft.get(q)), None)
+            per.append((q, some[0]["question"], len(some), sum(r["settled"] for r in some), sum(r["settled"] and r["top"] == "Answers it" for r in some), mine["top"] if mine and mine["settled"] else "No agreement yet"))
+        software = "The first number is passages with at least one answer.\n\n" + table(["ID", "Question", "Passages", "Agreed", "Agreed: answers it", "Class on the drafted answer"], per) + "\nAfter you approve the answers, `explorer evaluate` scores each kind of search against them.\n"
+    else:
+        software = f"""**False alarms.** Of {len(caught)} sensitive passages the software flagged, with an agreed answer, the class would simply show {len(fine)}.
+
+**Misses.** Of {len(rand)} randomly chosen passages with an agreed answer, the class would add a notice to or hold back {len(missed)}. The software had flagged none of them. They were drawn from {d['plan']['random_pool']:,} unflagged interviewee turns of 40 to 250 words, so this says nothing about shorter or longer turns.
+
+{table(["Item", "Turn", "Answers", "Categories", "Software suggested"], map(row, missed)) if missed else ""}"""
+    memos = [(c, r["memo"][k]) for k in MEMO for c, r in sorted(d["returns"].items()) if r["memo"].get(k)]
+    wrote = "\n".join(f"**{q}**\n\n" + (table(["Code", "Answer"], [(c, r["memo"][k]) for c, r in sorted(d["returns"].items()) if r["memo"].get(k)]) or "") for k, q in memo_for(d["plan"]).items()) if memos else "No answers yet.\n"
     disc = [r for r in d["results"] if r["status"] == "Discuss"]
     rec = [r for r in d["results"] if r["status"] == "Needs more evidence"]
     md = f"""# Class review results: {name}
@@ -360,11 +400,7 @@ To adopt one, write its final name in the `adopt_as` column of `student_categori
 
 ## 6. How well the software did
 
-**False alarms.** Of {len(caught)} sensitive passages the software flagged, with an agreed answer, the class would simply show {len(fine)}.
-
-**Misses.** Of {len(rand)} randomly chosen passages with an agreed answer, the class would add a notice to or hold back {len(missed)}. The software had flagged none of them. They were drawn from {d['plan']['random_pool']:,} unflagged interviewee turns of 40 to 250 words, so this says nothing about shorter or longer turns.
-
-{table(["Item", "Turn", "Answers", "Categories", "Software suggested"], map(row, missed)) if missed else ""}
+{software}
 ## 7. What students wrote
 
 {wrote}
@@ -395,7 +431,9 @@ def adopt(db: sqlite3.Connection, col: Collection, name: str, by: str) -> dict:
     a, out, today = load_plan(col, name), col.data / "class" / name, date.today().isoformat()
     rows = [r for r in csv.DictReader((out / "decisions.csv").open(encoding="utf-8-sig", newline="")) if r["approve"].strip().lower() == "yes"]
     have = {(r["turn_id"], r["task"]): r["decision"] for r in load_decisions(col)}
-    decided, aliases = [], []
+    decided, aliases, judged = [], [], []
+    from .evaluate import judged as load_judged
+    seen_rel = load_judged(col)
     known = {(r["variant"], r["canonical"]) for r in col.approved_aliases()}
     for r in rows:
         it = a["items"][r["item_id"]]
@@ -407,7 +445,10 @@ def adopt(db: sqlite3.Connection, col: Collection, name: str, by: str) -> dict:
             if r["class_answer"] == SAME and pair not in known:
                 known.add(pair)
                 aliases.append((*pair, by, today, f"{name}: {r['votes_for']} of {r['votes_total']} students"))
-        if have.get((it["turn"], it["task"])) != r["class_answer"]:
+        if it["task"] == "relevance":
+            if seen_rel.get(it["question_id"], {}).get(it["turn"]) != r["class_answer"]:
+                judged.append((it["question_id"], it["turn"], r["class_answer"], r["votes_for"], r["votes_total"], name, by, today))
+        elif have.get((it["turn"], it["task"])) != r["class_answer"]:
             decided.append((it["turn"], it["task"], r["class_answer"], r["votes_for"], r["votes_total"], name, by, today))
     cats, seen = [], {(c["task"], c["name"]) for c in adopted_categories(col)}
     for r in csv.DictReader((out / "student_categories.csv").open(encoding="utf-8-sig", newline="")):
@@ -415,10 +456,12 @@ def adopt(db: sqlite3.Connection, col: Collection, name: str, by: str) -> dict:
         if key[1] and key not in seen:
             seen.add(key)
             cats.append((*key, r["definition"], r["does_not_include"], name, by, today))
+    if judged:
+        append_rows(col.dir / "relevance.csv", ["question_id", *[f for f in DECISION_FIELDS if f != "task"]], judged)
     append_rows(col.dir / "class_decisions.csv", DECISION_FIELDS, decided)
     append_rows(col.dir / "name_aliases.csv", ["variant", "canonical", "approved_by", "approved_on", "note"], aliases)
     append_rows(col.dir / "categories.csv", ["task", "name", "definition", "does_not_include", "assignment", "approved_by", "approved_on"], cats)
-    return {"decisions": len(decided), "aliases": len(aliases), "categories": len(cats)}
+    return {"decisions": len(decided) + len(judged), "aliases": len(aliases), "categories": len(cats)}
 
 
 def load_decisions(col: Collection) -> list[dict]:

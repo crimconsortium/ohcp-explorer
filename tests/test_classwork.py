@@ -26,7 +26,7 @@ def lab(col):
     tmp_path.mkdir(parents=True)
     source = c.source
     c.dir = Path(shutil.copytree(col.dir, tmp_path / "ohcp"))
-    for f in ("class_decisions.csv", "categories.csv"):
+    for f in ("class_decisions.csv", "categories.csv", "relevance.csv"):
         (c.dir / f).unlink(missing_ok=True)
     c.data = tmp_path / "data"
     c.data.mkdir()
@@ -152,6 +152,31 @@ def test_a_later_file_from_the_same_student_replaces_the_first(lab):
     d = W.read_all(db, c, NAME)
     assert d["returns"]["C01"]["file"] == "C01x.csv" and d["replaced"] == [("C01.csv", "C01")]
     assert not any(r["settled"] for r in d["results"])     # one student is never "the class"
+
+
+def test_judged_search_results_become_the_answer_key(lab):
+    from explorer import evaluate as V
+    c, db = lab
+    name = "review-2"
+    folder = W.make(db, c, name, 3).parent / "returns"
+    a = W.load_plan(c, name)
+    base = {f: "" for f in W.FIELDS} | {"packet": f"ohcp/{name}", "last_saved": "2027-02-01T10:00:00Z"}
+    for coder in ("C01", "C02", "C03"):
+        with (folder / f"{coder}.csv").open("w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, W.FIELDS)
+            w.writeheader()
+            w.writerow(base | {"coder": coder, "record": "consent", "answer": "Yes"})
+            for i in W.coder_items(a, coder):
+                w.writerow(base | {"coder": coder, "record": "answer", "task": "relevance", "item_id": i, "turn_id": a["items"][i]["turn"], "answer": V.ANSWERS,
+                                   "kinds": "First-hand account", "confidence": "Sure", "basis": W.BASIS[0], "text": "It says so."})
+    out = W.report(db, c, name)
+    assert "Class on the drafted answer" in (out / "CLASS_REPORT.md").read_text(encoding="utf-8")
+    n = W.adopt(db, c, name, "Test Lead")["decisions"]
+    assert n >= len(a["shared"]) and W.adopt(db, c, name, "Test Lead")["decisions"] == 0
+    got = V.judged(c)
+    assert {t for q in got.values() for t in q} >= {a["items"][i]["turn"] for i in a["shared"]}
+    db.close()
+    build(c).close()      # these judgments do not change any speaker or release decision
 
 
 def test_alpha_matches_known_values():

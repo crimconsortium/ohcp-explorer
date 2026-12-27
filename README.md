@@ -17,7 +17,9 @@ This is an early build. The table says what exists, not what is planned.
 |---|---|
 | Transcript database with speakers, exact positions and stable IDs | Working |
 | Quality checks, file inventory and proposed release filter | Working, awaiting human review |
-| Search | Not built |
+| Search with filters and surrounding turns | Working from the command line |
+| Exact-quote checker | Working |
+| Student packets for checking transcripts and search | Working, not yet tried by a student |
 | Asking questions | Not built |
 | Coding, alone or as a class | Not built |
 | Public website | Not built |
@@ -34,6 +36,7 @@ pip install -e ".[dev]"
 explorer fetch                  downloads the transcripts at a fixed version
 explorer build                  builds the local database, in seconds
 explorer turn ohcp:marvinwolfgang:t0062
+explorer search "drug courts"    finds passages, best first
 explorer report                 writes the reports folder
 pytest
 ```
@@ -44,7 +47,7 @@ It starts with the [Oral History of Criminology Project](https://www.criminology
 
 ## Read next
 
-[Quality report](reports/QA_REPORT.md) · [Project](docs/PROJECT.md) · [Requirements](docs/REQUIREMENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Methodology](docs/METHODOLOGY.md) · [Testing](docs/TESTING.md) · [Decisions](docs/DECISIONS.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md) · [Reuse check](docs/REUSE.md) · [Budget](docs/BUDGET.md) · [Handoff](docs/HANDOFF.md) · [Changelog](CHANGELOG.md)
+[Quality report](reports/QA_REPORT.md) · [Search test](reports/SEARCH_TEST.md) · [Class guide](docs/CLASS_GUIDE.md) · [Project](docs/PROJECT.md) · [Requirements](docs/REQUIREMENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Methodology](docs/METHODOLOGY.md) · [Testing](docs/TESTING.md) · [Decisions](docs/DECISIONS.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md) · [Reuse check](docs/REUSE.md) · [Budget](docs/BUDGET.md) · [Handoff](docs/HANDOFF.md) · [Changelog](CHANGELOG.md)
 
 ## Licenses
 

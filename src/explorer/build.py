@@ -32,6 +32,7 @@ def section(turn_words: int, text: str, role: str, order: int, total: int, cfg: 
 def build(col: Collection) -> sqlite3.Connection:
     from .classwork import apply_decisions
     from .qa import run_checks
+    from .search import build_index
     verify(col)
     col.data.mkdir(parents=True, exist_ok=True)
     col.db_path.unlink(missing_ok=True)
@@ -108,6 +109,7 @@ def build(col: Collection) -> sqlite3.Connection:
                    (c["source"][key], sha256(path.read_bytes()), "metadata", "excluded", "Used to cross-check counts.", None, None))
     run_checks(db, col)
     apply_decisions(db, col)
+    build_index(db)
     db.commit()
     return db
 

@@ -39,6 +39,10 @@ recital_words = 90
 recital_cues = ["professor", "received", "degree", "ph.d", "doctorate", "author", "published", "award", "fellow", "president", "university", "career", "served", "editor", "books", "articles"]
 citation_cues = ["award", "citation", "recognition", "honor", "presented", "medal", "fellow", "contributions"]
 
+[search]
+# Words that describe nearly everyone here, so they do not help a search.
+common_words = ["interviewee", "interviewees", "criminologist", "criminologists"]
+
 [qa]
 # "American ____ of Criminology" with anything but the expected word is probably misheard.
 phrase_checks = [

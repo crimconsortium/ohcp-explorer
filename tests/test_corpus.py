@@ -93,7 +93,8 @@ def test_public_export_is_blocked_until_approved(db, col):
 
 
 def test_core_never_mentions_this_collection():
-    for p in (Path(__file__).parents[1] / "src").rglob("*.py"):
+    src = Path(__file__).parents[1] / "src"
+    for p in [*src.rglob("*.py"), *src.rglob("*.html")]:
         text = p.read_text(encoding="utf-8")
         text = text.replace('name: str = "ohcp"', "").replace('default="ohcp"', "")
         assert not re.search(r"ohcp|wolfgang|criminolog", text, re.I), p.name

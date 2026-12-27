@@ -12,6 +12,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+meaning = ["fastembed>=0.7", "numpy"]
 
 [project.scripts]
 explorer = "explorer.cli:main"

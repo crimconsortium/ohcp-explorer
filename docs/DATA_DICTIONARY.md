@@ -27,5 +27,13 @@ Positions count characters from the start of the file, beginning at 0.
 
 **Role** is `interviewee`, `interviewer`, `panelist`, `other` (crew or unnamed) or `unresolved`.
 
+## Search files
+
+| File | One row is |
+|---|---|
+| `turn_fts` (in the database) | a turn's words, the interviewee's name and the question before it |
+| `questions.csv` | a test question, the turn it was written from, and whether it was used for adjusting or held back |
+| `relevance.csv` | an approved class judgment of one passage for one question (appears after the first approval) |
+
 ## Tables ready for later
 run, codebook, code (manifest or latent), coder, assignment, coding, adjudication. A changed coding or decision adds a row that points to the one it replaces, so history is kept.

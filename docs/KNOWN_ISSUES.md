@@ -8,4 +8,6 @@
 - **Three bonus recordings** have no transcript: Geis, Radzinowicz and Chesney-Lind.
 - **Recital and citation tags** are approximate. Only two award citations were found at the end of interviews; others may sit inside opening recitals.
 - **Sensitive material** is found by word patterns and will be incomplete.
+- **Search misses reworded ideas.** Keyword search missed 9 of the 44 drafted answers in its first ten results. Students' judgments will show how many other good passages it found instead.
+- **Search questions are the assistant's.** They are provisional until students judge them.
 - **Local AI is untested.** The connected Windows laptop has no Ollama. The computer with the RTX card is not connected.

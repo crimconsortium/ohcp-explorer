@@ -18,6 +18,15 @@ Everyone checks the same 62 passages, so you can compare the whole class. Each s
 
 Set aside two to three hours. That is an estimate; nobody has timed it yet. Try packet C01 yourself first.
 
+## Two assignments
+
+| Name | Students | Improves |
+|---|---|---|
+| `review-1` | Check speakers, sensitive passages and names | The transcripts and the public site |
+| `review-2` | Judge whether passages answer a question | Search |
+
+The table above and the text below describe `review-1`. For `review-2`, see "The search assignment" at the end. They can be given in either order.
+
 ## Before class
 
 1. Give each student a code: C01, C02 and so on, in order, with no gaps. Neighboring codes share passages.
@@ -47,10 +56,10 @@ You choose whether your answers may be used to improve the tool. Your choice doe
 
 ## When files come back
 
-On Windows, open `Class review.cmd` in the project folder.
+On Windows, open `Class review.cmd` in the project folder and choose the assignment.
 
 1. Press 1. Put the students' files in the folder that opens.
-2. Open it again and press 2. The results folder opens.
+2. Open it again, choose the same assignment and press 2. The results folder opens.
 3. Read `CLASS_REPORT.md`. It shows who did what, what the class agreed on, what to discuss, the new categories and the students' written answers.
 4. After discussion, open `decisions.csv`. Agreed answers already say `yes`. Change any you reject, and add `yes` to any you accept.
 5. To adopt a student category, write its name under `adopt_as` in `student_categories.csv`. Give similar categories the same name to merge them.
@@ -75,3 +84,32 @@ Do not grade on matching the class. A student who disagrees may be right. The fi
 - Student work is an education record in the United States (FERPA). The tool keeps returned files in `data/`, which is never sent to GitHub. Approved answers are stored without student codes.
 - If you plan to publish about the students' answers, ask your ethics board first. Using them to correct the tool is a different purpose, and your board decides whether it needs review.
 - Students who answer "No" to the last question still get credit. Their answers and categories stay out of the class results.
+
+## The search assignment
+
+`review-2` teaches relevance judging, which is how search tools are tested. Each student sees six questions. For each, they read several passages and decide whether each one answers it, answers part of it, or does not. They sort the reasons into categories and can add their own.
+
+- Two questions go to everyone, for class discussion. The other four are shared with neighboring codes.
+- Twenty students cover every question. A smaller class covers fewer.
+- Students are told an AI assistant drafted the questions. They are not told how a passage was found or which answer was expected.
+- After you approve, run `explorer evaluate`. The search test is scored again against the class's answers.
+
+Assignment text to paste:
+
+```
+Class review: judging search results
+
+You will test a search tool built for the Oral History of Criminology Project.
+
+1. Download the packet with your code. Open it in Chrome, Edge or Firefox on a computer.
+2. Read each question, then each passage. Decide whether the marked turn answers the question, and give a reason.
+3. When the given categories do not fit, add your own. Give each one a name, a definition and a limit.
+4. Answer the four questions on the Finish page.
+5. Choose "Save my file". Submit the file that ends in _complete.csv. Do not put your name in it.
+
+Work on your own. "Can't tell" is an acceptable answer when you explain why.
+
+Some passages may mention violence, abuse, illness or death. You may skip any passage without giving a reason.
+
+You choose whether your answers may be used to improve the tool. Your choice does not affect your grade.
+```

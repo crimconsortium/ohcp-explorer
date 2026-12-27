@@ -1,0 +1,2696 @@
+{
+ "assignment": "review-2",
+ "source_commit": "72f5b65d83ad7080e012f2e3fc302d48a18c701b",
+ "seed": 2,
+ "random_pool": 0,
+ "shared": [
+  "R238",
+  "R230",
+  "R125",
+  "R080",
+  "R279",
+  "R249",
+  "R253",
+  "R220",
+  "R176",
+  "R231",
+  "R252",
+  "R235"
+ ],
+ "blocks": [
+  [
+   "R258",
+   "R097",
+   "R178",
+   "R108",
+   "R264",
+   "R254",
+   "R163",
+   "R029",
+   "R161",
+   "R059",
+   "R145",
+   "R204",
+   "R172"
+  ],
+  [
+   "R275",
+   "R200",
+   "R015",
+   "R224",
+   "R263",
+   "R276",
+   "R046",
+   "R246",
+   "R175",
+   "R002",
+   "R180",
+   "R190",
+   "R105",
+   "R281",
+   "R207"
+  ],
+  [
+   "R243",
+   "R174",
+   "R257",
+   "R173",
+   "R068",
+   "R047",
+   "R140",
+   "R241",
+   "R022",
+   "R039",
+   "R071",
+   "R027",
+   "R099",
+   "R129",
+   "R277",
+   "R137"
+  ],
+  [
+   "R033",
+   "R205",
+   "R256",
+   "R169",
+   "R052",
+   "R144",
+   "R088",
+   "R233",
+   "R177",
+   "R247",
+   "R188",
+   "R212",
+   "R040",
+   "R270"
+  ],
+  [
+   "R067",
+   "R155",
+   "R032",
+   "R223",
+   "R124",
+   "R123",
+   "R042",
+   "R061",
+   "R219",
+   "R132",
+   "R201",
+   "R089",
+   "R316",
+   "R191"
+  ],
+  [
+   "R114",
+   "R296",
+   "R222",
+   "R189",
+   "R260",
+   "R011",
+   "R063",
+   "R005",
+   "R158",
+   "R070",
+   "R057",
+   "R248",
+   "R056",
+   "R278"
+  ],
+  [
+   "R237",
+   "R075",
+   "R194",
+   "R096",
+   "R210",
+   "R009",
+   "R149",
+   "R048",
+   "R285",
+   "R267",
+   "R156",
+   "R101",
+   "R106",
+   "R128",
+   "R121",
+   "R298"
+  ],
+  [
+   "R218",
+   "R041",
+   "R273",
+   "R055",
+   "R134",
+   "R012",
+   "R079",
+   "R206",
+   "R085",
+   "R117",
+   "R193",
+   "R268",
+   "R060",
+   "R312",
+   "R120",
+   "R127"
+  ],
+  [
+   "R168",
+   "R192",
+   "R196",
+   "R240",
+   "R154",
+   "R122",
+   "R269",
+   "R295",
+   "R087",
+   "R274",
+   "R062",
+   "R217",
+   "R310"
+  ],
+  [
+   "R112",
+   "R044",
+   "R019",
+   "R076",
+   "R058",
+   "R021",
+   "R195",
+   "R236",
+   "R160",
+   "R053",
+   "R119",
+   "R215",
+   "R292",
+   "R126",
+   "R228",
+   "R293"
+  ],
+  [
+   "R286",
+   "R227",
+   "R008",
+   "R170",
+   "R006",
+   "R139",
+   "R030",
+   "R297",
+   "R184",
+   "R165",
+   "R203",
+   "R133",
+   "R179",
+   "R025",
+   "R148",
+   "R280"
+  ],
+  [
+   "R202",
+   "R162",
+   "R239",
+   "R074",
+   "R303",
+   "R208",
+   "R319",
+   "R003",
+   "R013",
+   "R261",
+   "R318",
+   "R321",
+   "R282",
+   "R242",
+   "R214"
+  ],
+  [
+   "R226",
+   "R225",
+   "R110",
+   "R211",
+   "R090",
+   "R007",
+   "R216",
+   "R098",
+   "R136",
+   "R143",
+   "R016",
+   "R167",
+   "R045"
+  ],
+  [
+   "R234",
+   "R315",
+   "R054",
+   "R102",
+   "R138",
+   "R287",
+   "R113",
+   "R093",
+   "R187",
+   "R017",
+   "R081",
+   "R035",
+   "R065",
+   "R265",
+   "R198",
+   "R107"
+  ],
+  [
+   "R091",
+   "R064",
+   "R094",
+   "R023",
+   "R147",
+   "R146",
+   "R072",
+   "R020",
+   "R049",
+   "R317",
+   "R153",
+   "R151",
+   "R152",
+   "R305",
+   "R300",
+   "R213"
+  ],
+  [
+   "R250",
+   "R314",
+   "R082",
+   "R073",
+   "R244",
+   "R103",
+   "R100",
+   "R018",
+   "R135",
+   "R255",
+   "R294",
+   "R157",
+   "R078",
+   "R141",
+   "R299"
+  ],
+  [
+   "R311",
+   "R010",
+   "R199",
+   "R069",
+   "R037",
+   "R309",
+   "R308",
+   "R115",
+   "R291",
+   "R288",
+   "R066",
+   "R001",
+   "R283"
+  ],
+  [
+   "R307",
+   "R095",
+   "R289",
+   "R185",
+   "R271",
+   "R322",
+   "R034",
+   "R221",
+   "R313",
+   "R171",
+   "R111",
+   "R142",
+   "R266",
+   "R272",
+   "R131"
+  ],
+  [
+   "R183",
+   "R038",
+   "R232",
+   "R109",
+   "R043",
+   "R118",
+   "R084",
+   "R301",
+   "R245",
+   "R290",
+   "R050",
+   "R229",
+   "R302",
+   "R186"
+  ],
+  [
+   "R024",
+   "R197",
+   "R086",
+   "R036",
+   "R028",
+   "R164",
+   "R083",
+   "R116",
+   "R209",
+   "R031",
+   "R182",
+   "R320",
+   "R166",
+   "R014",
+   "R004"
+  ],
+  [
+   "R051",
+   "R159",
+   "R181",
+   "R284",
+   "R259",
+   "R130",
+   "R304",
+   "R092",
+   "R077",
+   "R104",
+   "R262",
+   "R306",
+   "R150",
+   "R251",
+   "R026"
+  ],
+  [
+   "R258",
+   "R097",
+   "R178",
+   "R108",
+   "R264",
+   "R254",
+   "R163",
+   "R029",
+   "R161",
+   "R059",
+   "R145",
+   "R204",
+   "R172"
+  ],
+  [
+   "R275",
+   "R200",
+   "R015",
+   "R224",
+   "R263",
+   "R276",
+   "R046",
+   "R246",
+   "R175",
+   "R002",
+   "R180",
+   "R190",
+   "R105",
+   "R281",
+   "R207"
+  ],
+  [
+   "R243",
+   "R174",
+   "R257",
+   "R173",
+   "R068",
+   "R047",
+   "R140",
+   "R241",
+   "R022",
+   "R039",
+   "R071",
+   "R027",
+   "R099",
+   "R129",
+   "R277",
+   "R137"
+  ],
+  [
+   "R033",
+   "R205",
+   "R256",
+   "R169",
+   "R052",
+   "R144",
+   "R088",
+   "R233",
+   "R177",
+   "R247",
+   "R188",
+   "R212",
+   "R040",
+   "R270"
+  ]
+ ],
+ "items": {
+  "R001": {
+   "task": "relevance",
+   "turn": "ohcp:franklinzimring:t0002",
+   "origin": "meaning",
+   "question_id": "Q03",
+   "question": "How did the Ford Foundation try to create criminal justice specialists in law schools?"
+  },
+  "R002": {
+   "task": "relevance",
+   "turn": "ohcp:robertbursik:t0044",
+   "origin": "keyword",
+   "question_id": "Q16",
+   "question": "Who worries about universities ranking professors with productivity metrics?"
+  },
+  "R003": {
+   "task": "relevance",
+   "turn": "ohcp:greggbarak:t0056",
+   "origin": "keyword",
+   "question_id": "Q02",
+   "question": "What do parolees who succeed have in common?"
+  },
+  "R004": {
+   "task": "relevance",
+   "turn": "ohcp:dorothybracey:t0107",
+   "origin": "meaning",
+   "question_id": "Q43",
+   "question": "Which colleagues helped Hoover during his years at Sam Houston State?"
+  },
+  "R005": {
+   "task": "relevance",
+   "turn": "ohcp:juliusdebro:t0084",
+   "origin": "meaning",
+   "question_id": "Q36",
+   "question": "Which professional meetings did Glaser attend early in his career?"
+  },
+  "R006": {
+   "task": "relevance",
+   "turn": "ohcp:lawrencewsherman:t0100",
+   "origin": "meaning",
+   "question_id": "Q29",
+   "question": "Do drug courts work according to experiments?"
+  },
+  "R007": {
+   "task": "relevance",
+   "turn": "ohcp:peggygiordano:t0040",
+   "origin": "meaning",
+   "question_id": "Q09",
+   "question": "What criticism has Giordano faced for her work on partner violence?"
+  },
+  "R008": {
+   "task": "relevance",
+   "turn": "ohcp:lawrencewsherman:t0076",
+   "origin": "keyword",
+   "question_id": "Q29",
+   "question": "Do drug courts work according to experiments?"
+  },
+  "R009": {
+   "task": "relevance",
+   "turn": "ohcp:frankscarpitti:t0002",
+   "origin": "meaning",
+   "question_id": "Q44",
+   "question": "What different career would Klein have had if he had gone to Michigan?"
+  },
+  "R010": {
+   "task": "relevance",
+   "turn": "ohcp:terriemoffitt:t0034",
+   "origin": "keyword",
+   "question_id": "Q40",
+   "question": "Which biosocial researcher had no science training at school?"
+  },
+  "R011": {
+   "task": "relevance",
+   "turn": "ohcp:jamesinciardi:t0036",
+   "origin": "meaning",
+   "question_id": "Q36",
+   "question": "Which professional meetings did Glaser attend early in his career?"
+  },
+  "R012": {
+   "task": "relevance",
+   "turn": "ohcp:rolfloeber:t0156",
+   "origin": "meaning",
+   "question_id": "Q31",
+   "question": "Is there a difference between criminology and criminal justice?"
+  },
+  "R013": {
+   "task": "relevance",
+   "turn": "ohcp:philipjcook:t0042",
+   "origin": "keyword",
+   "question_id": "Q02",
+   "question": "What do parolees who succeed have in common?"
+  },
+  "R014": {
+   "task": "relevance",
+   "turn": "ohcp:charlesrtittle:t0036",
+   "origin": "meaning",
+   "question_id": "Q43",
+   "question": "Which colleagues helped Hoover during his years at Sam Houston State?"
+  },
+  "R015": {
+   "task": "relevance",
+   "turn": "ohcp:rolfloeber:t0046",
+   "origin": "keyword",
+   "question_id": "Q07",
+   "question": "How did the Girls Study Group begin?"
+  },
+  "R016": {
+   "task": "relevance",
+   "turn": "ohcp:francoferracuti:t0101",
+   "origin": "keyword",
+   "question_id": "Q38",
+   "question": "How did Cohen come to ask where delinquent subcultures come from?"
+  },
+  "R017": {
+   "task": "relevance",
+   "turn": "ohcp:gilbertgeis:t0151",
+   "origin": "keyword",
+   "question_id": "Q30",
+   "question": "Why is there so little research on corporate offending?"
+  },
+  "R018": {
+   "task": "relevance",
+   "turn": "ohcp:shawnbushway:t0063",
+   "origin": "keyword",
+   "question_id": "Q28",
+   "question": "Which scholar testified to a federal agency about criminal records and hiring without being prepared for it?"
+  },
+  "R019": {
+   "task": "relevance",
+   "turn": "ohcp:fredaadler:t0034",
+   "origin": "keyword",
+   "question_id": "Q13",
+   "question": "Was it hard to get historical research accepted by criminology journals?"
+  },
+  "R020": {
+   "task": "relevance",
+   "turn": "ohcp:michaellbenson:t0036",
+   "origin": "keyword",
+   "question_id": "Q41",
+   "question": "Who thinks of himself as a writer first and only later discovered he loved research?"
+  },
+  "R021": {
+   "task": "relevance",
+   "turn": "ohcp:robertbursik:t0024",
+   "origin": "meaning",
+   "question_id": "Q13",
+   "question": "Was it hard to get historical research accepted by criminology journals?"
+  },
+  "R022": {
+   "task": "relevance",
+   "turn": "ohcp:malcolmwklein:t0148",
+   "origin": "keyword",
+   "question_id": "Q32",
+   "question": "Who realized in college that they had been through the juvenile system themselves?"
+  },
+  "R023": {
+   "task": "relevance",
+   "turn": "ohcp:charlesrtittle:t0061",
+   "origin": "keyword",
+   "question_id": "Q18",
+   "question": "What were the prison guards like in Sykes's study?"
+  },
+  "R024": {
+   "task": "relevance",
+   "turn": "ohcp:scottdecker:t0038",
+   "origin": "keyword",
+   "question_id": "Q24",
+   "question": "Why should students go into jails to interview people?"
+  },
+  "R025": {
+   "task": "relevance",
+   "turn": "ohcp:albertreiss:t0038",
+   "origin": "meaning",
+   "question_id": "Q12",
+   "question": "Which criminologist moved into a neighborhood with gangs and ended up studying it?"
+  },
+  "R026": {
+   "task": "relevance",
+   "turn": "ohcp:alidavmerlo:t0025",
+   "origin": "drafted",
+   "question_id": "Q04",
+   "question": "Who talks about children going to court without a lawyer, including a judge scandal in Pennsylvania?"
+  },
+  "R027": {
+   "task": "relevance",
+   "turn": "ohcp:frankscarpitti:t0002",
+   "origin": "meaning",
+   "question_id": "Q32",
+   "question": "Who realized in college that they had been through the juvenile system themselves?"
+  },
+  "R028": {
+   "task": "relevance",
+   "turn": "ohcp:tonytravisano:t0028",
+   "origin": "meaning",
+   "question_id": "Q24",
+   "question": "Why should students go into jails to interview people?"
+  },
+  "R029": {
+   "task": "relevance",
+   "turn": "ohcp:crayjeffery:t0132",
+   "origin": "keyword",
+   "question_id": "Q33",
+   "question": "What happened when a student left C. Ray Jeffery for another dissertation advisor?"
+  },
+  "R030": {
+   "task": "relevance",
+   "turn": "ohcp:denisegottfredson:t0062",
+   "origin": "meaning",
+   "question_id": "Q29",
+   "question": "Do drug courts work according to experiments?"
+  },
+  "R031": {
+   "task": "relevance",
+   "turn": "ohcp:craighemmens:t0006",
+   "origin": "keyword",
+   "question_id": "Q43",
+   "question": "Which colleagues helped Hoover during his years at Sam Houston State?"
+  },
+  "R032": {
+   "task": "relevance",
+   "turn": "ohcp:dongottfredson:t0076",
+   "origin": "keyword",
+   "question_id": "Q21",
+   "question": "How did federal money in the 1970s fuel the growth of criminal justice programs?"
+  },
+  "R033": {
+   "task": "relevance",
+   "turn": "ohcp:cassia-spohn:t0008",
+   "origin": "keyword",
+   "question_id": "Q27",
+   "question": "Whose work shaped Spohn's thinking about how judges decide punishments?"
+  },
+  "R034": {
+   "task": "relevance",
+   "turn": "ohcp:danielnagin:t0007",
+   "origin": "keyword",
+   "question_id": "Q17",
+   "question": "Which scholar was robbed or threatened with a weapon as a child in New York?"
+  },
+  "R035": {
+   "task": "relevance",
+   "turn": "ohcp:sallysimpson:t0019",
+   "origin": "keyword",
+   "question_id": "Q30",
+   "question": "Why is there so little research on corporate offending?"
+  },
+  "R036": {
+   "task": "relevance",
+   "turn": "ohcp:finnaageesbensen:t0066",
+   "origin": "keyword",
+   "question_id": "Q24",
+   "question": "Why should students go into jails to interview people?"
+  },
+  "R037": {
+   "task": "relevance",
+   "turn": "ohcp:francoferracuti:t0139",
+   "origin": "meaning",
+   "question_id": "Q40",
+   "question": "Which biosocial researcher had no science training at school?"
+  },
+  "R038": {
+   "task": "relevance",
+   "turn": "ohcp:finnaageesbensen:t0098",
+   "origin": "keyword",
+   "question_id": "Q20",
+   "question": "Why is it getting harder to recruit people for long-term studies?"
+  },
+  "R039": {
+   "task": "relevance",
+   "turn": "ohcp:shaunlgabbidon:t0026",
+   "origin": "keyword",
+   "question_id": "Q32",
+   "question": "Who realized in college that they had been through the juvenile system themselves?"
+  },
+  "R040": {
+   "task": "relevance",
+   "turn": "ohcp:terriemoffitt:t0088",
+   "origin": "meaning",
+   "question_id": "Q22",
+   "question": "Do researchers trust self-reported delinquency too much?"
+  },
+  "R041": {
+   "task": "relevance",
+   "turn": "ohcp:ralphtaylor:t0028",
+   "origin": "keyword",
+   "question_id": "Q31",
+   "question": "Is there a difference between criminology and criminal justice?"
+  },
+  "R042": {
+   "task": "relevance",
+   "turn": "ohcp:fredaadler:t0006",
+   "origin": "meaning",
+   "question_id": "Q21",
+   "question": "How did federal money in the 1970s fuel the growth of criminal justice programs?"
+  },
+  "R043": {
+   "task": "relevance",
+   "turn": "ohcp:rolfloeber:t0081",
+   "origin": "meaning",
+   "question_id": "Q20",
+   "question": "Why is it getting harder to recruit people for long-term studies?"
+  },
+  "R044": {
+   "task": "relevance",
+   "turn": "ohcp:crayjeffery:t0012",
+   "origin": "keyword",
+   "question_id": "Q13",
+   "question": "Was it hard to get historical research accepted by criminology journals?"
+  },
+  "R045": {
+   "task": "relevance",
+   "turn": "ohcp:jacksontoby:t0008",
+   "origin": "meaning",
+   "question_id": "Q38",
+   "question": "How did Cohen come to ask where delinquent subcultures come from?"
+  },
+  "R046": {
+   "task": "relevance",
+   "turn": "ohcp:michaelgottfredson:t0010",
+   "origin": "keyword",
+   "question_id": "Q16",
+   "question": "Who worries about universities ranking professors with productivity metrics?"
+  },
+  "R047": {
+   "task": "relevance",
+   "turn": "ohcp:sonjasnacken:t0050",
+   "origin": "meaning",
+   "question_id": "Q05",
+   "question": "How does European criminology differ from American criminology?"
+  },
+  "R048": {
+   "task": "relevance",
+   "turn": "ohcp:charleswellford:t0028",
+   "origin": "meaning",
+   "question_id": "Q44",
+   "question": "What different career would Klein have had if he had gone to Michigan?"
+  },
+  "R049": {
+   "task": "relevance",
+   "turn": "ohcp:michaelgottfredson:t0014",
+   "origin": "keyword",
+   "question_id": "Q41",
+   "question": "Who thinks of himself as a writer first and only later discovered he loved research?"
+  },
+  "R050": {
+   "task": "relevance",
+   "turn": "ohcp:juliusdebro:t0040",
+   "origin": "keyword",
+   "question_id": "Q11",
+   "question": "When did Dutch universities start offering degrees in criminology?"
+  },
+  "R051": {
+   "task": "relevance",
+   "turn": "ohcp:ernestosavona:t0022",
+   "origin": "keyword",
+   "question_id": "Q06",
+   "question": "Can network methods help explain how organized crime groups like the Mafia are structured?"
+  },
+  "R052": {
+   "task": "relevance",
+   "turn": "ohcp:crayjeffery:t0097",
+   "origin": "meaning",
+   "question_id": "Q27",
+   "question": "Whose work shaped Spohn's thinking about how judges decide punishments?"
+  },
+  "R053": {
+   "task": "relevance",
+   "turn": "ohcp:nicolehahnrafter:t0123",
+   "origin": "keyword",
+   "question_id": "Q35",
+   "question": "Which older scholar thinks it is time to make room for younger faculty?"
+  },
+  "R054": {
+   "task": "relevance",
+   "turn": "ohcp:williamchambliss:t0047",
+   "origin": "keyword",
+   "question_id": "Q15",
+   "question": "How could you tell which prisoners were informers?"
+  },
+  "R055": {
+   "task": "relevance",
+   "turn": "ohcp:harryallen:t0016",
+   "origin": "keyword",
+   "question_id": "Q31",
+   "question": "Is there a difference between criminology and criminal justice?"
+  },
+  "R056": {
+   "task": "relevance",
+   "turn": "ohcp:donaldblack:t0030",
+   "origin": "meaning",
+   "question_id": "Q25",
+   "question": "Who dropped accounting for sociology as an undergraduate?"
+  },
+  "R057": {
+   "task": "relevance",
+   "turn": "ohcp:craighemmens:t0016",
+   "origin": "keyword",
+   "question_id": "Q25",
+   "question": "Who dropped accounting for sociology as an undergraduate?"
+  },
+  "R058": {
+   "task": "relevance",
+   "turn": "ohcp:johnconley:t0056",
+   "origin": "meaning",
+   "question_id": "Q13",
+   "question": "Was it hard to get historical research accepted by criminology journals?"
+  },
+  "R059": {
+   "task": "relevance",
+   "turn": "ohcp:robertbohm:t0028",
+   "origin": "keyword",
+   "question_id": "Q33",
+   "question": "What happened when a student left C. Ray Jeffery for another dissertation advisor?"
+  },
+  "R060": {
+   "task": "relevance",
+   "turn": "ohcp:albertcohen:t0008",
+   "origin": "meaning",
+   "question_id": "Q42",
+   "question": "What was Krohn's neighborhood like growing up?"
+  },
+  "R061": {
+   "task": "relevance",
+   "turn": "ohcp:jamesinciardi:t0034",
+   "origin": "keyword",
+   "question_id": "Q19",
+   "question": "Who wrote a thesis about people who set fires?"
+  },
+  "R062": {
+   "task": "relevance",
+   "turn": "ohcp:jackpgibbs:t0006",
+   "origin": "keyword",
+   "question_id": "Q37",
+   "question": "What theory links suicide rates to how well people's social roles fit together?"
+  },
+  "R063": {
+   "task": "relevance",
+   "turn": "ohcp:malcolmwklein:t0070",
+   "origin": "meaning",
+   "question_id": "Q36",
+   "question": "Which professional meetings did Glaser attend early in his career?"
+  },
+  "R064": {
+   "task": "relevance",
+   "turn": "ohcp:greshamsykes:t0037",
+   "origin": "keyword",
+   "question_id": "Q18",
+   "question": "What were the prison guards like in Sykes's study?"
+  },
+  "R065": {
+   "task": "relevance",
+   "turn": "ohcp:sallysimpson:t0044",
+   "origin": "meaning",
+   "question_id": "Q30",
+   "question": "Why is there so little research on corporate offending?"
+  },
+  "R066": {
+   "task": "relevance",
+   "turn": "ohcp:michaelgottfredson:t0004",
+   "origin": "keyword",
+   "question_id": "Q03",
+   "question": "How did the Ford Foundation try to create criminal justice specialists in law schools?"
+  },
+  "R067": {
+   "task": "relevance",
+   "turn": "ohcp:joachimsavelsberg:t0042",
+   "origin": "keyword",
+   "question_id": "Q21",
+   "question": "How did federal money in the 1970s fuel the growth of criminal justice programs?"
+  },
+  "R068": {
+   "task": "relevance",
+   "turn": "ohcp:janvandijk:t0124",
+   "origin": "meaning",
+   "question_id": "Q05",
+   "question": "How does European criminology differ from American criminology?"
+  },
+  "R069": {
+   "task": "relevance",
+   "turn": "ohcp:adrianraine:t0074",
+   "origin": "keyword",
+   "question_id": "Q40",
+   "question": "Which biosocial researcher had no science training at school?"
+  },
+  "R070": {
+   "task": "relevance",
+   "turn": "ohcp:martin-schwartz:t0006",
+   "origin": "keyword",
+   "question_id": "Q25",
+   "question": "Who dropped accounting for sociology as an undergraduate?"
+  },
+  "R071": {
+   "task": "relevance",
+   "turn": "ohcp:alidavmerlo:t0037",
+   "origin": "keyword",
+   "question_id": "Q32",
+   "question": "Who realized in college that they had been through the juvenile system themselves?"
+  },
+  "R072": {
+   "task": "relevance",
+   "turn": "ohcp:mattijoutsen:t0004",
+   "origin": "meaning",
+   "question_id": "Q18",
+   "question": "What were the prison guards like in Sykes's study?"
+  },
+  "R073": {
+   "task": "relevance",
+   "turn": "ohcp:richardquinney:t0022",
+   "origin": "keyword",
+   "question_id": "Q26",
+   "question": "How did Richard Quinney influence Akers?"
+  },
+  "R074": {
+   "task": "relevance",
+   "turn": "ohcp:malcolmwklein:t0146",
+   "origin": "keyword",
+   "question_id": "Q01",
+   "question": "Which researcher says measurement and sampling are worthless without each other and need a conceptual foundation?"
+  },
+  "R075": {
+   "task": "relevance",
+   "turn": "ohcp:malcolmwklein:t0012",
+   "origin": "keyword",
+   "question_id": "Q44",
+   "question": "What different career would Klein have had if he had gone to Michigan?"
+  },
+  "R076": {
+   "task": "relevance",
+   "turn": "ohcp:richardrosenfeld:t0052",
+   "origin": "keyword",
+   "question_id": "Q13",
+   "question": "Was it hard to get historical research accepted by criminology journals?"
+  },
+  "R077": {
+   "task": "relevance",
+   "turn": "ohcp:lawrencewsherman:t0090",
+   "origin": "keyword",
+   "question_id": "Q04",
+   "question": "Who talks about children going to court without a lawyer, including a judge scandal in Pennsylvania?"
+  },
+  "R078": {
+   "task": "relevance",
+   "turn": "ohcp:dorothybracey:t0037",
+   "origin": "meaning",
+   "question_id": "Q28",
+   "question": "Which scholar testified to a federal agency about criminal records and hiring without being prepared for it?"
+  },
+  "R079": {
+   "task": "relevance",
+   "turn": "ohcp:larryhoover:t0030",
+   "origin": "meaning",
+   "question_id": "Q31",
+   "question": "Is there a difference between criminology and criminal justice?"
+  },
+  "R080": {
+   "task": "relevance",
+   "turn": "ohcp:frankscarpitti:t0032",
+   "origin": "keyword",
+   "question_id": "Q39",
+   "question": "How badly were social workers paid around 1950?"
+  },
+  "R081": {
+   "task": "relevance",
+   "turn": "ohcp:dongottfredson:t0219",
+   "origin": "keyword",
+   "question_id": "Q30",
+   "question": "Why is there so little research on corporate offending?"
+  },
+  "R082": {
+   "task": "relevance",
+   "turn": "ohcp:richardquinney:t0034",
+   "origin": "keyword",
+   "question_id": "Q26",
+   "question": "How did Richard Quinney influence Akers?"
+  },
+  "R083": {
+   "task": "relevance",
+   "turn": "ohcp:peterbenekos:t0104",
+   "origin": "meaning",
+   "question_id": "Q24",
+   "question": "Why should students go into jails to interview people?"
+  },
+  "R084": {
+   "task": "relevance",
+   "turn": "ohcp:jamesinciardi:t0022",
+   "origin": "meaning",
+   "question_id": "Q20",
+   "question": "Why is it getting harder to recruit people for long-term studies?"
+  },
+  "R085": {
+   "task": "relevance",
+   "turn": "ohcp:marvinkrohn:t0036",
+   "origin": "keyword",
+   "question_id": "Q42",
+   "question": "What was Krohn's neighborhood like growing up?"
+  },
+  "R086": {
+   "task": "relevance",
+   "turn": "ohcp:finnaageesbensen:t0054",
+   "origin": "keyword",
+   "question_id": "Q24",
+   "question": "Why should students go into jails to interview people?"
+  },
+  "R087": {
+   "task": "relevance",
+   "turn": "ohcp:jackpgibbs:t0020",
+   "origin": "keyword",
+   "question_id": "Q37",
+   "question": "What theory links suicide rates to how well people's social roles fit together?"
+  },
+  "R088": {
+   "task": "relevance",
+   "turn": "ohcp:lawrencewsherman:t0060",
+   "origin": "meaning",
+   "question_id": "Q27",
+   "question": "Whose work shaped Spohn's thinking about how judges decide punishments?"
+  },
+  "R089": {
+   "task": "relevance",
+   "turn": "ohcp:franklinzimring:t0008",
+   "origin": "meaning",
+   "question_id": "Q19",
+   "question": "Who wrote a thesis about people who set fires?"
+  },
+  "R090": {
+   "task": "relevance",
+   "turn": "ohcp:jameslynch:t0094",
+   "origin": "meaning",
+   "question_id": "Q09",
+   "question": "What criticism has Giordano faced for her work on partner violence?"
+  },
+  "R091": {
+   "task": "relevance",
+   "turn": "ohcp:greshamsykes:t0045",
+   "origin": "keyword",
+   "question_id": "Q18",
+   "question": "What were the prison guards like in Sykes's study?"
+  },
+  "R092": {
+   "task": "relevance",
+   "turn": "ohcp:peterreuter:t0028",
+   "origin": "meaning",
+   "question_id": "Q06",
+   "question": "Can network methods help explain how organized crime groups like the Mafia are structured?"
+  },
+  "R093": {
+   "task": "relevance",
+   "turn": "ohcp:johnhagan:t0030",
+   "origin": "meaning",
+   "question_id": "Q15",
+   "question": "How could you tell which prisoners were informers?"
+  },
+  "R094": {
+   "task": "relevance",
+   "turn": "ohcp:greshamsykes:t0057",
+   "origin": "keyword",
+   "question_id": "Q18",
+   "question": "What were the prison guards like in Sykes's study?"
+  },
+  "R095": {
+   "task": "relevance",
+   "turn": "ohcp:cassia-spohn:t0006",
+   "origin": "keyword",
+   "question_id": "Q14",
+   "question": "Did Justice Quarterly refuse to publish articles about teaching?"
+  },
+  "R096": {
+   "task": "relevance",
+   "turn": "ohcp:garycordner:t0065",
+   "origin": "keyword",
+   "question_id": "Q44",
+   "question": "What different career would Klein have had if he had gone to Michigan?"
+  },
+  "R097": {
+   "task": "relevance",
+   "turn": "ohcp:cherylmaxson:t0064",
+   "origin": "keyword",
+   "question_id": "Q23",
+   "question": "Can what we know about street gangs be applied to domestic terrorism?"
+  },
+  "R098": {
+   "task": "relevance",
+   "turn": "ohcp:albertcohen:t0020",
+   "origin": "keyword",
+   "question_id": "Q38",
+   "question": "How did Cohen come to ask where delinquent subcultures come from?"
+  },
+  "R099": {
+   "task": "relevance",
+   "turn": "ohcp:dwayneosgood:t0014",
+   "origin": "meaning",
+   "question_id": "Q32",
+   "question": "Who realized in college that they had been through the juvenile system themselves?"
+  },
+  "R100": {
+   "task": "relevance",
+   "turn": "ohcp:nicolehahnrafter:t0014",
+   "origin": "meaning",
+   "question_id": "Q26",
+   "question": "How did Richard Quinney influence Akers?"
+  },
+  "R101": {
+   "task": "relevance",
+   "turn": "ohcp:janvandijk:t0094",
+   "origin": "keyword",
+   "question_id": "Q08",
+   "question": "Who is puzzled by hostility toward academics who advise governments?"
+  },
+  "R102": {
+   "task": "relevance",
+   "turn": "ohcp:sonjasnacken:t0024",
+   "origin": "keyword",
+   "question_id": "Q15",
+   "question": "How could you tell which prisoners were informers?"
+  },
+  "R103": {
+   "task": "relevance",
+   "turn": "ohcp:ronaldakers:t0010",
+   "origin": "meaning",
+   "question_id": "Q26",
+   "question": "How did Richard Quinney influence Akers?"
+  },
+  "R104": {
+   "task": "relevance",
+   "turn": "ohcp:henrypontell:t0084",
+   "origin": "keyword",
+   "question_id": "Q04",
+   "question": "Who talks about children going to court without a lawyer, including a judge scandal in Pennsylvania?"
+  },
+  "R105": {
+   "task": "relevance",
+   "turn": "ohcp:johnbraithwaite:t0079",
+   "origin": "meaning",
+   "question_id": "Q16",
+   "question": "Who worries about universities ranking professors with productivity metrics?"
+  },
+  "R106": {
+   "task": "relevance",
+   "turn": "ohcp:janvandijk:t0096",
+   "origin": "meaning",
+   "question_id": "Q08",
+   "question": "Who is puzzled by hostility toward academics who advise governments?"
+  },
+  "R107": {
+   "task": "relevance",
+   "turn": "ohcp:rolfloeber:t0048",
+   "origin": "drafted",
+   "question_id": "Q30",
+   "question": "Why is there so little research on corporate offending?"
+  },
+  "R108": {
+   "task": "relevance",
+   "turn": "ohcp:cherylmaxson:t0028",
+   "origin": "keyword",
+   "question_id": "Q23",
+   "question": "Can what we know about street gangs be applied to domestic terrorism?"
+  },
+  "R109": {
+   "task": "relevance",
+   "turn": "ohcp:joanmccord:t0040",
+   "origin": "keyword",
+   "question_id": "Q20",
+   "question": "Why is it getting harder to recruit people for long-term studies?"
+  },
+  "R110": {
+   "task": "relevance",
+   "turn": "ohcp:peggygiordano:t0020",
+   "origin": "keyword",
+   "question_id": "Q09",
+   "question": "What criticism has Giordano faced for her work on partner violence?"
+  },
+  "R111": {
+   "task": "relevance",
+   "turn": "ohcp:nicolehahnrafter:t0016",
+   "origin": "meaning",
+   "question_id": "Q17",
+   "question": "Which scholar was robbed or threatened with a weapon as a child in New York?"
+  },
+  "R112": {
+   "task": "relevance",
+   "turn": "ohcp:matthewdelisi:t0016",
+   "origin": "keyword",
+   "question_id": "Q13",
+   "question": "Was it hard to get historical research accepted by criminology journals?"
+  },
+  "R113": {
+   "task": "relevance",
+   "turn": "ohcp:charleswellford:t0054",
+   "origin": "meaning",
+   "question_id": "Q15",
+   "question": "How could you tell which prisoners were informers?"
+  },
+  "R114": {
+   "task": "relevance",
+   "turn": "ohcp:danglaser:t0030",
+   "origin": "keyword",
+   "question_id": "Q36",
+   "question": "Which professional meetings did Glaser attend early in his career?"
+  },
+  "R115": {
+   "task": "relevance",
+   "turn": "ohcp:gerhardowmueller:t0036",
+   "origin": "keyword",
+   "question_id": "Q03",
+   "question": "How did the Ford Foundation try to create criminal justice specialists in law schools?"
+  },
+  "R116": {
+   "task": "relevance",
+   "turn": "ohcp:larryhoover:t0020",
+   "origin": "keyword",
+   "question_id": "Q43",
+   "question": "Which colleagues helped Hoover during his years at Sam Houston State?"
+  },
+  "R117": {
+   "task": "relevance",
+   "turn": "ohcp:robertcrutchfield:t0020",
+   "origin": "keyword",
+   "question_id": "Q42",
+   "question": "What was Krohn's neighborhood like growing up?"
+  },
+  "R118": {
+   "task": "relevance",
+   "turn": "ohcp:anthonyplatt:t0122",
+   "origin": "meaning",
+   "question_id": "Q20",
+   "question": "Why is it getting harder to recruit people for long-term studies?"
+  },
+  "R119": {
+   "task": "relevance",
+   "turn": "ohcp:franklinzimring:t0067",
+   "origin": "keyword",
+   "question_id": "Q35",
+   "question": "Which older scholar thinks it is time to make room for younger faculty?"
+  },
+  "R120": {
+   "task": "relevance",
+   "turn": "ohcp:marystohr:t0024",
+   "origin": "meaning",
+   "question_id": "Q42",
+   "question": "What was Krohn's neighborhood like growing up?"
+  },
+  "R121": {
+   "task": "relevance",
+   "turn": "ohcp:gennarofvito:t0122",
+   "origin": "meaning",
+   "question_id": "Q08",
+   "question": "Who is puzzled by hostility toward academics who advise governments?"
+  },
+  "R122": {
+   "task": "relevance",
+   "turn": "ohcp:lorrainemazerolle:t0004",
+   "origin": "meaning",
+   "question_id": "Q34",
+   "question": "How did Nagin get started studying crime?"
+  },
+  "R123": {
+   "task": "relevance",
+   "turn": "ohcp:tonytravisano:t0018",
+   "origin": "meaning",
+   "question_id": "Q21",
+   "question": "How did federal money in the 1970s fuel the growth of criminal justice programs?"
+  },
+  "R124": {
+   "task": "relevance",
+   "turn": "ohcp:johnconley:t0014",
+   "origin": "meaning",
+   "question_id": "Q21",
+   "question": "How did federal money in the 1970s fuel the growth of criminal justice programs?"
+  },
+  "R125": {
+   "task": "relevance",
+   "turn": "ohcp:rolandchilton:t0014",
+   "origin": "keyword",
+   "question_id": "Q39",
+   "question": "How badly were social workers paid around 1950?"
+  },
+  "R126": {
+   "task": "relevance",
+   "turn": "ohcp:francistcullen:t0028",
+   "origin": "meaning",
+   "question_id": "Q35",
+   "question": "Which older scholar thinks it is time to make room for younger faculty?"
+  },
+  "R127": {
+   "task": "relevance",
+   "turn": "ohcp:marvinkrohn:t0002",
+   "origin": "drafted",
+   "question_id": "Q42",
+   "question": "What was Krohn's neighborhood like growing up?"
+  },
+  "R128": {
+   "task": "relevance",
+   "turn": "ohcp:robertbohm:t0070",
+   "origin": "meaning",
+   "question_id": "Q08",
+   "question": "Who is puzzled by hostility toward academics who advise governments?"
+  },
+  "R129": {
+   "task": "relevance",
+   "turn": "ohcp:nicolehahnrafter:t0012",
+   "origin": "meaning",
+   "question_id": "Q32",
+   "question": "Who realized in college that they had been through the juvenile system themselves?"
+  },
+  "R130": {
+   "task": "relevance",
+   "turn": "ohcp:ernestosavona:t0020",
+   "origin": "meaning",
+   "question_id": "Q06",
+   "question": "Can network methods help explain how organized crime groups like the Mafia are structured?"
+  },
+  "R131": {
+   "task": "relevance",
+   "turn": "ohcp:shaunlgabbidon:t0010",
+   "origin": "drafted",
+   "question_id": "Q17",
+   "question": "Which scholar was robbed or threatened with a weapon as a child in New York?"
+  },
+  "R132": {
+   "task": "relevance",
+   "turn": "ohcp:richardbennett:t0046",
+   "origin": "keyword",
+   "question_id": "Q19",
+   "question": "Who wrote a thesis about people who set fires?"
+  },
+  "R133": {
+   "task": "relevance",
+   "turn": "ohcp:cherylmaxson:t0060",
+   "origin": "keyword",
+   "question_id": "Q12",
+   "question": "Which criminologist moved into a neighborhood with gangs and ended up studying it?"
+  },
+  "R134": {
+   "task": "relevance",
+   "turn": "ohcp:shawnbushway:t0107",
+   "origin": "meaning",
+   "question_id": "Q31",
+   "question": "Is there a difference between criminology and criminal justice?"
+  },
+  "R135": {
+   "task": "relevance",
+   "turn": "ohcp:shawnbushway:t0043",
+   "origin": "keyword",
+   "question_id": "Q28",
+   "question": "Which scholar testified to a federal agency about criminal records and hiring without being prepared for it?"
+  },
+  "R136": {
+   "task": "relevance",
+   "turn": "ohcp:jamesshort:t0030",
+   "origin": "keyword",
+   "question_id": "Q38",
+   "question": "How did Cohen come to ask where delinquent subcultures come from?"
+  },
+  "R137": {
+   "task": "relevance",
+   "turn": "ohcp:christopheruggen:t0004",
+   "origin": "drafted",
+   "question_id": "Q32",
+   "question": "Who realized in college that they had been through the juvenile system themselves?"
+  },
+  "R138": {
+   "task": "relevance",
+   "turn": "ohcp:finnaageesbensen:t0054",
+   "origin": "meaning",
+   "question_id": "Q15",
+   "question": "How could you tell which prisoners were informers?"
+  },
+  "R139": {
+   "task": "relevance",
+   "turn": "ohcp:joanmccord:t0070",
+   "origin": "meaning",
+   "question_id": "Q29",
+   "question": "Do drug courts work according to experiments?"
+  },
+  "R140": {
+   "task": "relevance",
+   "turn": "ohcp:joachimsavelsberg:t0024",
+   "origin": "meaning",
+   "question_id": "Q05",
+   "question": "How does European criminology differ from American criminology?"
+  },
+  "R141": {
+   "task": "relevance",
+   "turn": "ohcp:shawnbushway:t0045",
+   "origin": "meaning",
+   "question_id": "Q28",
+   "question": "Which scholar testified to a federal agency about criminal records and hiring without being prepared for it?"
+  },
+  "R142": {
+   "task": "relevance",
+   "turn": "ohcp:ronaldakers:t0002",
+   "origin": "meaning",
+   "question_id": "Q17",
+   "question": "Which scholar was robbed or threatened with a weapon as a child in New York?"
+  },
+  "R143": {
+   "task": "relevance",
+   "turn": "ohcp:jamesshort:t0028",
+   "origin": "keyword",
+   "question_id": "Q38",
+   "question": "How did Cohen come to ask where delinquent subcultures come from?"
+  },
+  "R144": {
+   "task": "relevance",
+   "turn": "ohcp:dongottfredson:t0096",
+   "origin": "meaning",
+   "question_id": "Q27",
+   "question": "Whose work shaped Spohn's thinking about how judges decide punishments?"
+  },
+  "R145": {
+   "task": "relevance",
+   "turn": "ohcp:peterreuter:t0010",
+   "origin": "meaning",
+   "question_id": "Q33",
+   "question": "What happened when a student left C. Ray Jeffery for another dissertation advisor?"
+  },
+  "R146": {
+   "task": "relevance",
+   "turn": "ohcp:greshamsykes:t0031",
+   "origin": "meaning",
+   "question_id": "Q18",
+   "question": "What were the prison guards like in Sykes's study?"
+  },
+  "R147": {
+   "task": "relevance",
+   "turn": "ohcp:alisonliebling:t0002",
+   "origin": "meaning",
+   "question_id": "Q18",
+   "question": "What were the prison guards like in Sykes's study?"
+  },
+  "R148": {
+   "task": "relevance",
+   "turn": "ohcp:peggygiordano:t0002",
+   "origin": "meaning",
+   "question_id": "Q12",
+   "question": "Which criminologist moved into a neighborhood with gangs and ended up studying it?"
+  },
+  "R149": {
+   "task": "relevance",
+   "turn": "ohcp:garycordner:t0012",
+   "origin": "meaning",
+   "question_id": "Q44",
+   "question": "What different career would Klein have had if he had gone to Michigan?"
+  },
+  "R150": {
+   "task": "relevance",
+   "turn": "ohcp:medachesneylind:t0012",
+   "origin": "meaning",
+   "question_id": "Q04",
+   "question": "Who talks about children going to court without a lawyer, including a judge scandal in Pennsylvania?"
+  },
+  "R151": {
+   "task": "relevance",
+   "turn": "ohcp:michaellbenson:t0166",
+   "origin": "meaning",
+   "question_id": "Q41",
+   "question": "Who thinks of himself as a writer first and only later discovered he loved research?"
+  },
+  "R152": {
+   "task": "relevance",
+   "turn": "ohcp:jefferytwalker:t0048",
+   "origin": "meaning",
+   "question_id": "Q41",
+   "question": "Who thinks of himself as a writer first and only later discovered he loved research?"
+  },
+  "R153": {
+   "task": "relevance",
+   "turn": "ohcp:joanpetersilia:t0022",
+   "origin": "keyword",
+   "question_id": "Q41",
+   "question": "Who thinks of himself as a writer first and only later discovered he loved research?"
+  },
+  "R154": {
+   "task": "relevance",
+   "turn": "ohcp:ramiromartinezjr:t0006",
+   "origin": "meaning",
+   "question_id": "Q34",
+   "question": "How did Nagin get started studying crime?"
+  },
+  "R155": {
+   "task": "relevance",
+   "turn": "ohcp:malcolmwklein:t0108",
+   "origin": "keyword",
+   "question_id": "Q21",
+   "question": "How did federal money in the 1970s fuel the growth of criminal justice programs?"
+  },
+  "R156": {
+   "task": "relevance",
+   "turn": "ohcp:shawnbushway:t0123",
+   "origin": "keyword",
+   "question_id": "Q08",
+   "question": "Who is puzzled by hostility toward academics who advise governments?"
+  },
+  "R157": {
+   "task": "relevance",
+   "turn": "ohcp:matthewdelisi:t0046",
+   "origin": "meaning",
+   "question_id": "Q28",
+   "question": "Which scholar testified to a federal agency about criminal records and hiring without being prepared for it?"
+  },
+  "R158": {
+   "task": "relevance",
+   "turn": "ohcp:normcarlson:t0003",
+   "origin": "keyword",
+   "question_id": "Q25",
+   "question": "Who dropped accounting for sociology as an undergraduate?"
+  },
+  "R159": {
+   "task": "relevance",
+   "turn": "ohcp:dwayneosgood:t0182",
+   "origin": "keyword",
+   "question_id": "Q06",
+   "question": "Can network methods help explain how organized crime groups like the Mafia are structured?"
+  },
+  "R160": {
+   "task": "relevance",
+   "turn": "ohcp:frankehagan:t0037",
+   "origin": "keyword",
+   "question_id": "Q35",
+   "question": "Which older scholar thinks it is time to make room for younger faculty?"
+  },
+  "R161": {
+   "task": "relevance",
+   "turn": "ohcp:crayjeffery:t0010",
+   "origin": "keyword",
+   "question_id": "Q33",
+   "question": "What happened when a student left C. Ray Jeffery for another dissertation advisor?"
+  },
+  "R162": {
+   "task": "relevance",
+   "turn": "ohcp:terriemoffitt:t0094",
+   "origin": "keyword",
+   "question_id": "Q01",
+   "question": "Which researcher says measurement and sampling are worthless without each other and need a conceptual foundation?"
+  },
+  "R163": {
+   "task": "relevance",
+   "turn": "ohcp:crayjeffery:t0119",
+   "origin": "keyword",
+   "question_id": "Q33",
+   "question": "What happened when a student left C. Ray Jeffery for another dissertation advisor?"
+  },
+  "R164": {
+   "task": "relevance",
+   "turn": "ohcp:mikloslevay:t0004",
+   "origin": "meaning",
+   "question_id": "Q24",
+   "question": "Why should students go into jails to interview people?"
+  },
+  "R165": {
+   "task": "relevance",
+   "turn": "ohcp:malcolmwklein:t0110",
+   "origin": "keyword",
+   "question_id": "Q12",
+   "question": "Which criminologist moved into a neighborhood with gangs and ended up studying it?"
+  },
+  "R166": {
+   "task": "relevance",
+   "turn": "ohcp:garycordner:t0065",
+   "origin": "meaning",
+   "question_id": "Q43",
+   "question": "Which colleagues helped Hoover during his years at Sam Houston State?"
+  },
+  "R167": {
+   "task": "relevance",
+   "turn": "ohcp:francoferracuti:t0030",
+   "origin": "meaning",
+   "question_id": "Q38",
+   "question": "How did Cohen come to ask where delinquent subcultures come from?"
+  },
+  "R168": {
+   "task": "relevance",
+   "turn": "ohcp:danielnagin:t0027",
+   "origin": "keyword",
+   "question_id": "Q34",
+   "question": "How did Nagin get started studying crime?"
+  },
+  "R169": {
+   "task": "relevance",
+   "turn": "ohcp:joachimsavelsberg:t0034",
+   "origin": "keyword",
+   "question_id": "Q27",
+   "question": "Whose work shaped Spohn's thinking about how judges decide punishments?"
+  },
+  "R170": {
+   "task": "relevance",
+   "turn": "ohcp:mikloslevay:t0016",
+   "origin": "keyword",
+   "question_id": "Q29",
+   "question": "Do drug courts work according to experiments?"
+  },
+  "R171": {
+   "task": "relevance",
+   "turn": "ohcp:michaelgottfredson:t0008",
+   "origin": "keyword",
+   "question_id": "Q17",
+   "question": "Which scholar was robbed or threatened with a weapon as a child in New York?"
+  },
+  "R172": {
+   "task": "relevance",
+   "turn": "ohcp:ronaldakers:t0030",
+   "origin": "meaning",
+   "question_id": "Q33",
+   "question": "What happened when a student left C. Ray Jeffery for another dissertation advisor?"
+  },
+  "R173": {
+   "task": "relevance",
+   "turn": "ohcp:gerhardowmueller:t0058",
+   "origin": "keyword",
+   "question_id": "Q05",
+   "question": "How does European criminology differ from American criminology?"
+  },
+  "R174": {
+   "task": "relevance",
+   "turn": "ohcp:sonjasnacken:t0048",
+   "origin": "keyword",
+   "question_id": "Q05",
+   "question": "How does European criminology differ from American criminology?"
+  },
+  "R175": {
+   "task": "relevance",
+   "turn": "ohcp:janetlauritsen:t0004",
+   "origin": "keyword",
+   "question_id": "Q16",
+   "question": "Who worries about universities ranking professors with productivity metrics?"
+  },
+  "R176": {
+   "task": "relevance",
+   "turn": "ohcp:dinasiegel:t0018",
+   "origin": "keyword",
+   "question_id": "Q10",
+   "question": "Why was Lausanne a good place to start a criminology program?"
+  },
+  "R177": {
+   "task": "relevance",
+   "turn": "ohcp:ronaldakers:t0012",
+   "origin": "keyword",
+   "question_id": "Q22",
+   "question": "Do researchers trust self-reported delinquency too much?"
+  },
+  "R178": {
+   "task": "relevance",
+   "turn": "ohcp:albertreiss:t0176",
+   "origin": "keyword",
+   "question_id": "Q23",
+   "question": "Can what we know about street gangs be applied to domestic terrorism?"
+  },
+  "R179": {
+   "task": "relevance",
+   "turn": "ohcp:charlesrtittle:t0141",
+   "origin": "meaning",
+   "question_id": "Q12",
+   "question": "Which criminologist moved into a neighborhood with gangs and ended up studying it?"
+  },
+  "R180": {
+   "task": "relevance",
+   "turn": "ohcp:davidmcdowall:t0052",
+   "origin": "meaning",
+   "question_id": "Q16",
+   "question": "Who worries about universities ranking professors with productivity metrics?"
+  },
+  "R181": {
+   "task": "relevance",
+   "turn": "ohcp:cherylmaxson:t0076",
+   "origin": "keyword",
+   "question_id": "Q06",
+   "question": "Can network methods help explain how organized crime groups like the Mafia are structured?"
+  },
+  "R182": {
+   "task": "relevance",
+   "turn": "ohcp:jefferytwalker:t0004",
+   "origin": "keyword",
+   "question_id": "Q43",
+   "question": "Which colleagues helped Hoover during his years at Sam Houston State?"
+  },
+  "R183": {
+   "task": "relevance",
+   "turn": "ohcp:terriemoffitt:t0112",
+   "origin": "keyword",
+   "question_id": "Q20",
+   "question": "Why is it getting harder to recruit people for long-term studies?"
+  },
+  "R184": {
+   "task": "relevance",
+   "turn": "ohcp:frankehagan:t0098",
+   "origin": "keyword",
+   "question_id": "Q12",
+   "question": "Which criminologist moved into a neighborhood with gangs and ended up studying it?"
+  },
+  "R185": {
+   "task": "relevance",
+   "turn": "ohcp:johnconley:t0112",
+   "origin": "keyword",
+   "question_id": "Q14",
+   "question": "Did Justice Quarterly refuse to publish articles about teaching?"
+  },
+  "R186": {
+   "task": "relevance",
+   "turn": "ohcp:dinasiegel:t0036",
+   "origin": "meaning",
+   "question_id": "Q11",
+   "question": "When did Dutch universities start offering degrees in criminology?"
+  },
+  "R187": {
+   "task": "relevance",
+   "turn": "ohcp:sallysimpson:t0029",
+   "origin": "keyword",
+   "question_id": "Q30",
+   "question": "Why is there so little research on corporate offending?"
+  },
+  "R188": {
+   "task": "relevance",
+   "turn": "ohcp:jamesshort:t0026",
+   "origin": "keyword",
+   "question_id": "Q22",
+   "question": "Do researchers trust self-reported delinquency too much?"
+  },
+  "R189": {
+   "task": "relevance",
+   "turn": "ohcp:greggbarak:t0070",
+   "origin": "keyword",
+   "question_id": "Q36",
+   "question": "Which professional meetings did Glaser attend early in his career?"
+  },
+  "R190": {
+   "task": "relevance",
+   "turn": "ohcp:gennarofvito:t0122",
+   "origin": "meaning",
+   "question_id": "Q16",
+   "question": "Who worries about universities ranking professors with productivity metrics?"
+  },
+  "R191": {
+   "task": "relevance",
+   "turn": "ohcp:howardbecker:t0080",
+   "origin": "meaning",
+   "question_id": "Q19",
+   "question": "Who wrote a thesis about people who set fires?"
+  },
+  "R192": {
+   "task": "relevance",
+   "turn": "ohcp:danielnagin:t0004",
+   "origin": "keyword",
+   "question_id": "Q34",
+   "question": "How did Nagin get started studying crime?"
+  },
+  "R193": {
+   "task": "relevance",
+   "turn": "ohcp:marvinkrohn:t0010",
+   "origin": "keyword",
+   "question_id": "Q42",
+   "question": "What was Krohn's neighborhood like growing up?"
+  },
+  "R194": {
+   "task": "relevance",
+   "turn": "ohcp:malcolmwklein:t0182",
+   "origin": "keyword",
+   "question_id": "Q44",
+   "question": "What different career would Klein have had if he had gone to Michigan?"
+  },
+  "R195": {
+   "task": "relevance",
+   "turn": "ohcp:jackpgibbs:t0036",
+   "origin": "meaning",
+   "question_id": "Q13",
+   "question": "Was it hard to get historical research accepted by criminology journals?"
+  },
+  "R196": {
+   "task": "relevance",
+   "turn": "ohcp:danielnagin:t0005",
+   "origin": "keyword",
+   "question_id": "Q34",
+   "question": "How did Nagin get started studying crime?"
+  },
+  "R197": {
+   "task": "relevance",
+   "turn": "ohcp:richardbennett:t0024",
+   "origin": "keyword",
+   "question_id": "Q24",
+   "question": "Why should students go into jails to interview people?"
+  },
+  "R198": {
+   "task": "relevance",
+   "turn": "ohcp:marshallclinard:t0096",
+   "origin": "meaning",
+   "question_id": "Q30",
+   "question": "Why is there so little research on corporate offending?"
+  },
+  "R199": {
+   "task": "relevance",
+   "turn": "ohcp:adrianraine:t0068",
+   "origin": "keyword",
+   "question_id": "Q40",
+   "question": "Which biosocial researcher had no science training at school?"
+  },
+  "R200": {
+   "task": "relevance",
+   "turn": "ohcp:margaretazahn:t0030",
+   "origin": "keyword",
+   "question_id": "Q07",
+   "question": "How did the Girls Study Group begin?"
+  },
+  "R201": {
+   "task": "relevance",
+   "turn": "ohcp:gilbertgeis:t0067",
+   "origin": "keyword",
+   "question_id": "Q19",
+   "question": "Who wrote a thesis about people who set fires?"
+  },
+  "R202": {
+   "task": "relevance",
+   "turn": "ohcp:richardbennett:t0280",
+   "origin": "keyword",
+   "question_id": "Q01",
+   "question": "Which researcher says measurement and sampling are worthless without each other and need a conceptual foundation?"
+  },
+  "R203": {
+   "task": "relevance",
+   "turn": "ohcp:tombarker:t0054",
+   "origin": "keyword",
+   "question_id": "Q12",
+   "question": "Which criminologist moved into a neighborhood with gangs and ended up studying it?"
+  },
+  "R204": {
+   "task": "relevance",
+   "turn": "ohcp:henrypontell:t0050",
+   "origin": "meaning",
+   "question_id": "Q33",
+   "question": "What happened when a student left C. Ray Jeffery for another dissertation advisor?"
+  },
+  "R205": {
+   "task": "relevance",
+   "turn": "ohcp:cassia-spohn:t0018",
+   "origin": "keyword",
+   "question_id": "Q27",
+   "question": "Whose work shaped Spohn's thinking about how judges decide punishments?"
+  },
+  "R206": {
+   "task": "relevance",
+   "turn": "ohcp:marvinkrohn:t0004",
+   "origin": "keyword",
+   "question_id": "Q42",
+   "question": "What was Krohn's neighborhood like growing up?"
+  },
+  "R207": {
+   "task": "relevance",
+   "turn": "ohcp:davidlcarter:t0022",
+   "origin": "drafted",
+   "question_id": "Q16",
+   "question": "Who worries about universities ranking professors with productivity metrics?"
+  },
+  "R208": {
+   "task": "relevance",
+   "turn": "ohcp:michaelgottfredson:t0018",
+   "origin": "meaning",
+   "question_id": "Q01",
+   "question": "Which researcher says measurement and sampling are worthless without each other and need a conceptual foundation?"
+  },
+  "R209": {
+   "task": "relevance",
+   "turn": "ohcp:larryhoover:t0040",
+   "origin": "keyword",
+   "question_id": "Q43",
+   "question": "Which colleagues helped Hoover during his years at Sam Houston State?"
+  },
+  "R210": {
+   "task": "relevance",
+   "turn": "ohcp:williamchambliss:t0133",
+   "origin": "meaning",
+   "question_id": "Q44",
+   "question": "What different career would Klein have had if he had gone to Michigan?"
+  },
+  "R211": {
+   "task": "relevance",
+   "turn": "ohcp:richardfelson:t0028",
+   "origin": "keyword",
+   "question_id": "Q09",
+   "question": "What criticism has Giordano faced for her work on partner violence?"
+  },
+  "R212": {
+   "task": "relevance",
+   "turn": "ohcp:johnbraithwaite:t0063",
+   "origin": "meaning",
+   "question_id": "Q22",
+   "question": "Do researchers trust self-reported delinquency too much?"
+  },
+  "R213": {
+   "task": "relevance",
+   "turn": "ohcp:matthewdelisi:t0008",
+   "origin": "drafted",
+   "question_id": "Q41",
+   "question": "Who thinks of himself as a writer first and only later discovered he loved research?"
+  },
+  "R214": {
+   "task": "relevance",
+   "turn": "ohcp:richardbennett:t0180",
+   "origin": "meaning",
+   "question_id": "Q02",
+   "question": "What do parolees who succeed have in common?"
+  },
+  "R215": {
+   "task": "relevance",
+   "turn": "ohcp:jefferytwalker:t0032",
+   "origin": "meaning",
+   "question_id": "Q35",
+   "question": "Which older scholar thinks it is time to make room for younger faculty?"
+  },
+  "R216": {
+   "task": "relevance",
+   "turn": "ohcp:michaellbenson:t0006",
+   "origin": "meaning",
+   "question_id": "Q09",
+   "question": "What criticism has Giordano faced for her work on partner violence?"
+  },
+  "R217": {
+   "task": "relevance",
+   "turn": "ohcp:crayjeffery:t0157",
+   "origin": "keyword",
+   "question_id": "Q37",
+   "question": "What theory links suicide rates to how well people's social roles fit together?"
+  },
+  "R218": {
+   "task": "relevance",
+   "turn": "ohcp:johnlaub:t0064",
+   "origin": "keyword",
+   "question_id": "Q31",
+   "question": "Is there a difference between criminology and criminal justice?"
+  },
+  "R219": {
+   "task": "relevance",
+   "turn": "ohcp:jamesinciardi:t0032",
+   "origin": "keyword",
+   "question_id": "Q19",
+   "question": "Who wrote a thesis about people who set fires?"
+  },
+  "R220": {
+   "task": "relevance",
+   "turn": "ohcp:martinkillias:t0014",
+   "origin": "keyword",
+   "question_id": "Q10",
+   "question": "Why was Lausanne a good place to start a criminology program?"
+  },
+  "R221": {
+   "task": "relevance",
+   "turn": "ohcp:anthonyplatt:t0080",
+   "origin": "keyword",
+   "question_id": "Q17",
+   "question": "Which scholar was robbed or threatened with a weapon as a child in New York?"
+  },
+  "R222": {
+   "task": "relevance",
+   "turn": "ohcp:danglaser:t0074",
+   "origin": "keyword",
+   "question_id": "Q36",
+   "question": "Which professional meetings did Glaser attend early in his career?"
+  },
+  "R223": {
+   "task": "relevance",
+   "turn": "ohcp:frankscarpitti:t0024",
+   "origin": "keyword",
+   "question_id": "Q21",
+   "question": "How did federal money in the 1970s fuel the growth of criminal justice programs?"
+  },
+  "R224": {
+   "task": "relevance",
+   "turn": "ohcp:margaretazahn:t0052",
+   "origin": "keyword",
+   "question_id": "Q07",
+   "question": "How did the Girls Study Group begin?"
+  },
+  "R225": {
+   "task": "relevance",
+   "turn": "ohcp:peggygiordano:t0024",
+   "origin": "keyword",
+   "question_id": "Q09",
+   "question": "What criticism has Giordano faced for her work on partner violence?"
+  },
+  "R226": {
+   "task": "relevance",
+   "turn": "ohcp:peggygiordano:t0046",
+   "origin": "keyword",
+   "question_id": "Q09",
+   "question": "What criticism has Giordano faced for her work on partner violence?"
+  },
+  "R227": {
+   "task": "relevance",
+   "turn": "ohcp:denisegottfredson:t0060",
+   "origin": "keyword",
+   "question_id": "Q29",
+   "question": "Do drug courts work according to experiments?"
+  },
+  "R228": {
+   "task": "relevance",
+   "turn": "ohcp:marvinkrohn:t0028",
+   "origin": "meaning",
+   "question_id": "Q35",
+   "question": "Which older scholar thinks it is time to make room for younger faculty?"
+  },
+  "R229": {
+   "task": "relevance",
+   "turn": "ohcp:dinasiegel:t0018",
+   "origin": "meaning",
+   "question_id": "Q11",
+   "question": "When did Dutch universities start offering degrees in criminology?"
+  },
+  "R230": {
+   "task": "relevance",
+   "turn": "ohcp:garyjensen:t0006",
+   "origin": "keyword",
+   "question_id": "Q39",
+   "question": "How badly were social workers paid around 1950?"
+  },
+  "R231": {
+   "task": "relevance",
+   "turn": "ohcp:martinkillias:t0008",
+   "origin": "keyword",
+   "question_id": "Q10",
+   "question": "Why was Lausanne a good place to start a criminology program?"
+  },
+  "R232": {
+   "task": "relevance",
+   "turn": "ohcp:stevenfmessner:t0064",
+   "origin": "keyword",
+   "question_id": "Q20",
+   "question": "Why is it getting harder to recruit people for long-term studies?"
+  },
+  "R233": {
+   "task": "relevance",
+   "turn": "ohcp:malcolmwklein:t0150",
+   "origin": "keyword",
+   "question_id": "Q22",
+   "question": "Do researchers trust self-reported delinquency too much?"
+  },
+  "R234": {
+   "task": "relevance",
+   "turn": "ohcp:greshamsykes:t0033",
+   "origin": "keyword",
+   "question_id": "Q15",
+   "question": "How could you tell which prisoners were informers?"
+  },
+  "R235": {
+   "task": "relevance",
+   "turn": "ohcp:martinkillias:t0016",
+   "origin": "meaning",
+   "question_id": "Q10",
+   "question": "Why was Lausanne a good place to start a criminology program?"
+  },
+  "R236": {
+   "task": "relevance",
+   "turn": "ohcp:janvandijk:t0044",
+   "origin": "keyword",
+   "question_id": "Q35",
+   "question": "Which older scholar thinks it is time to make room for younger faculty?"
+  },
+  "R237": {
+   "task": "relevance",
+   "turn": "ohcp:malcolmwklein:t0032",
+   "origin": "keyword",
+   "question_id": "Q44",
+   "question": "What different career would Klein have had if he had gone to Michigan?"
+  },
+  "R238": {
+   "task": "relevance",
+   "turn": "ohcp:tonytravisano:t0004",
+   "origin": "keyword",
+   "question_id": "Q39",
+   "question": "How badly were social workers paid around 1950?"
+  },
+  "R239": {
+   "task": "relevance",
+   "turn": "ohcp:terencethornberry:t0050",
+   "origin": "keyword",
+   "question_id": "Q01",
+   "question": "Which researcher says measurement and sampling are worthless without each other and need a conceptual foundation?"
+  },
+  "R240": {
+   "task": "relevance",
+   "turn": "ohcp:shawnbushway:t0115",
+   "origin": "keyword",
+   "question_id": "Q34",
+   "question": "How did Nagin get started studying crime?"
+  },
+  "R241": {
+   "task": "relevance",
+   "turn": "ohcp:alidavmerlo:t0031",
+   "origin": "keyword",
+   "question_id": "Q32",
+   "question": "Who realized in college that they had been through the juvenile system themselves?"
+  },
+  "R242": {
+   "task": "relevance",
+   "turn": "ohcp:peterbenekos:t0040",
+   "origin": "meaning",
+   "question_id": "Q02",
+   "question": "What do parolees who succeed have in common?"
+  },
+  "R243": {
+   "task": "relevance",
+   "turn": "ohcp:dinasiegel:t0020",
+   "origin": "keyword",
+   "question_id": "Q05",
+   "question": "How does European criminology differ from American criminology?"
+  },
+  "R244": {
+   "task": "relevance",
+   "turn": "ohcp:jamesinciardi:t0024",
+   "origin": "meaning",
+   "question_id": "Q26",
+   "question": "How did Richard Quinney influence Akers?"
+  },
+  "R245": {
+   "task": "relevance",
+   "turn": "ohcp:johnconley:t0020",
+   "origin": "keyword",
+   "question_id": "Q11",
+   "question": "When did Dutch universities start offering degrees in criminology?"
+  },
+  "R246": {
+   "task": "relevance",
+   "turn": "ohcp:juliusdebro:t0006",
+   "origin": "keyword",
+   "question_id": "Q16",
+   "question": "Who worries about universities ranking professors with productivity metrics?"
+  },
+  "R247": {
+   "task": "relevance",
+   "turn": "ohcp:malcolmwklein:t0090",
+   "origin": "keyword",
+   "question_id": "Q22",
+   "question": "Do researchers trust self-reported delinquency too much?"
+  },
+  "R248": {
+   "task": "relevance",
+   "turn": "ohcp:donaldblack:t0016",
+   "origin": "keyword",
+   "question_id": "Q25",
+   "question": "Who dropped accounting for sociology as an undergraduate?"
+  },
+  "R249": {
+   "task": "relevance",
+   "turn": "ohcp:normcarlson:t0049",
+   "origin": "meaning",
+   "question_id": "Q39",
+   "question": "How badly were social workers paid around 1950?"
+  },
+  "R250": {
+   "task": "relevance",
+   "turn": "ohcp:ronaldakers:t0008",
+   "origin": "keyword",
+   "question_id": "Q26",
+   "question": "How did Richard Quinney influence Akers?"
+  },
+  "R251": {
+   "task": "relevance",
+   "turn": "ohcp:albertreiss:t0116",
+   "origin": "meaning",
+   "question_id": "Q04",
+   "question": "Who talks about children going to court without a lawyer, including a judge scandal in Pennsylvania?"
+  },
+  "R252": {
+   "task": "relevance",
+   "turn": "ohcp:finnaageesbensen:t0068",
+   "origin": "keyword",
+   "question_id": "Q10",
+   "question": "Why was Lausanne a good place to start a criminology program?"
+  },
+  "R253": {
+   "task": "relevance",
+   "turn": "ohcp:robertagnew:t0006",
+   "origin": "meaning",
+   "question_id": "Q39",
+   "question": "How badly were social workers paid around 1950?"
+  },
+  "R254": {
+   "task": "relevance",
+   "turn": "ohcp:malcolmwklein:t0172",
+   "origin": "meaning",
+   "question_id": "Q23",
+   "question": "Can what we know about street gangs be applied to domestic terrorism?"
+  },
+  "R255": {
+   "task": "relevance",
+   "turn": "ohcp:shawnbushway:t0099",
+   "origin": "keyword",
+   "question_id": "Q28",
+   "question": "Which scholar testified to a federal agency about criminal records and hiring without being prepared for it?"
+  },
+  "R256": {
+   "task": "relevance",
+   "turn": "ohcp:cassia-spohn:t0028",
+   "origin": "keyword",
+   "question_id": "Q27",
+   "question": "Whose work shaped Spohn's thinking about how judges decide punishments?"
+  },
+  "R257": {
+   "task": "relevance",
+   "turn": "ohcp:ernestosavona:t0024",
+   "origin": "keyword",
+   "question_id": "Q05",
+   "question": "How does European criminology differ from American criminology?"
+  },
+  "R258": {
+   "task": "relevance",
+   "turn": "ohcp:cherylmaxson:t0052",
+   "origin": "keyword",
+   "question_id": "Q23",
+   "question": "Can what we know about street gangs be applied to domestic terrorism?"
+  },
+  "R259": {
+   "task": "relevance",
+   "turn": "ohcp:albertcohen:t0016",
+   "origin": "meaning",
+   "question_id": "Q06",
+   "question": "Can network methods help explain how organized crime groups like the Mafia are structured?"
+  },
+  "R260": {
+   "task": "relevance",
+   "turn": "ohcp:malcolmwklein:t0176",
+   "origin": "meaning",
+   "question_id": "Q36",
+   "question": "Which professional meetings did Glaser attend early in his career?"
+  },
+  "R261": {
+   "task": "relevance",
+   "turn": "ohcp:greggbarak:t0060",
+   "origin": "keyword",
+   "question_id": "Q02",
+   "question": "What do parolees who succeed have in common?"
+  },
+  "R262": {
+   "task": "relevance",
+   "turn": "ohcp:alidavmerlo:t0023",
+   "origin": "keyword",
+   "question_id": "Q04",
+   "question": "Who talks about children going to court without a lawyer, including a judge scandal in Pennsylvania?"
+  },
+  "R263": {
+   "task": "relevance",
+   "turn": "ohcp:rolfloeber:t0018",
+   "origin": "meaning",
+   "question_id": "Q07",
+   "question": "How did the Girls Study Group begin?"
+  },
+  "R264": {
+   "task": "relevance",
+   "turn": "ohcp:cherylmaxson:t0076",
+   "origin": "meaning",
+   "question_id": "Q23",
+   "question": "Can what we know about street gangs be applied to domestic terrorism?"
+  },
+  "R265": {
+   "task": "relevance",
+   "turn": "ohcp:davidfgreenberg:t0074",
+   "origin": "meaning",
+   "question_id": "Q30",
+   "question": "Why is there so little research on corporate offending?"
+  },
+  "R266": {
+   "task": "relevance",
+   "turn": "ohcp:gilbertgeis:t0024",
+   "origin": "meaning",
+   "question_id": "Q17",
+   "question": "Which scholar was robbed or threatened with a weapon as a child in New York?"
+  },
+  "R267": {
+   "task": "relevance",
+   "turn": "ohcp:malcolmwklein:t0138",
+   "origin": "keyword",
+   "question_id": "Q08",
+   "question": "Who is puzzled by hostility toward academics who advise governments?"
+  },
+  "R268": {
+   "task": "relevance",
+   "turn": "ohcp:robertbursik:t0018",
+   "origin": "meaning",
+   "question_id": "Q42",
+   "question": "What was Krohn's neighborhood like growing up?"
+  },
+  "R269": {
+   "task": "relevance",
+   "turn": "ohcp:marshallclinard:t0013",
+   "origin": "meaning",
+   "question_id": "Q34",
+   "question": "How did Nagin get started studying crime?"
+  },
+  "R270": {
+   "task": "relevance",
+   "turn": "ohcp:gilbertgeis:t0113",
+   "origin": "meaning",
+   "question_id": "Q22",
+   "question": "Do researchers trust self-reported delinquency too much?"
+  },
+  "R271": {
+   "task": "relevance",
+   "turn": "ohcp:jefferytwalker:t0014",
+   "origin": "meaning",
+   "question_id": "Q14",
+   "question": "Did Justice Quarterly refuse to publish articles about teaching?"
+  },
+  "R272": {
+   "task": "relevance",
+   "turn": "ohcp:sallysimpson:t0019",
+   "origin": "meaning",
+   "question_id": "Q17",
+   "question": "Which scholar was robbed or threatened with a weapon as a child in New York?"
+  },
+  "R273": {
+   "task": "relevance",
+   "turn": "ohcp:garycordner:t0024",
+   "origin": "keyword",
+   "question_id": "Q31",
+   "question": "Is there a difference between criminology and criminal justice?"
+  },
+  "R274": {
+   "task": "relevance",
+   "turn": "ohcp:jackpgibbs:t0018",
+   "origin": "keyword",
+   "question_id": "Q37",
+   "question": "What theory links suicide rates to how well people's social roles fit together?"
+  },
+  "R275": {
+   "task": "relevance",
+   "turn": "ohcp:rolfloeber:t0042",
+   "origin": "keyword",
+   "question_id": "Q07",
+   "question": "How did the Girls Study Group begin?"
+  },
+  "R276": {
+   "task": "relevance",
+   "turn": "ohcp:peggygiordano:t0022",
+   "origin": "meaning",
+   "question_id": "Q07",
+   "question": "How did the Girls Study Group begin?"
+  },
+  "R277": {
+   "task": "relevance",
+   "turn": "ohcp:delbertelliott:t0012",
+   "origin": "meaning",
+   "question_id": "Q32",
+   "question": "Who realized in college that they had been through the juvenile system themselves?"
+  },
+  "R278": {
+   "task": "relevance",
+   "turn": "ohcp:garyjensen:t0016",
+   "origin": "meaning",
+   "question_id": "Q25",
+   "question": "Who dropped accounting for sociology as an undergraduate?"
+  },
+  "R279": {
+   "task": "relevance",
+   "turn": "ohcp:margaretshaw:t0012",
+   "origin": "meaning",
+   "question_id": "Q39",
+   "question": "How badly were social workers paid around 1950?"
+  },
+  "R280": {
+   "task": "relevance",
+   "turn": "ohcp:robertagnew:t0010",
+   "origin": "meaning",
+   "question_id": "Q12",
+   "question": "Which criminologist moved into a neighborhood with gangs and ended up studying it?"
+  },
+  "R281": {
+   "task": "relevance",
+   "turn": "ohcp:marvinkrohn:t0028",
+   "origin": "meaning",
+   "question_id": "Q16",
+   "question": "Who worries about universities ranking professors with productivity metrics?"
+  },
+  "R282": {
+   "task": "relevance",
+   "turn": "ohcp:dongottfredson:t0100",
+   "origin": "meaning",
+   "question_id": "Q02",
+   "question": "What do parolees who succeed have in common?"
+  },
+  "R283": {
+   "task": "relevance",
+   "turn": "ohcp:danglaser:t0096",
+   "origin": "meaning",
+   "question_id": "Q03",
+   "question": "How did the Ford Foundation try to create criminal justice specialists in law schools?"
+  },
+  "R284": {
+   "task": "relevance",
+   "turn": "ohcp:dinasiegel:t0006",
+   "origin": "keyword",
+   "question_id": "Q06",
+   "question": "Can network methods help explain how organized crime groups like the Mafia are structured?"
+  },
+  "R285": {
+   "task": "relevance",
+   "turn": "ohcp:janvandijk:t0102",
+   "origin": "keyword",
+   "question_id": "Q08",
+   "question": "Who is puzzled by hostility toward academics who advise governments?"
+  },
+  "R286": {
+   "task": "relevance",
+   "turn": "ohcp:rolandchilton:t0060",
+   "origin": "keyword",
+   "question_id": "Q29",
+   "question": "Do drug courts work according to experiments?"
+  },
+  "R287": {
+   "task": "relevance",
+   "turn": "ohcp:alisonliebling:t0002",
+   "origin": "meaning",
+   "question_id": "Q15",
+   "question": "How could you tell which prisoners were informers?"
+  },
+  "R288": {
+   "task": "relevance",
+   "turn": "ohcp:terencethornberry:t0012",
+   "origin": "keyword",
+   "question_id": "Q03",
+   "question": "How did the Ford Foundation try to create criminal justice specialists in law schools?"
+  },
+  "R289": {
+   "task": "relevance",
+   "turn": "ohcp:johnconley:t0110",
+   "origin": "keyword",
+   "question_id": "Q14",
+   "question": "Did Justice Quarterly refuse to publish articles about teaching?"
+  },
+  "R290": {
+   "task": "relevance",
+   "turn": "ohcp:janvandijk:t0086",
+   "origin": "keyword",
+   "question_id": "Q11",
+   "question": "When did Dutch universities start offering degrees in criminology?"
+  },
+  "R291": {
+   "task": "relevance",
+   "turn": "ohcp:gerhardowmueller:t0032",
+   "origin": "keyword",
+   "question_id": "Q03",
+   "question": "How did the Ford Foundation try to create criminal justice specialists in law schools?"
+  },
+  "R292": {
+   "task": "relevance",
+   "turn": "ohcp:gennarofvito:t0133",
+   "origin": "meaning",
+   "question_id": "Q35",
+   "question": "Which older scholar thinks it is time to make room for younger faculty?"
+  },
+  "R293": {
+   "task": "relevance",
+   "turn": "ohcp:harryallen:t0024",
+   "origin": "drafted",
+   "question_id": "Q35",
+   "question": "Which older scholar thinks it is time to make room for younger faculty?"
+  },
+  "R294": {
+   "task": "relevance",
+   "turn": "ohcp:vincentwebb:t0110",
+   "origin": "keyword",
+   "question_id": "Q28",
+   "question": "Which scholar testified to a federal agency about criminal records and hiring without being prepared for it?"
+  },
+  "R295": {
+   "task": "relevance",
+   "turn": "ohcp:mattijoutsen:t0004",
+   "origin": "meaning",
+   "question_id": "Q34",
+   "question": "How did Nagin get started studying crime?"
+  },
+  "R296": {
+   "task": "relevance",
+   "turn": "ohcp:albertreiss:t0198",
+   "origin": "keyword",
+   "question_id": "Q36",
+   "question": "Which professional meetings did Glaser attend early in his career?"
+  },
+  "R297": {
+   "task": "relevance",
+   "turn": "ohcp:peterbenekos:t0032",
+   "origin": "meaning",
+   "question_id": "Q29",
+   "question": "Do drug courts work according to experiments?"
+  },
+  "R298": {
+   "task": "relevance",
+   "turn": "ohcp:crayjeffery:t0167",
+   "origin": "meaning",
+   "question_id": "Q08",
+   "question": "Who is puzzled by hostility toward academics who advise governments?"
+  },
+  "R299": {
+   "task": "relevance",
+   "turn": "ohcp:shawnbushway:t0085",
+   "origin": "drafted",
+   "question_id": "Q28",
+   "question": "Which scholar testified to a federal agency about criminal records and hiring without being prepared for it?"
+  },
+  "R300": {
+   "task": "relevance",
+   "turn": "ohcp:michaelgottfredson:t0078",
+   "origin": "meaning",
+   "question_id": "Q41",
+   "question": "Who thinks of himself as a writer first and only later discovered he loved research?"
+  },
+  "R301": {
+   "task": "relevance",
+   "turn": "ohcp:crayjeffery:t0004",
+   "origin": "keyword",
+   "question_id": "Q11",
+   "question": "When did Dutch universities start offering degrees in criminology?"
+  },
+  "R302": {
+   "task": "relevance",
+   "turn": "ohcp:janvandijk:t0010",
+   "origin": "meaning",
+   "question_id": "Q11",
+   "question": "When did Dutch universities start offering degrees in criminology?"
+  },
+  "R303": {
+   "task": "relevance",
+   "turn": "ohcp:terencethornberry:t0026",
+   "origin": "meaning",
+   "question_id": "Q01",
+   "question": "Which researcher says measurement and sampling are worthless without each other and need a conceptual foundation?"
+  },
+  "R304": {
+   "task": "relevance",
+   "turn": "ohcp:marcusfelson:t0125",
+   "origin": "meaning",
+   "question_id": "Q06",
+   "question": "Can network methods help explain how organized crime groups like the Mafia are structured?"
+  },
+  "R305": {
+   "task": "relevance",
+   "turn": "ohcp:emarkwarr:t0024",
+   "origin": "meaning",
+   "question_id": "Q41",
+   "question": "Who thinks of himself as a writer first and only later discovered he loved research?"
+  },
+  "R306": {
+   "task": "relevance",
+   "turn": "ohcp:richardbennett:t0174",
+   "origin": "keyword",
+   "question_id": "Q04",
+   "question": "Who talks about children going to court without a lawyer, including a judge scandal in Pennsylvania?"
+  },
+  "R307": {
+   "task": "relevance",
+   "turn": "ohcp:vincentwebb:t0058",
+   "origin": "keyword",
+   "question_id": "Q14",
+   "question": "Did Justice Quarterly refuse to publish articles about teaching?"
+  },
+  "R308": {
+   "task": "relevance",
+   "turn": "ohcp:adrianraine:t0036",
+   "origin": "meaning",
+   "question_id": "Q40",
+   "question": "Which biosocial researcher had no science training at school?"
+  },
+  "R309": {
+   "task": "relevance",
+   "turn": "ohcp:garyjensen:t0016",
+   "origin": "meaning",
+   "question_id": "Q40",
+   "question": "Which biosocial researcher had no science training at school?"
+  },
+  "R310": {
+   "task": "relevance",
+   "turn": "ohcp:robertagnew:t0034",
+   "origin": "meaning",
+   "question_id": "Q37",
+   "question": "What theory links suicide rates to how well people's social roles fit together?"
+  },
+  "R311": {
+   "task": "relevance",
+   "turn": "ohcp:adrianraine:t0044",
+   "origin": "keyword",
+   "question_id": "Q40",
+   "question": "Which biosocial researcher had no science training at school?"
+  },
+  "R312": {
+   "task": "relevance",
+   "turn": "ohcp:henrypontell:t0004",
+   "origin": "meaning",
+   "question_id": "Q42",
+   "question": "What was Krohn's neighborhood like growing up?"
+  },
+  "R313": {
+   "task": "relevance",
+   "turn": "ohcp:anthonyplatt:t0036",
+   "origin": "keyword",
+   "question_id": "Q17",
+   "question": "Which scholar was robbed or threatened with a weapon as a child in New York?"
+  },
+  "R314": {
+   "task": "relevance",
+   "turn": "ohcp:richardquinney:t0008",
+   "origin": "keyword",
+   "question_id": "Q26",
+   "question": "How did Richard Quinney influence Akers?"
+  },
+  "R315": {
+   "task": "relevance",
+   "turn": "ohcp:normcarlson:t0015",
+   "origin": "keyword",
+   "question_id": "Q15",
+   "question": "How could you tell which prisoners were informers?"
+  },
+  "R316": {
+   "task": "relevance",
+   "turn": "ohcp:jamesshort:t0008",
+   "origin": "meaning",
+   "question_id": "Q19",
+   "question": "Who wrote a thesis about people who set fires?"
+  },
+  "R317": {
+   "task": "relevance",
+   "turn": "ohcp:garyjensen:t0016",
+   "origin": "keyword",
+   "question_id": "Q41",
+   "question": "Who thinks of himself as a writer first and only later discovered he loved research?"
+  },
+  "R318": {
+   "task": "relevance",
+   "turn": "ohcp:francoferracuti:t0114",
+   "origin": "keyword",
+   "question_id": "Q02",
+   "question": "What do parolees who succeed have in common?"
+  },
+  "R319": {
+   "task": "relevance",
+   "turn": "ohcp:danmears:t0043",
+   "origin": "meaning",
+   "question_id": "Q01",
+   "question": "Which researcher says measurement and sampling are worthless without each other and need a conceptual foundation?"
+  },
+  "R320": {
+   "task": "relevance",
+   "turn": "ohcp:davidlcarter:t0002",
+   "origin": "meaning",
+   "question_id": "Q43",
+   "question": "Which colleagues helped Hoover during his years at Sam Houston State?"
+  },
+  "R321": {
+   "task": "relevance",
+   "turn": "ohcp:edwardlatessa:t0048",
+   "origin": "meaning",
+   "question_id": "Q02",
+   "question": "What do parolees who succeed have in common?"
+  },
+  "R322": {
+   "task": "relevance",
+   "turn": "ohcp:michaellbenson:t0168",
+   "origin": "meaning",
+   "question_id": "Q14",
+   "question": "Did Justice Quarterly refuse to publish articles about teaching?"
+  }
+ }
+}

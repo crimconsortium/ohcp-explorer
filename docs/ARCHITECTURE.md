@@ -7,7 +7,8 @@ source repository (fixed version)
    -> speakers   who each label refers to, and their role
    -> qa         flags, never changes
    -> SQLite     one local database file
-        -> search, ask, coding            (Phases 2 to 4)
+        -> search, exact quotes
+        -> ask, coding                    (Phases 3 and 4)
         -> release filter -> public site  (Phase 6)
 ```
 
@@ -21,9 +22,14 @@ source repository (fixed version)
 | `build.py` | Fill the database; look up a turn from the source file |
 | `qa.py` | Raise flags with a type, priority and reason |
 | `release.py` | Decide publish, notice or withhold; block unapproved builds |
+| `search.py` | Keyword search, filters, surrounding turns |
+| `semantic.py` | Optional search by meaning, on this computer |
+| `quotes.py` | Show a quote only when it is exactly in the source |
+| `evaluate.py` | Compare searches; choose passages for students to judge |
+| `classwork.py` | Student packets, returned files, approved answers |
 | `report.py` | Write the inventory and reports |
 | `schema.sql` | All tables, including those later phases will fill |
 
 **Stable IDs.** `ohcp:marvinwolfgang:t0062` is collection, page and turn number. `turn_index.csv` stores a fingerprint of every turn. If a code change would move an ID, a test fails.
 
-**Technology.** Python 3.11 or later and SQLite. Nothing else is needed so far. Planned: SQLite's built-in text search, FastAPI for the local screen, Ollama for local AI, Pagefind for the public site.
+**Technology.** Python 3.11 or later and SQLite. Nothing else is needed so far. Keyword search uses SQLite's own text index. Search by meaning is an optional add-on (`fastembed`, `numpy` and a small open model). Planned: FastAPI for the local screen, Ollama for local AI, Pagefind for the public site.

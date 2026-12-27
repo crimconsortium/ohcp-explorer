@@ -36,7 +36,7 @@ footer{max-width:920px;margin:auto;padding:0 20px 40px;color:var(--soft);font-si
 <script>
 "use strict";
 const D=JSON.parse(document.getElementById("data").textContent),$=id=>document.getElementById(id),KEY="review:"+D.packet+":"+D.coder;
-const fresh=()=>({answers:{},cats:{speaker:[],content:[]},memo:{},consent:""});
+const fresh=()=>({answers:{},cats:Object.fromEntries(D.parts.map(P=>[P.task,[]])),memo:{},consent:""});
 let S=fresh(),view={p:-1,i:0},stored=true;
 try{const x=localStorage.getItem(KEY);if(x)S=Object.assign(fresh(),JSON.parse(x))}catch(e){stored=false}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){stored=false}head()}
@@ -56,7 +56,7 @@ const radios=(name,opts,val,type="radio",help={})=>`<div class="opts">`+opts.map
 function draw(){nav();head();const n=D.parts.length,M=$("main");
   if(view.p===-1)M.innerHTML=start();else if(view.p<n)item();else if(view.p===n)cats();else finish()}
 function start(){return `<h1>Class review of the ${esc(D.collection)}</h1>
-<p>Your code is <b>${esc(D.coder)}</b>. You will check ${all.length} short passages from recorded interviews with criminologists. Your answers and your own categories will be used to improve a public research tool, if you agree at the end.</p>
+<p>Your code is <b>${esc(D.coder)}</b>. You will check ${all.length} short passages from recorded interviews. Your answers and your own categories will be used to improve a public research tool, if you agree at the end.</p>
 <h2>What to do</h2><ol>${D.parts.map(P=>`<li><b>${esc(P.title)}</b> ${P.items.length} passages.</li>`).join("")}
 <li><b>Your categories.</b> Add one whenever the given ones do not fit.</li><li><b>Finish.</b> Answer four short questions, then save your file and submit it to your instructor.</li></ol>
 <h2>How to judge a passage</h2><ul><li>Read the whole marked turn and the turns around it.</li><li>Give a reason another reader could check. Point to words in the passage.</li>
@@ -68,6 +68,7 @@ function start(){return `<h1>Class review of the ${esc(D.collection)}</h1>
 function item(){const P=D.parts[view.p],it=P.items[view.i],a=S.answers[it.id]||{};
   $("main").innerHTML=`<h1>${esc(P.title)}</h1><p>${esc(P.intro)}</p><div class="dots" aria-label="Passages">${P.items.map((x,k)=>`<button data-i="${k}" class="${missing(P,x).length?"":"done"}" aria-current="${k===view.i}" aria-label="Passage ${x.id}${missing(P,x).length?"":", done"}">${x.id}</button>`).join("")}</div>
 <p class="hint"><b>${it.id}</b>, from the interview with ${esc(it.interview)}. <a href="${esc(it.page)}" target="_blank" rel="noopener noreferrer">Interview page</a>${it.video?` · <a href="${esc(it.video)}" target="_blank" rel="noopener noreferrer">Video</a>`:""}</p>
+${it.ask?`<div class="box"><b>Question</b><p style="font-size:19px;margin:4px 0 0">${esc(it.ask)}</p></div>`:""}
 <div class="ex">${it.turns.map(t=>`<div class="turn ${t.mark?"mark":""}"><div class="who">${esc(t.label)}${t.mark?"<small>Marked turn</small>":""}</div>${say(t.text,t.mark&&it.variant)}</div>`).join("")}</div>
 ${it.variant?`<p>Printed here: <b>${esc(it.variant)}</b><br>Possibly meant: <b>${esc(it.canonical)}</b></p>`:""}
 <form id="f"><fieldset><legend>${esc(P.question)}</legend>${radios("answer",it.options||P.options,a.answer)}</fieldset>
@@ -118,5 +119,5 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   else if(b.id==="skip"){const it=D.parts[view.p].items[view.i],a=S.answers[it.id]||{},n=new Date().toISOString();S.answers[it.id]=a.answer===D.skip?{first:a.first,last:n}:{answer:D.skip,kinds:[],first:a.first||n,last:n};keep();draw()}});
 document.addEventListener("input",e=>{const t=e.target;if(t.id==="load"){if(t.files[0])load(t.files[0])}else if(t.dataset.memo){S.memo[t.dataset.memo]=t.value;keep();leftMsg()}else if(t.name==="consent"){S.consent=t.value;keep();leftMsg()}else if(t.closest("#f")&&!t.closest(".box"))edit(e)});
 document.addEventListener("submit",e=>e.preventDefault());
-$("ttl").textContent="Class review, "+D.coder;$("foot").textContent=D.attribution+" Transcripts: "+D.license+". Source version "+D.commit.slice(0,12)+". Software chose the flagged passages. No AI-written suggestions are shown here.";draw();
+$("ttl").textContent="Class review, "+D.coder;$("foot").textContent=D.attribution+" Transcripts: "+D.license+". Source version "+D.commit.slice(0,12)+". "+D.foot;draw();
 </script></body></html>

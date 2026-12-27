@@ -1,4 +1,4 @@
-"""Command line: explorer fetch | build | report | turn <id> | class make|read|adopt"""
+"""Command line: explorer fetch | build | report | turn <id> | search | quote | meaning | evaluate | class make|read|adopt"""
 from __future__ import annotations
 import argparse
 import json
@@ -20,6 +20,24 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("report", help="write the inventory and QA reports")
     t = sub.add_parser("turn", help="show one turn exactly as printed in the source")
     t.add_argument("id")
+    s = sub.add_parser("search", help="find passages, best first")
+    s.add_argument("query", help='words, or "an exact phrase", or -word to leave out')
+    s.add_argument("--interview", action="append", default=[], help="page name, as in the web address; repeat for more")
+    s.add_argument("--person", default="", help="who is speaking")
+    s.add_argument("--interviewer", default="")
+    s.add_argument("--everyone", action="store_true", help="include interviewers and others")
+    s.add_argument("--from", dest="year_from", type=int)
+    s.add_argument("--to", dest="year_to", type=int)
+    s.add_argument("--limit", type=int, default=10)
+    s.add_argument("--per-interview", type=int, default=3, help="most results from one interview; 0 for no limit")
+    s.add_argument("--context", type=int, default=0, help="turns to show before and after")
+    s.add_argument("--how", choices=("keyword", "meaning", "both"), default="keyword")
+    u = sub.add_parser("quote", help="check that words are exactly in a turn")
+    u.add_argument("id")
+    u.add_argument("text")
+    sub.add_parser("meaning", help="build the optional index for search by meaning")
+    e = sub.add_parser("evaluate", help="compare searches on the test questions")
+    e.add_argument("--make-review", metavar="NAME", help="choose passages for students to judge")
     k = sub.add_parser("class", help="student review packets").add_subparsers(dest="step", required=True)
     for step, text in (("make", "write the student packets"), ("read", "read the returned files and report"), ("adopt", "record the approved answers")):
         x = k.add_parser(step, help=text)
@@ -50,6 +68,34 @@ def main(argv: list[str] | None = None) -> int:
         from .report import write_reports
         write_reports(B.connect(col), col)
         print(f"Reports written to {col.reports}")
+    elif a.cmd == "search":
+        from .search import TESTIMONY, Filters, context, search
+        f = Filters(a.interview, () if a.everyone else TESTIMONY, a.person, a.interviewer, a.year_from, a.year_to)
+        try:
+            d = search(B.connect(col), col, a.query, f, a.limit, a.per_interview or None, a.how)
+        except ValueError as err:
+            raise SystemExit(str(err))
+        print(f"{d['matching_turns']} turns in {d['matching_interviews']} interviews match these words. Showing {len(d['results'])}. This is not a count of views.\n")
+        for n, r in enumerate(d["results"], 1):
+            print(f"{n}. {r['person'] or r['printed_label']} ({r['role']}), {r['interview']} page, {r['id']}" + ("  [speaker in doubt]" if r["speaker_in_doubt"] else ""))
+            for x in context(B.connect(col), r["id"], a.context, a.context) if a.context else [r]:
+                print(f"   {'> ' if a.context and x['match'] else ''}{x['printed_label']}: {x['text']}")
+            print()
+    elif a.cmd == "quote":
+        from .quotes import check
+        r = check(B.connect(col), col, a.id, a.text)
+        print(f"Exact. {r.person or r.label} ({r.role}), characters {r.start} to {r.end}:\n{r.text}" if r.ok else f"Refused. {r.reason}")
+        return 0 if r.ok else 1
+    elif a.cmd == "meaning":
+        from .semantic import build_index
+        print(f"Indexed {build_index(B.connect(col), col)} pieces of text on this computer.")
+    elif a.cmd == "evaluate":
+        from . import evaluate as V
+        db = B.connect(col)
+        if a.make_review:
+            print(len(V.plan_review(db, col, a.make_review)["items"]), "passages chosen. Now run: explorer class make --name", a.make_review)
+        else:
+            print(json.dumps(V.report(db, col)))
     elif a.cmd == "class":
         from . import classwork as W
         db = B.connect(col)
