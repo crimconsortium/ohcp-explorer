@@ -29,6 +29,7 @@ Run `pytest`. The first run downloads the source.
 | 2026-12-27 | Cloud workspace, with class review added | 32 passed; packet C01 completed, saved and reloaded in Chromium |
 | 2026-12-27 | Same Windows laptop, with class review added | 32 passed; a browser-saved file read through `Class review.cmd` (option 2 only; the menu and option 3 were not run by hand) |
 | 2026-12-27 | Cloud workspace, Phase 2 | 73 passed; `review-2` packet C01 completed and saved in Chromium, then read back |
+| 2026-12-27 | Same Windows laptop, Phase 2 | 73 passed; one search took 0.4 seconds from a cold start; `Class review.cmd` read both assignments (menu not run by hand) |
 
 The search comparison, including search by meaning, ran in the cloud workspace and not on Scott's computers. Building the meaning index took 10 minutes there on two processors.
 
