@@ -126,6 +126,14 @@ def world(col, monkeypatch):
     shutil.rmtree(base, ignore_errors=True)
 
 
+def reword(body):
+    """A small correction to one passage, made up here so the tests never depend on a mistake in the real transcripts."""
+    paras = body.split("\n\n")
+    n = max(i for i, p in enumerate(paras) if p.startswith("**") and len(p.split()) > 30)
+    paras[n] = paras[n].rstrip() + " Corrected."
+    return "\n\n".join(paras)
+
+
 def tip(w, name):
     return subprocess.run(["git", "rev-parse", "main"], cwd=w.base / f"{name}.git", capture_output=True, text=True).stdout.strip()
 
@@ -181,7 +189,7 @@ def test_a_page_that_looks_wrong_waits_and_the_others_go_ahead(world):
     w = world
     w.live["danmears"] = w.live["danmears"][:len(w.live["danmears"]) // 2]      # half the transcript gone
     w.live["travishirschi"] = "Just a moment..."                                # a block page
-    w.live["cassia-spohn"] = w.live["cassia-spohn"].replace("Erin Nicole", "Eryn Nicole")
+    w.live["cassia-spohn"] = reword(w.live["cassia-spohn"])
     w.extra.append("newperson")
     r = F.run(w.home)
     assert not r["stopped"] and r["changed"] == ["cassia-spohn"], r
@@ -206,7 +214,7 @@ def test_a_broken_site_publishes_nothing(world, monkeypatch):
 
 def test_a_run_that_was_cut_off_is_finished_by_the_next(world, monkeypatch):
     w = world
-    w.live["cassia-spohn"] = w.live["cassia-spohn"].replace("Erin Nicole", "Eryn Nicole")
+    w.live["cassia-spohn"] = reword(w.live["cassia-spohn"])
     real = F.update_explorer
 
     def cut(*a):
