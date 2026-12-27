@@ -21,5 +21,6 @@ Run `pytest`. The first run downloads the source.
 | Date | Computer | Result |
 |---|---|---|
 | 2026-12-27 | Cloud workspace, Linux, Python 3.14 | 25 passed |
+| 2026-12-27 | Scott's Windows laptop (ASUS ProArt PX13), Python 3.12.16 | 25 passed; build took 5.4 seconds; QA report, flags and inventory identical to the cloud copies |
 
 Local-model tests: none run yet.
