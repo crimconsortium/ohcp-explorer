@@ -10,7 +10,7 @@ Balances are entered only when Scott reads them from his usage page. Nothing her
 | 1 | $125 | Not yet reported | |
 | 2 | $125 | 128,340 left (1,660 of 130,000 used) | Scott, usage page, 2026-12-27 |
 | 3 | $175 | Before the RTX test: 2,142 of 130,000 used. After the first qwen3:14b question: 2,223 of 130,000 used (Perplexity for Engineering); regular balance 743 | Scott, usage page, 2026-12-27 |
-| 4 | $150 | Before Phase 4: 2,312 of 130,000 used; regular balance 736 | Scott, usage page, 2026-12-27, 1:33 PM ET |
+| 4 | $150 | Before Phase 4: 2,312 of 130,000 used; regular balance 736. After the Phase 4 pilot: 2,742 used; regular balance 736 | Scott, usage page, 2026-12-27, 1:33 and 1:50 PM ET |
 | 5 | $75 | | |
 | 6 | $100 | | |
 | 7 | $75 | | |

@@ -22,6 +22,6 @@
 - **Windows launcher.** `Start Explorer.cmd` needs Python installed first. A simpler installer is planned for Phase 7.
 - **Is Gerhard Mueller a panelist or an interviewer?** In the Franco Ferracuti interview he counts as a panelist, so his words are used as evidence, yet at least one of his turns is a question. Not changed. It belongs with the speaker rules awaiting Scott (decision 6).
 - **AI coding over-codes.** In the pilot (130 turns from 5 random interviews), qwen3:14b marked schooling present in 18% of turns, a mentor in 35% and career advice in 45%. In a spot check of 18 "present" calls, the assistant judged about 8 clearly right; the rest named jobs, interviews or other people's schools, mentioned people without saying they were influences, or described rather than advised. Student coding will measure this properly. Until then every AI count carries "not yet validated".
-- **The pilot codebook is a draft.** Scott has not reviewed the definitions (decision 23).
+- **The pilot codebook is a draft.** By design, students test and revise it (decision 23). Version 1 figures describe version 1 only.
 - **Systematic analysis has no app screen.** It runs from the command line. Results open in a spreadsheet; turn IDs and page links lead to the evidence.
 - **No REFI-QDA export yet.** CSV and JSONL only. It is the first thing to cut (decision 9).
