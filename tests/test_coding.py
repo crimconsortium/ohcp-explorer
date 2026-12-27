@@ -297,3 +297,25 @@ def test_a_class_judges_saved_ai_claims(lab):
     n = W.adopt(db, c, "review-t", "Test Lead")["decisions"]
     assert n > 0 and W.adopt(db, c, "review-t", "Test Lead")["decisions"] == 0
     assert len((c.dir / "claim_judgments.csv").read_text(encoding="utf-8").splitlines()) == n + 1
+
+
+def test_the_app_shows_counts_and_the_passages_behind_them(lab):
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from explorer import app as P
+    c, db = lab
+    cb = freeze(c)
+    turns = K.eligible(db, cb, ["travishirschi"])
+    m = Fake()
+    rid = K.start_run(db, c, cb, m, {"description": "test"}, turns)
+    K.run(db, c, rid, m, limit=5)
+    web = TestClient(P.create(c, 8765), base_url="http://127.0.0.1:8765")
+    assert web.get("/api/coding").json()[0]["id"] == rid
+    d = web.get(f"/api/coding/{rid}").json()
+    assert d["label"] == K.NOT_VALIDATED
+    school = next(x for x in d["codes"] if x["code"] == "school")
+    assert sum(school[v] for v in K.VALUES) == school["of"] == len(turns) and school["not_processed"] == len(turns) - 5
+    rows = web.get(f"/api/coding/{rid}/rows", params={"code": "school", "value": "not_processed"}).json()
+    assert rows["total"] == len(turns) - 5 and len(rows["rows"]) <= 50
+    assert web.get("/api/coding/nothing-here").status_code == 404
+    assert web.get(f"/api/coding/{rid}/rows", params={"code": "school", "value": "maybe"}).status_code == 400

@@ -22,7 +22,7 @@ This is an early build. The table says what exists, not what is planned.
 | Student packets for checking transcripts and search | Working, not yet tried by a student |
 | Asking questions, with an AI on your computer or one you connect | Working, not yet tested with the recommended model |
 | Local app in your browser | Working |
-| Coding, alone or as a class | Pilot built: frozen codebooks, AI coding of every eligible turn with counts and denominators, student coding packets, agreement figures. Command line only; no app screen yet |
+| Coding, alone or as a class | Pilot built: frozen codebooks, AI coding of every eligible turn with counts and denominators, student coding packets, agreement figures. Runs start on the command line; results, with the passages behind every count, are in the app |
 | Public website | Not built |
 
 ## Try it

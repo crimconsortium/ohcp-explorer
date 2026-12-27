@@ -8,8 +8,8 @@ Condensed from the Master Build Prompt, version 3. If the two differ, the prompt
 | 2 | Every displayed quote matches its source exactly, allowing only spacing and curly quotes. Failures are blocked and reported. | `test_quotes.py` | Working |
 | 3 | Keep the speaker's own terms for amounts, causes and certainty. A second pass flags overstatement for a person to judge and is never called "verified". | `test_ask.py` | Built: plain rules plus a second AI pass. How much they miss is not measured |
 | 4 | Always show the speaker. Interviewer speech is never credited to an interviewee. | `test_corpus.py`, `test_ask.py` | Working; 11 labels await review |
-| 5 | Three modes: Find evidence, Ask and summarize, Systematic analysis. Only the last reports frequencies, over every eligible unit. | `test_ask.py`; Phase 4 tests | All three on the command line; Systematic analysis has no app screen yet |
-| 6 | Counts come from ordinary code, with denominators, and click through to evidence. | `test_coding.py` | Working; evidence is in the exports by turn ID and page link, not yet clickable in the app |
+| 5 | Three modes: Find evidence, Ask and summarize, Systematic analysis. Only the last reports frequencies, over every eligible unit. | `test_ask.py`; Phase 4 tests | All three working; a Systematic analysis run starts from the command line and its results are in the app |
+| 6 | Counts come from ordinary code, with denominators, and click through to evidence. | `test_coding.py` | Working: each count in the app opens the passages behind it |
 | 7 | Basic, Local AI and Connected AI settings. Connected is opt-in with no hidden fallback. Response times are measured. | `test_ask.py`, `test_app.py` | Built. Local AI tried once with qwen3:14b on the RTX computer: 47 seconds. Connected AI tested only for its safeguards |
 | 8 | No accounts, subscriptions or tracking. Works offline once installed. | Phase 7 check | Planned |
 | 9 | Source version and stable IDs on everything. | `test_corpus.py` | Working |

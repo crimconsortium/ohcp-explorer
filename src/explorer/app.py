@@ -204,6 +204,34 @@ def create(col: Collection, port: int = 8765) -> FastAPI:
             raise HTTPException(404, "Read the returned files first.")
         return FileResponse(p, filename=f"{name}_{p.name}")
 
+    # ---------- systematic analysis (read only; runs start from the command line) ----------
+    from . import coding as K
+
+    def run_named(rid: str) -> str:
+        if not re.fullmatch(r"[\w.-]{1,80}", rid) or not K.store(col).execute("SELECT 1 FROM run WHERE id=?", (rid,)).fetchone():
+            raise HTTPException(404, "There is no such run.")
+        return rid
+
+    @app.get("/api/coding")
+    def runs():
+        return [dict(r) for r in K.store(col).execute("""SELECT id, codebook, version, model, kind, started_at, finished_at, json_array_length(eligible) AS turns, scope
+            FROM run ORDER BY started_at DESC""")]
+
+    @app.get("/api/coding/{rid}")
+    def counts(rid: str):
+        d = K.results(connect(col), col, run_named(rid))
+        checked = sum(c["human_checked"] for c in d["codes"])
+        r = d["run"]
+        return {"run": {k: r[k] for k in ("id", "codebook", "version", "model", "kind", "digest", "source_commit", "started_at", "finished_at")} | {"scope": __import__("json").loads(r["scope"])},
+                "label": K.NOT_VALIDATED if not checked else "Compared with human decisions below.", "codes": d["codes"], "values": list(K.VALUES)}
+
+    @app.get("/api/coding/{rid}/rows")
+    def coded(rid: str, code: str, value: str, offset: int = 0):
+        if value not in K.VALUES:
+            raise ValueError("Unknown value.")
+        rows = [x for x in K.results(connect(col), col, run_named(rid))["rows"] if x["code"] == code and x["value"] == value]
+        return {"total": len(rows), "offset": offset, "rows": rows[max(offset, 0):max(offset, 0) + 50]}
+
     @app.get("/")
     def home():
         return FileResponse(WEB / "index.html")

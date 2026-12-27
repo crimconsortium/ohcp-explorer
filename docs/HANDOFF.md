@@ -17,7 +17,7 @@
 
 **Rules that are easy to break:** never edit source text; never report a local-model result that was not run on his computer; never estimate credits; keep the repository private until he approves.
 
-**Next.** Scott reviews the pilot codebook definitions (decision 23); then a third assignment, `coding-1`, from the pilot run. Remaining Phase 4 work: an app screen for Systematic analysis. Then Phase 5 (evaluation), which needs a different model to review the checks.
+**Next.** Scott reviews the pilot codebook definitions (decision 23); then a third assignment, `coding-1`, from the pilot run. Phase 4 is built except REFI-QDA export, which is optional. Then Phase 5 (evaluation), which needs a different model to review the checks.
 
 **Rebuild:** `explorer fetch`, `explorer build`, `pytest`. For search by meaning: `pip install -e ".[meaning]"`, `explorer meaning`, then `explorer evaluate`. If a parser change is intended, review it, then run `explorer build --write-index`.
 

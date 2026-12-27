@@ -24,5 +24,6 @@
 - **Is Gerhard Mueller a panelist or an interviewer?** In the Franco Ferracuti interview he counts as a panelist, so his words are used as evidence, yet at least one of his turns is a question. Not changed. It belongs with the speaker rules awaiting Scott (decision 6).
 - **AI coding over-codes.** In the pilot (130 turns from 5 random interviews), qwen3:14b marked schooling present in 18% of turns, a mentor in 35% and career advice in 45%. In a spot check of 18 "present" calls, the assistant judged about 8 clearly right; the rest named jobs, interviews or other people's schools, mentioned people without saying they were influences, or described rather than advised. Student coding will measure this properly. Until then every AI count carries "not yet validated".
 - **The pilot codebook is a draft.** By design, students test and revise it (decision 23). Version 1 figures describe version 1 only.
-- **Systematic analysis has no app screen.** It runs from the command line. Results open in a spreadsheet; turn IDs and page links lead to the evidence.
+- **Coding runs start from the command line.** The app shows results and the passages behind each count, but cannot start a run.
+- **The AI points to too many sentences.** For a "present" code it often picks several sentences around the one that matters, so the evidence shown is longer than it needs to be.
 - **No REFI-QDA export yet.** CSV and JSONL only. It is the first thing to cut (decision 9).
