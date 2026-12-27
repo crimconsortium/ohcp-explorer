@@ -35,3 +35,4 @@
 - **The site has no way to report a problem yet.** It needs a reporting email address (decision 38).
 - **Mobile menu wraps to two lines** at phone width. It works; it is not elegant.
 
+- **A word found in no interview still returns passages on the public site.** Pagefind falls back to a shorter word ("bitcoin" finds "bit"), and the page says those passages "contain it". In the downloaded CSV, `exact_words_found` is empty for such rows; it is also empty when only a related form matched ("court" for "courts").
