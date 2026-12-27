@@ -27,6 +27,7 @@ NOTES = {"label_role_clash": DOUBT, "label_swap": DOUBT, "speaker_uncertain": DO
          "label_self_address": "The speaker's name on this passage may be wrong. People are checking it.",
          "name_variant": "A name in this passage may be spelled differently elsewhere.",
          "likely_mishearing": "A word in this passage may have been misheard by the transcriber."}
+PAGEFIND = "1.6.0"      # before 1.5, the first search on a page could miss passages ("schools" did not load the entry for "school")
 CSS = (Path(__file__).parent / "templates" / "site.css")
 
 
@@ -158,9 +159,10 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
                     continue
                 shown_words += t["words"]
                 notes = list(dict.fromkeys(NOTES[k] for k in flags.get(t["id"], []) if k in NOTES)) if status[t["id"]] == "notice" else []
+                # Names and roles go in filters, not meta: Pagefind searches meta, so a surname would match every passage of that interview.
                 if t["words"] >= 8:      # replies like "Yes." are on the page but not in the search
                     records.append({"url": f"/i/{iv['slug']}/#{short}", "content": f"{who}. {t['text']}",
-                                    "meta": {"title": who, "interview": iv["name"], "role": t["role"]}, "filters": {"interview": [iv["name"]]},
+                                    "filters": {"interview": [iv["name"]], "speaker": [who], "role": [t["role"]]},
                                     "row": [t["id"], iv["name"], who, t["role"], rec["year"], t["text"], " ".join(notes), f"https://{s['domain']}/i/{iv['slug']}/#{short}", rec["video_url"]]})
                 note = ""
                 if status[t["id"]] == "notice":
@@ -213,9 +215,10 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
     rec.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
     if index:
         node = col.data / "node"
-        if not (node / "node_modules" / "pagefind").exists():
+        have = node / "node_modules" / "pagefind" / "package.json"
+        if not have.exists() or json.loads(have.read_text(encoding="utf-8"))["version"] != PAGEFIND:
             node.mkdir(exist_ok=True)
-            subprocess.run(["npm", "install", "--prefix", str(node), "pagefind@1.3.0"], check=True, capture_output=True)
+            subprocess.run(["npm", "install", "--prefix", str(node), f"pagefind@{PAGEFIND}"], check=True, capture_output=True)
         shutil.copy(CSS.with_name("site-index.mjs"), node / "site-index.mjs")
         r = subprocess.run(["node", str(node / "site-index.mjs"), str(rec), str(out / "pagefind")], capture_output=True, text=True)
         if r.returncode:

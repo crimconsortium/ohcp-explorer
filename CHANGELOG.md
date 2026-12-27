@@ -3,6 +3,9 @@
 ## 1.0.0rc1 (release candidate, 2026-12-27)
 - Every passage is now published; 176 carry a note where the speaker's name or a word may be wrong. `review-1` no longer asks what the site should show.
 - Public site restyled in the CrimConsortium colours and fonts, with a light/dark switch and links to the CrimConsortium dashboards and tools.
+- Public site: a word found in no passage is now reported as not found; before, the search quietly used a shorter word ("bitcoin" found "bit").
+- Public site: Pagefind updated from 1.3.0 to 1.6.0. Before, a search on a freshly opened page could miss passages ("schools" missed "school"). Very short words no longer match the start of longer ones ("go", "good").
+- Public site: a quoted phrase is now required even when the search has other words too; before, the quotation marks were ignored.
 - Public site: a search has a button to download all of its results, including those not on screen, as a CSV file. The result count is now complete for very common words (it used to stop at 3,000 for each word).
 - Public site: text runs to the page's right margin, darker gray text in light mode, a new headline, and a site icon (a speech bubble with quotation marks).
 - Phase 7: launcher for Ubuntu and macOS, offline test, user guide, student setup sheet, release checklist.

@@ -30,9 +30,9 @@
 - **Ask's checks miss many weak claims, and the second model is no fix.** phi4:14b found 25 weak claims no check had flagged; about 9 are real problems, and about 11 are phi4's own mistakes (EVALUATION.md). Students' `review-3` judgments will settle which.
 - **The checks do not see the speaker's name or the question.** A claim that names the speaker from context can look "not there" to a checker; an answer beside the point of the question is never caught.
 - **Two models can share a mistake.** qwen3 and phi4 agree well on mentors and career advice, yet the spot check found both codes over-applied.
-- **The public search is a little weaker than the local app's.** On the 44 test questions it found a known answer in the first ten for 32 (local app: 36); test set 16 of 22, average reciprocal rank 0.55 (local 18 and 0.61). It runs in the browser on a smaller index.
+- **The public search is a little weaker than the local app's.** On the 44 test questions it found a known answer in the first ten for 34 (local app: 36); test set 16 of 22, average reciprocal rank 0.51 (local 18 and 0.61). It runs in the browser on a smaller index.
 - **Some questions still miss.** "Where did Travis Hirschi go to school?" returns other people's passages that mention him and schools; his own answer never uses the word "school". Search by meaning is not on the public site.
 - **The site has no way to report a problem yet.** It needs a reporting email address (decision 38).
 - **Mobile menu wraps to two lines** at phone width. It works; it is not elegant.
 
-- **A word found in no interview still returns passages on the public site.** Pagefind falls back to a shorter word ("bitcoin" finds "bit"), and the page says those passages "contain it". In the downloaded CSV, `exact_words_found` is empty for such rows; it is also empty when only a related form matched ("court" for "courts").
+- **The public search also matches related and longer words** ("courts" finds "court" and "courtroom"). The page says "or a related form", and `exact_words_found` in the downloaded CSV shows which search words appear exactly.
