@@ -1,0 +1,86 @@
+# Wording for the public beta site. Numbers in {braces} are filled in by `explorer site build` from the data.
+title = "OHCP Explorer"
+domain = "ohcp.crimconsortium.com"
+tagline = "Search the words of the people who built criminology."
+description = "A free beta search tool for the Oral History of Criminology Project: {interviews} recorded interviews with leading criminologists, searchable down to the exact words."
+# Where problem reports go. Empty: the report links explain that reporting opens at launch.
+report_email = ""
+search_placeholder = "Search, such as: drug courts, mentor, Wolfgang"
+source_link_text = "Original page on criminologystories.com"
+page_description = "Oral history interview with {people}, from the Oral History of Criminology Project."
+publisher = "CrimConsortium"
+publisher_url = "https://www.crimconsortium.com"
+
+intro = """
+The [Oral History of Criminology Project](https://www.criminologystories.com) records conversations with the people who shaped the field: how they started, what they found, who helped them and what they would tell the next generation. This site puts {interviews} of those interviews, {words} words in all, into one search.
+
+Every result is the speaker's own words, with a link to the full interview and its video.
+"""
+
+beta = """
+**This is a beta.** We are releasing it early, on purpose, so you can use it now and help make it better. {held} of {turns} passages are held back until people review them. Starting in spring 2027, graduate students will check speaker names, sensitive passages, search results and AI answers. [What is limited, and how it will improve](beta/).
+"""
+
+beta_page = """
+## Why release it now
+
+A tool like this gets better when people use it and tell us where it falls short. Releasing early lets researchers, teachers and students use the interviews today, and lets every report and every class review improve it in public.
+
+## What is limited
+
+1. **Some speaker names may be wrong.** Transcripts sometimes put an answer under the wrong name. Software found the likely cases; {held} passages are held back until people check them, and {noticed} more carry a note.
+2. **Sensitive passages were found by word patterns.** Patterns miss things. Passages they flagged as sensitive are held back for review. If you find something that should not be easy to find, please tell us.
+3. **Search matches words, not ideas.** It finds passages that use your words. Asked where someone went to school, it can miss "I did my undergraduate work at Utah", because "school" never appears. Try other words, or browse the interview.
+4. **Results are passages to read, not counts.** The search cannot tell you how common a view is among the interviewees.
+5. **No AI here.** This site has no chatbot. The AI features, answering questions with checked quotes and coding passages, run only on a researcher's own computer, and their results are not yet validated against careful human checking.
+
+## How it will improve
+
+| Who | What they will do | What it fixes |
+|---|---|---|
+| Graduate students in a Georgia State University methods course, spring 2027 | Check who is speaking, what the public site should show, and misheard names | Wrong names; what is held back |
+| Graduate students | Judge whether search results answer the question | Search quality |
+| Graduate students | Judge whether AI claims stay true to the quoted words | The checks on AI answers |
+| Graduate students | Code passages for schooling, mentors and career advice, and revise the codes | Counts that can be trusted |
+| You | Report a mistake on any passage | Everything above |
+
+Each review is checked before it changes anything. As reviews are approved, the number of passages held back goes down.
+
+## What we have measured so far
+
+- On 44 test questions, this site's search put a known answer in the first ten results for 32. The search in the researchers' own app, which is built differently, found 36. The questions were drafted by an AI assistant; students will judge them.
+- In a trial, an AI coding passages for career advice marked it present in 45% of passages; a spot check found it marking far too many. That is why AI counts carry "not yet validated".
+- Every quotation the AI features show is copied by software from the transcript and checked to match it exactly.
+"""
+
+help_page = """
+## Report a mistake
+
+Every passage has a "Report a problem" link. Use it for a wrong speaker name, a misheard word, a passage that should not be easy to find, or anything else. {report_line}
+
+A report is evidence, not a change. Students check it against the transcript and the recording, and an editor approves the result.
+
+## Use it in a course
+
+The project was built for teaching. Students review passages in packets that open in a web browser, with no accounts, and send back one file. Assignments exist for checking speakers, judging search results, judging AI answers and coding interviews. To use them, contact CrimConsortium.
+
+## Contribute
+
+The software will be open source. Until then, researchers and developers who would like to help can contact CrimConsortium.
+"""
+
+about_page = """
+## The interviews
+
+The interviews belong to the [Oral History of Criminology Project](https://www.criminologystories.com), which records conversations with leading criminologists. The transcripts are licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may share and adapt them for non-commercial purposes, with credit, under the same license. This site shows them as published, from [version {commit_short}]({source_url}) of the project's transcripts. It does not edit them.
+
+A transcript is what someone typed after listening. It can be wrong. Before quoting a passage in published work, check it against the recording.
+
+## This site
+
+Built by [CrimConsortium](https://www.crimconsortium.com) as a resource of the Oral History of Criminology Project. It has no accounts, no advertising and no tracking. Searching happens in your browser.
+
+Passages are held back or marked by an approved rule before anything is published: {held} held back, {noticed} with a note. The rule follows the [Oral History Association's principles](https://oralhistory.org/principles-and-best-practices-revised-2018/) of respect for narrators and care with sensitive material.
+
+AI helped write this software, under human direction. No AI wrote or changed any transcript text shown here.
+"""

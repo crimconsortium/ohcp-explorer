@@ -1,11 +1,13 @@
 # Handoff
 
-**Where things stand.** Phases 0 to 5 are built. Phase 4 lacks only the optional REFI-QDA export. Phase 5's figures wait on student judgments to say which model is right. Phase 3 was tried once with qwen3:14b on Scott's RTX computer, which runs Ubuntu 24.04, not Windows (TESTING.md). Two class assignments are ready: `review-1` (transcripts) and `review-2` (search). Neither holds up the build.
+**Where things stand.** Phases 0 to 6 are built. Phase 6, the public beta site, exists only on Scott's RTX computer: nothing is deployed, no DNS is changed, and the repository is private. Phase 4 lacks only the optional REFI-QDA export. Phase 5's figures wait on student judgments. Four class assignments (`review-1`, `review-2`, `review-3`, `coding-1`) and a public-site exercise are ready; none holds up the build.
 
 **Standing rule:** make teaching materials at every step students can learn from, at the same time as the step (list in `docs/teaching/README.md`). **Standing rule:** design manual checking as work for graduate students. Make a packet, collect evidence of the work, and feed approved answers and student categories back into the tool. Scott approves; he does not do the checking.
 
 **Waiting on Scott**
-1. Read the usage page after the first local AI test (his "before" figure: 2,142 used) and confirm which credits the work draws on.
+1. Preview the site locally (README, "Public site") and approve or not.
+2. A project email address for problem reports (decision 38).
+3. Credit readings at each phase report.
 
 **Waiting on students:** returned files for `review-1`, `review-2`, `review-3` and `coding-1`. See `CLASS_GUIDE.md`.
 
@@ -17,7 +19,9 @@
 
 **Rules that are easy to break:** never edit source text; never report a local-model result that was not run on his computer; never estimate credits; keep the repository private until he approves.
 
-**Next.** Phase 6, the static public site, which is a HOLD: no deployment or DNS change without Scott's approval, and the release filter is still unapproved. When `review-3` and `coding-1` come back, rerun `explorer review report` and compare the class with both models.
+**Next.** On Scott's approval, deploy `data/ohcp/site` as a static site and only then, with separate approval, point `ohcp.crimconsortium.com` at it. Then Phase 7 (installer, guides, release), a HOLD for final review. When `review-3` and `coding-1` come back, rerun `explorer review report`.
+
+**Public site:** `explorer site build` (needs Node for the search index; `--no-index` skips it), then `python3 -m http.server 8801 -d data/ohcp/site`. Wording lives in `collections/ohcp/site.toml`.
 
 **Rebuild:** `explorer fetch`, `explorer build`, `pytest`. For search by meaning: `pip install -e ".[meaning]"`, `explorer meaning`, then `explorer evaluate`. If a parser change is intended, review it, then run `explorer build --write-index`.
 

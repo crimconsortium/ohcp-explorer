@@ -90,6 +90,9 @@ def main(argv: list[str] | None = None) -> int:
     x = v.add_parser("report", help="write reports/EVALUATION.md")
     x.add_argument("--model", default="phi4:14b")
     x.add_argument("--runs", nargs=2, metavar=("RUN_A", "RUN_B"), help="two coding runs on the same turns")
+    x = sub.add_parser("site", help="the free public site").add_subparsers(dest="step", required=True)
+    x = x.add_parser("build", help="build it in data/<collection>/site, after the release filter")
+    x.add_argument("--no-index", action="store_true", help="skip the search index (Pagefind)")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -207,6 +210,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Written to {K.write_results(db, col, a.run)}")
         else:
             print(f"Packets written to {K.make_packets(db, col, a.name, a.run, a.students, per_block=a.per_block, shared=a.shared, blocks=a.students)}")
+    elif a.cmd == "site":
+        from .site import build_site
+        r = build_site(B.connect(col), col, index=not a.no_index)
+        print(f"Built {r['interviews']} interview pages in {r['folder']}: {r['published']:,} passages shown, {r['with_note']:,} with a note, {r['held_back']:,} held back.")
     elif a.cmd == "review":
         from . import review as V
         from .models import LocalModel

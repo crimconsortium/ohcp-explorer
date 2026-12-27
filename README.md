@@ -66,3 +66,12 @@ This software was built with AI assistance under human direction.
 ## Using it with a class
 
 Students check passages in a browser, add their own categories and return one file. They need no accounts or installation. `explorer class make` writes the packets. See [the instructor guide](docs/CLASS_GUIDE.md).
+
+## Public site (beta, not yet live)
+
+```
+explorer site build
+python3 -m http.server 8801 -d data/ohcp/site
+```
+
+Then open http://127.0.0.1:8801. Passages the release filter holds back are not published. Nothing is deployed without approval.

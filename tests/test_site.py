@@ -1,0 +1,66 @@
+"""The public beta site: the release filter runs first, and held-back passages reach no page and no search record."""
+import json
+import shutil
+import uuid
+from pathlib import Path
+
+import pytest
+from explorer.build import build
+from explorer.config import Collection
+from explorer.release import decisions, load_filter
+from explorer.site import build_site, inline
+
+
+@pytest.fixture()
+def lab(col):
+    c = Collection()
+    tmp = c.root / "data" / f"test-{uuid.uuid4().hex[:8]}"
+    tmp.mkdir(parents=True)
+    source = c.source
+    c.dir = Path(shutil.copytree(col.dir, tmp / "ohcp"))
+    c.data = tmp / "data"
+    c.data.mkdir()
+    c.source, c.db_path = source, c.data / "t.sqlite3"
+    db = build(c)
+    yield c, db
+    db.close()
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_nothing_is_built_without_approval(lab):
+    c, db = lab
+    f = c.dir / "release_filter.toml"
+    f.write_text(f.read_text(encoding="utf-8").replace('status = "approved"', 'status = "proposed"'), encoding="utf-8")
+    with pytest.raises(SystemExit, match="not been approved"):
+        build_site(db, c, index=False)
+    assert not (c.data / "site").exists()
+
+
+def test_held_back_passages_reach_no_page_and_no_search_record(lab):
+    c, db = lab
+    r = build_site(db, c, index=False)
+    status = decisions(db, load_filter(c))
+    held = [t for t, v in status.items() if v == "withhold"]
+    assert r["held_back"] == len(held) > 0
+    pages = "".join(p.read_text(encoding="utf-8") for p in (c.data / "site" / "i").rglob("index.html"))
+    records = json.loads((c.data / "site_records.json").read_text(encoding="utf-8"))
+    urls = {x["url"] for x in records}
+    for t in held:
+        text = db.execute("SELECT text FROM turn WHERE id=?", (t,)).fetchone()[0]
+        piece = max(text.split("\n"), key=len)[:80]
+        if len(piece) > 30:
+            assert inline(piece) not in pages and piece not in json.dumps(records, ensure_ascii=False)
+        slug, short = t.split(":")[1:]
+        assert f"/i/{slug}/#{short}" not in urls
+    assert all(len(x["content"].split()) >= 8 for x in records)
+    shown = db.execute("SELECT text FROM turn WHERE id='ohcp:marvinwolfgang:t0012'").fetchone()[0]
+    assert "ready resort to use of violence" in shown and "ready resort to use of violence" in pages
+    home = (c.data / "site" / "index.html").read_text(encoding="utf-8")
+    assert f"{len(held)} of" in home and "beta" in home.lower()
+    assert "sitemap.xml" in (c.data / "site" / "robots.txt").read_text(encoding="utf-8")
+    assert json.loads((c.data / "site" / "release.json").read_text(encoding="utf-8"))["release_filter"]["status"] == "approved"
+
+
+def test_transcript_text_cannot_become_page_code():
+    assert inline('<script>alert(1)</script> *book*') == "&lt;script&gt;alert(1)&lt;/script&gt; <em>book</em>"
+    assert "href" not in inline("[x](javascript:alert(1))")

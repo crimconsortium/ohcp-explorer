@@ -34,3 +34,10 @@
 | 30 | Beta site: approved by Scott. Release filter approved for the beta: flagged and speaker-in-doubt passages are held back by default (decision 5 settled) | Scott, 2026-12-27: release early as a beta, say what is limited and how it will improve, so people are motivated to contribute | Made |
 | 31 | Very short turns score lower in keyword search | Fixes one-word replies outranking answers; improved both question sets slightly. `review-2` passages were chosen before this change, which its scoring will note | Made |
 | 32 | Public error reports go into the next student packet as evidence; students check; Scott approves | Keeps students learning and Scott signing off, and gives the public a real job | Made; needs a reporting email address |
+| 33 | The public site is static pages plus a search that runs in the visitor's browser. No AI, no server, no accounts, no tracking | Costs nothing to host, cannot leak anything beyond what is published, and keeps Ask and coding local | Made |
+| 34 | Search on the site indexes each passage separately and ranks with our own script (rare words count more; quoted phrases must all appear), using a Pagefind index | Pagefind's own page-level search found a known answer for 1 to 3 of 44 test questions; this finds 32 of 44 | Made |
+| 35 | Passages under 8 words are shown on interview pages but not indexed for search | They crowded out answers, as in the local app (decision 31) | Made |
+| 36 | Held-back passages are replaced by a one-line note on the interview page and never reach the page code or the search index | Decision 30; tested | Made |
+| 37 | Links in transcript text are kept only if they are web or site links | Stops a transcript from becoming a script on the page; found by a test | Made |
+| 38 | Problem reports go by email until a project address is chosen; the site says reporting is not open yet | No address yet (decision 32) | Open: needs Scott |
+

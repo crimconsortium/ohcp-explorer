@@ -5,10 +5,10 @@
 | 0 | Reuse check | Done |
 | 1 | Audit, database, quality report | Built. Review moved to students, see CLASS_GUIDE.md |
 | 2 | Search, filters, quote checker, 44-question test set | Built. Students judge the search results, see CLASS_GUIDE.md |
-| 3 | Local app, asking questions, simple Windows launcher | Built. Not yet tested with the intended AI model on Scott's RTX computer |
-| 4 | Coding alone and as a class. **Hold before starting** | Planned |
+| 3 | Local app, asking questions, simple Windows launcher | Built; tried with qwen3:14b on Scott's RTX computer |
+| 4 | Coding alone and as a class | Built (pilot); awaits student coding |
 | 5 | Evaluation by a different model | Built; awaits student judgments to settle which model is right |
-| 6 | Public site. **Hold before anything goes live** | Planned |
+| 6 | Public beta site. **Hold before anything goes live** | Built and checked on Scott's computer; awaits his preview, a reporting address and approval to deploy |
 | 7 | Installer, guides, release. **Hold for final review** | Planned |
 
 **If time or credits run short:** Phases 1 to 3 with a basic launcher, then solo coding, class coding, then 5, 6 and 7.

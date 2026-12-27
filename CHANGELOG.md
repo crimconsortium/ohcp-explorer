@@ -7,4 +7,5 @@
 - Phase 2: keyword search with filters and context, exact-quote checker, optional search by meaning, a 44-question comparison, and a second class assignment for judging search results.
 - Phase 3: local app with search, Ask and a class screen, rules that check every AI claim, and a Windows launcher. Search now shows turns whose speaker is in doubt.
 - Phase 4 (pilot): frozen, versioned codebooks; AI coding of every eligible turn with a status for every code; counts with denominators; CSV and JSONL exports; student coding packets; Cohen's kappa and Krippendorff's alpha; approved class answers recorded as human decisions that AI runs never change. A Systematic analysis screen shows each count and the passages behind it.
+- Phase 6 (local only): static public beta site with a beta banner, limitations and roadmap, help and about pages; 143 interview pages with a link to every passage; held-back passages never published; passage search in the browser that finds 32 of 44 test questions; class exercise for using it. Not deployed.
 - Class assignment `review-3`: students judge real AI claims against the quoted words.
