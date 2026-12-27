@@ -1,4 +1,5 @@
 """The public beta site: the release filter runs first, and held-back passages reach no page and no search record."""
+import gzip
 import json
 import shutil
 import uuid
@@ -8,7 +9,7 @@ import pytest
 from explorer.build import build
 from explorer.config import Collection
 from explorer.release import decisions, load_filter
-from explorer.site import build_site, inline
+from explorer.site import COLUMNS, build_site, inline, write_passages
 
 
 @pytest.fixture()
@@ -77,6 +78,26 @@ def test_held_back_passages_reach_no_page_and_no_search_record(lab):
         assert f'href="../../{name}"' in pages
     assert "sitemap.xml" in (c.data / "site" / "robots.txt").read_text(encoding="utf-8")
     assert json.loads((c.data / "site" / "release.json").read_text(encoding="utf-8"))["release_filter"]["status"] == "approved"
+
+
+def test_download_file_holds_every_search_record_with_exact_text(lab):
+    c, db = lab
+    build_site(db, c, index=False)
+    records = json.loads((c.data / "site_records.json").read_text(encoding="utf-8"))
+    out = c.data / "site"
+    (out / "pagefind" / "fragment").mkdir(parents=True)
+    for n, r in enumerate(records):          # stand-ins for the files Pagefind writes
+        (out / "pagefind" / "fragment" / f"en_{n}.pf_fragment").write_bytes(gzip.compress(b"pagefind_dcd" + json.dumps({"url": r["url"]}).encode(), 1))
+    write_passages(records, out, c, {"attribution": "Credit.", "license": "L"})
+    rows = json.loads((out / "passages.json").read_text(encoding="utf-8"))["rows"]
+    assert len(rows) == len(records) > 10000
+    text = dict(db.execute("SELECT id, text FROM turn"))
+    for n, r in enumerate(records):
+        row = dict(zip(COLUMNS, rows[f"en_{n}"], strict=True))
+        assert row["text"] == text[row["passage_id"]] and row["link"].endswith(r["url"])
+    (out / "pagefind" / "fragment" / "en_0.pf_fragment").unlink()
+    with pytest.raises(SystemExit, match="download file"):
+        write_passages(records, out, c, {"attribution": "", "license": ""})
 
 
 def test_transcript_text_cannot_become_page_code():

@@ -47,7 +47,7 @@ Each review is checked before it changes anything. As reviews are approved, the 
 
 ## What we have measured so far
 
-- On 44 test questions, this site's search put a known answer in the first ten results for 32. The search in the researchers' own app, which is built differently, found 36. The questions were drafted by an AI assistant; students will judge them.
+- On 44 test questions, this site's search put a known answer in the first ten results for 34. The search in the researchers' own app, which is built differently, found 36. The questions were drafted by an AI assistant; students will judge them.
 - In a trial, an AI coding passages for career advice marked it present in 45% of passages; a spot check found it marking far too many. That is why AI counts carry "not yet validated".
 - Every quotation the AI features show is copied by software from the transcript and checked to match it exactly.
 """

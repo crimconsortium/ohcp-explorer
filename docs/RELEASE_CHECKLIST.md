@@ -1,6 +1,6 @@
 # Release checklist
 
-Version 1.0.0 was released on 2026-12-27 with Scott's approval. The items under "Not checked" are still open.
+Versions 1.0.0 and 1.1.0 were released on 2026-12-27 with Scott's approval. Version 1.1.0 repairs the public site's search and adds the download button. The items under "Not checked" are still open for both.
 
 ## Checked by the assistant on Scott's RTX computer
 
