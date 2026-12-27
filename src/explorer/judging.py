@@ -18,13 +18,14 @@ FIELDS = ["ask_id", "question", "claim", "turn_id", "judgment", "votes_for", "vo
 
 def pool(col: Collection, model: str) -> tuple[list[dict], dict]:
     """Every claim from the latest answer to each question by this model. Claims resting on more than one turn are left out and counted."""
+    from .versions import changed_since
     latest = {}
     path = col.data / "asked.jsonl"
     if not path.exists():
         raise SystemExit("No saved Ask answers on this computer. Ask some questions first.")
     for line in path.read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
-        if r.get("model") == model and r.get("kind") == "local" and r.get("source_commit") == col.commit:
+        if r.get("model") == model and r.get("kind") == "local" and changed_since(col, r.get("source_commit", "")) is not None:
             latest[r["question"]] = r
     out, skipped = [], Counter()
     for r in latest.values():
@@ -32,6 +33,9 @@ def pool(col: Collection, model: str) -> tuple[list[dict], dict]:
             turns = {e["turn_id"] for e in c["evidence"]}
             if len(turns) != 1:
                 skipped["more than one turn"] += 1
+                continue
+            if turns & changed_since(col, r["source_commit"]).keys():
+                skipped["passage has since changed"] += 1
                 continue
             out.append({"ask_id": r["id"], "claim_no": n, "asked": r["question"], "claim_text": c["claim"], "turn": turns.pop(),
                         "spans": [[e["start"], e["end"]] for e in c["evidence"]], "notes": c["notes"], "model": r["model"], "digest": r.get("digest", "")})

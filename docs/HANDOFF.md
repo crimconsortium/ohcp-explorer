@@ -26,6 +26,8 @@
 
 **Rebuild:** `explorer fetch`, `explorer build`, `pytest`. For search by meaning: `pip install -e ".[meaning]"`, `explorer meaning`, then `explorer evaluate`. If a parser change is intended, review it, then run `explorer build --write-index`.
 
+**Following the official transcripts:** criminologystories.com is the version of record. Scott's RTX computer checks it daily at 6:30 (systemd timer `ohcp-follow.timer`, folder `~/.local/share/ohcp-follow`, set up by `follow/install.sh`) and carries changes to the dataset repository, Explorer and the public site. `explorer follow --check` only reports; `explorer follow --accept PAGE` publishes a held page after a person has looked. Notices arrive as a GitHub issue. Always `git pull` before editing: the follower commits to `main`. Never edit `turn_index.csv`, `passage_changes.csv` or `versions.csv` by hand.
+
 **Coding:** `explorer code freeze`, `explorer code run`, `explorer code report`, `explorer code packets`. AI runs live in `data/ohcp/coding.sqlite3`; human decisions in `collections/ohcp/coding_decisions.csv`.
 
 **Evaluation:** `explorer review claims --model phi4:14b`; `explorer code run --codebook pilot --same-turns RUN --model phi4:14b`; `explorer review report --runs RUN_A RUN_B`.

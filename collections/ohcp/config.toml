@@ -14,6 +14,10 @@ pdfs = "transcripts/pdf/*.pdf"
 videos_csv = "data/ohcp_videos.csv"
 interviews_csv = "data/ohcp_interviews.csv"
 
+[follow]
+# Pages on the official site that are not transcripts. Any other new page is reported.
+not_transcripts = ["about", "publications", "legal"]
+
 [parse]
 # Lines that split one page into its separate recordings, in page order.
 recording_dividers = ['^PART \d+\s*$', '^INTERVIEW WITH .+$']

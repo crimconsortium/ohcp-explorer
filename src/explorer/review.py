@@ -12,12 +12,13 @@ from datetime import datetime, timezone
 from .ask import CHECK, CHECK_SCHEMA
 from .coding import VALUES, kappa, results, store
 from .config import Collection
+from .versions import changed_since
 
 def latest_answers(col: Collection, model: str) -> list[dict]:
     latest = {}
     for line in (col.data / "asked.jsonl").read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
-        if r.get("model") == model and r.get("kind") == "local" and r.get("source_commit") == col.commit:
+        if r.get("model") == model and r.get("kind") == "local" and changed_since(col, r.get("source_commit", "")) is not None:
             latest[r["question"]] = r
     return [r for r in latest.values() if r["claims"]]
 

@@ -71,7 +71,9 @@ def write_reports(db: sqlite3.Connection, col: Collection) -> None:
               [tuple(r) for r in db.execute("SELECT path,kind,status,interview_id,reason,chars,sha256 FROM source_file ORDER BY kind DESC, path")])
     npath = col.dir / "qa_notes.csv"
     notes = {r["turn_id"]: r for r in csv.DictReader(npath.open(encoding="utf-8", newline=""))} if npath.exists() else {}
-    missing = [t for t in notes if not db.execute("SELECT 1 FROM turn WHERE id=?", (t,)).fetchone()]
+    from .versions import removed
+    gone = removed(col)
+    missing = [t for t in notes if t not in gone and not db.execute("SELECT 1 FROM turn WHERE id=?", (t,)).fetchone()]
     if missing:
         raise ValueError(f"qa_notes.csv names turns that do not exist: {missing}")
     rel = decisions(db, load_filter(col))

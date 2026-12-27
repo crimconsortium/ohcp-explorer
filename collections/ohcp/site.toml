@@ -71,7 +71,7 @@ The software will be open source. Until then, researchers and developers who wou
 about_page = """
 ## The interviews
 
-The interviews belong to the [Oral History of Criminology Project](https://www.criminologystories.com), which records conversations with leading criminologists. The transcripts are licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may share and adapt them for non-commercial purposes, with credit, under the same license. This site shows them as published, from [version {commit_short}]({source_url}) of the project's transcripts. It does not edit them.
+The interviews belong to the [Oral History of Criminology Project](https://www.criminologystories.com), which records conversations with leading criminologists. The transcripts are licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may share and adapt them for non-commercial purposes, with credit, under the same license. This site shows them as published, from [version {commit_short}]({source_url}) of the project's transcripts. It does not edit them. The original site is the version of record: when a transcript is corrected there, this site follows, usually within a day.
 
 A transcript is what someone typed after listening. It can be wrong. Before quoting a passage in published work, check it against the recording.
 

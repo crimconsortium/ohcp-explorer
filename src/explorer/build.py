@@ -1,7 +1,6 @@
 """Build the local database from the pinned source."""
 from __future__ import annotations
 import csv
-import hashlib
 import re
 import sqlite3
 from pathlib import Path
@@ -11,6 +10,7 @@ from .config import Collection
 from .parse import parse, spoken_words
 from .source import sha256, verify
 from .speakers import Resolver
+from .versions import mark, number, record, registry
 
 
 def names(value) -> list[str]:
@@ -29,7 +29,22 @@ def section(turn_words: int, text: str, role: str, order: int, total: int, cfg: 
     return "talk"
 
 
-def build(col: Collection) -> sqlite3.Connection:
+def earlier(col: Collection) -> tuple[str, dict[str, str]] | None:
+    """The version and passages of the database as it stands, read before a rebuild replaces it."""
+    if not col.db_path.exists():
+        return None
+    db = sqlite3.connect(col.db_path)
+    try:
+        return db.execute("SELECT source_commit FROM collection").fetchone()[0], dict(db.execute("SELECT id, text FROM turn"))
+    except (sqlite3.Error, TypeError):
+        return None
+    finally:
+        db.close()
+
+
+def build(col: Collection, before: tuple[str, dict[str, str]] | None = None) -> sqlite3.Connection:
+    """With `before` (see earlier), changed passages are matched to their old numbers and the changes are written down.
+    Without it, a passage that differs from turn_index.csv stops the build."""
     from .classwork import apply_decisions
     from .qa import run_checks
     from .search import build_index
@@ -45,6 +60,7 @@ def build(col: Collection) -> sqlite3.Connection:
     joint = {j["duplicate"]: j for j in c.get("joint", [])}
     also = {j["canonical"]: j["interviewees"] for j in c.get("joint", [])}
     resolver = Resolver(col)
+    reg, changes = registry(col), []
     paths = sorted(col.source.glob(c["source"]["transcripts"]))
     for path in paths:
         rel = path.relative_to(col.source).as_posix()
@@ -79,7 +95,9 @@ def build(col: Collection) -> sqlite3.Connection:
         if dup:
             continue
         seen: dict[str, tuple[int, str]] = {}
-        for t in p.turns:
+        ids, ch = number(col, iid, [t.text for t in p.turns], reg, before and before[1])
+        changes += ch
+        for tid, t in zip(ids, p.turns):
             if t.label not in seen:
                 r = resolver.resolve(slug, t.label, sorted(people))
                 pid = None
@@ -93,7 +111,7 @@ def build(col: Collection) -> sqlite3.Connection:
             w = spoken_words(t.text)
             rid = p.front["recordings"][t.recording]["id"]
             db.execute("INSERT INTO turn VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
-                       (f"{iid}:t{t.order:04d}", iid, rid, t.order, sid, t.label_form, t.start, t.text_start, t.text_end,
+                       (tid, iid, rid, t.order, sid, t.label_form, t.start, t.text_start, t.text_end,
                         t.text, w, section(w, t.text, role, t.order, len(p.turns), c["sections"])))
     for path in sorted(col.source.glob(c["source"]["pdfs"])):
         rel = path.relative_to(col.source).as_posix()
@@ -107,6 +125,8 @@ def build(col: Collection) -> sqlite3.Connection:
         path = col.source / c["source"][key]
         db.execute("INSERT INTO source_file VALUES (?,?,?,?,?,?,?)",
                    (c["source"][key], sha256(path.read_bytes()), "metadata", "excluded", "Used to cross-check counts.", None, None))
+    if before:
+        record(col, before[0], changes)
     run_checks(db, col)
     apply_decisions(db, col)
     build_index(db)
@@ -141,8 +161,8 @@ def get_turn(db: sqlite3.Connection, col: Collection, turn_id: str) -> dict:
 
 def turn_index(db: sqlite3.Connection) -> list[tuple]:
     """A text-free fingerprint of every turn, so a change to the parser cannot quietly move an ID."""
-    return [(r["id"], r["text_start"], r["text_end"], hashlib.sha256(r["text"].encode()).hexdigest()[:12])
-            for r in db.execute("SELECT * FROM turn ORDER BY id")]
+    return [(r["id"], r["text_start"], r["text_end"], mark(r["text"]))
+            for r in db.execute("SELECT * FROM turn ORDER BY interview_id, ord")]
 
 
 def write_turn_index(db: sqlite3.Connection, col: Collection) -> None:

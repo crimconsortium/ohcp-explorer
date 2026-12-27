@@ -13,6 +13,7 @@ dependencies = ["fastapi>=0.110", "uvicorn>=0.29"]
 [project.optional-dependencies]
 dev = ["pytest>=8", "httpx>=0.27"]
 meaning = ["fastembed>=0.7", "numpy"]
+follow = ["weasyprint==70.0", "markdown>=3.6", "pyyaml>=6"]
 
 [project.scripts]
 explorer = "explorer.cli:main"
