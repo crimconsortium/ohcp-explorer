@@ -149,9 +149,14 @@ def load_plan(col: Collection, name: str) -> dict:
     if not p.exists():
         raise SystemExit(f"There is no assignment called '{name}'.")
     a = json.loads(p.read_text(encoding="utf-8"))
-    if a["source_commit"] != col.commit:
-        raise SystemExit("This assignment was made from a different version of the transcripts.")
-    return a
+    from .versions import changed_since
+    changed = changed_since(col, a["source_commit"])
+    if changed is None:
+        raise SystemExit("This assignment was made from a version of the transcripts this project never used.")
+    # Passages the official site has since reworded or removed are dropped: students must not be judged on, or judge, old words.
+    a["dropped"] = {i: it["turn"] for i, it in a["items"].items() if it["turn"] in changed}
+    keep = lambda ids: [i for i in ids if i not in a["dropped"]]
+    return a | {"items": {i: it for i, it in a["items"].items() if i not in a["dropped"]}, "shared": keep(a["shared"]), "blocks": [keep(b) for b in a["blocks"]]}
 
 
 def coder_items(a: dict, coder: str) -> list[str]:
@@ -274,6 +279,8 @@ def read_return(db: sqlite3.Connection, col: Collection, a: dict, raw: bytes) ->
             out["consent"] = r["answer"]
         elif r["record"] == "answer":
             iid = r["item_id"]
+            if a["dropped"].get(iid) == r["turn_id"]:
+                continue           # answered before the official transcript changed
             if iid not in mine or a["items"][iid]["turn"] != r["turn_id"] or a["items"][iid]["task"] != r["task"]:
                 raise ValueError(f"Item {iid} was not assigned to {coder}.")
             if iid in out["answers"]:
@@ -363,6 +370,8 @@ def report(db: sqlite3.Connection, col: Collection, name: str, folder: Path | No
              ", ".join(sorted(i for i, x in r["answers"].items() if x["task"] == task and n in x["kinds"])))
             for c, r in sorted(d["returns"].items()) if r["consent"] == "Yes" for (task, n), v in sorted(r["categories"].items())]
     write_csv(out / "student_categories.csv", ["adopt_as", "task", "name", "definition", "does_not_include", "proposed_by", "times_used", "items"], [("", *c) for c in cats])
+    write_csv(out / "answers_by_code.csv", ["code", "item_id"],      # private: lets approved work be credited later
+              [(v["coder"], r["id"]) for r in d["results"] for v in r["votes"]])
     agree = []
     used = {i["task"] for i in d["plan"]["items"].values()}
     for task, spec in TASKS.items():
@@ -461,6 +470,17 @@ def append_rows(path: Path, head: list[str], rows: list[tuple]) -> None:
 
 
 def adopt(db: sqlite3.Connection, col: Collection, name: str, by: str) -> dict:
+    """Record approved answers, then note privately whose work they rest on, so it can be credited."""
+    done = adopt_answers(db, col, name, by)
+    from .credit import record, rows
+    out = col.data / "class" / name
+    approved = {r["item_id"] for r in rows(out / "decisions.csv") if r["approve"].strip().lower() == "yes"}
+    cats = [(r["proposed_by"], r["adopt_as"].strip()) for r in rows(out / "student_categories.csv") if r["adopt_as"].strip()]
+    record(col, name, rows(out / "answers_by_code.csv"), approved, cats)
+    return done
+
+
+def adopt_answers(db: sqlite3.Connection, col: Collection, name: str, by: str) -> dict:
     """Record approved answers. The file only grows; the latest row for a turn wins and older ones stay as history."""
     if not by.strip():
         raise SystemExit("Give the name of the person approving, with --by.")
@@ -525,8 +545,12 @@ def load_decisions(col: Collection) -> list[dict]:
 
 def apply_decisions(db: sqlite3.Connection, col: Collection) -> None:
     """During a build: record each approved answer beside the printed text, which never changes."""
+    from .versions import removed
+    gone = removed(col)
     for r in load_decisions(col):
         t = db.execute("SELECT interview_id FROM turn WHERE id=?", (r["turn_id"],)).fetchone()
+        if not t and r["turn_id"] in gone:
+            continue               # the passage was taken out of the official transcript; the decision stays as history
         if not t:
             raise ValueError(f"class_decisions.csv names a turn that does not exist: {r['turn_id']}")
         role = None

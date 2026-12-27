@@ -132,6 +132,9 @@ def test_class_of_25_from_packets_to_adopted_answers(lab):
     got = W.adopt(db, c, NAME, "Test Lead")
     assert got["decisions"] and got["aliases"] == 1 and got["categories"] == 1
     assert W.adopt(db, c, NAME, "Test Lead") == {"decisions": 0, "aliases": 0, "categories": 0}   # safe to repeat
+    from explorer.credit import rows
+    ledger = rows(c.data / "credit" / "ledger.csv")
+    assert {r["code"] for r in ledger} == {f"C{n:02d}" for n in range(1, 25)}      # C25 asked for no use, so has no work to credit
     text = "".join((c.dir / f).read_text(encoding="utf-8") for f in ("class_decisions.csv", "categories.csv", "name_aliases.csv"))
     assert not re.search(r"\bC\d\d\b", text)              # no student code reaches the shared files
     db.close()

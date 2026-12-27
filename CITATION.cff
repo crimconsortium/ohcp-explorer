@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it. Please also credit the Oral History of Criminology Project for the interviews."
+title: "OHCP Explorer"
+type: software
+version: "1.1.0"
+date-released: "2026-12-27"
+authors:
+  - family-names: Jacques
+    given-names: Scott
+  - name: CrimConsortium
+repository-code: "https://github.com/crimconsortium/ohcp-explorer"
+url: "https://ohcpexplorer.crimconsortium.com"
+license: MIT
+abstract: "Search the interviews of the Oral History of Criminology Project down to the exact words, ask questions of them with an AI on your own computer, and code them alone or as a class."

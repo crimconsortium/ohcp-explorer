@@ -3,6 +3,8 @@
 set -e
 cd "$(dirname "$0")"
 fail() { echo; echo "Something went wrong: $1"; read -r -p "Press Enter to close." _; exit 1; }
+# Take the latest transcripts and fixes, unless someone is working on this copy. Without internet, carry on with what is here.
+if [ -d .git ] && [ -z "$(git status --porcelain 2>/dev/null)" ]; then GIT_TERMINAL_PROMPT=0 timeout 30 git pull -q --ff-only >/dev/null 2>&1 || true; fi
 if [ ! -x .venv/bin/explorer ]; then
   echo "First-time setup. This needs an internet connection and takes a few minutes."
   PY=""

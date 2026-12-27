@@ -10,7 +10,7 @@ transcripts/anthonyplatt.md,transcript,processed,ohcp:anthonyplatt,,90639,18ee1f
 transcripts/austinturk.md,transcript,processed,ohcp:austinturk,,41377,2708a19e3d1c5cb7295a36079fdb6e814f9f26de6da47a12067faea7f9addb59
 transcripts/brendandooley.md,transcript,processed,ohcp:brendandooley,,50936,4ca47feb4003ed96735403aa9ee273867134a27a49c1b68b906b90b253530858
 transcripts/candacekruttschnitt.md,transcript,processed,ohcp:candacekruttschnitt,,22590,47a2025cc624b313f07051b1ecd32a7c63707ee787d384fbaab3d2bfaa05a2d9
-transcripts/cassia-spohn.md,transcript,processed,ohcp:cassia-spohn,,35525,cbe1c577788e8568ec8e051406f6207a47bad499e6cc660dcd0b570b4cc172e1
+transcripts/cassia-spohn.md,transcript,processed,ohcp:cassia-spohn,,35558,b462e77b08a7bdfba41b1a78d3909f55d29c3b82b6f0f43f6bdca786ed1a40ad
 transcripts/cathy-spatz-widom.md,transcript,processed,ohcp:cathy-spatz-widom,,41635,ae329cc37a6b6f48b35eef07c2dab29aff2adcd47ce3935e3acab82b0792759c
 transcripts/charlesrtittle.md,transcript,processed,ohcp:charlesrtittle,,47386,70e13d239b46ba7ff94c6245e027b4f481d25fe4cd84d3b7038ea3acd8317e70
 transcripts/charleswellford.md,transcript,processed,ohcp:charleswellford,,61836,891e9b6fdc82ae9f476b44ab6ec2d03dec5f48e2af469dbca68a70a0cd063c1d
@@ -31,7 +31,7 @@ transcripts/delbertelliott.md,transcript,processed,ohcp:delbertelliott,,47222,e5
 transcripts/denisegottfredson.md,transcript,processed,ohcp:denisegottfredson,,45125,ad1e4985c8ab82af94dd23a7bf02852794949be4572cd3d095af7eb07232d4b8
 transcripts/dinasiegel.md,transcript,processed,ohcp:dinasiegel,,21864,3f4aff57c0006947854c332466f697987cb925c2b9f8c50806f08fad48787b0d
 transcripts/donaldblack.md,transcript,processed,ohcp:donaldblack,,80553,f0304da3047de9aaab43822af1c6060fd94f5eda4e3535f62ba6ab1fd6ff33ca
-transcripts/donalmacnamara.md,transcript,processed,ohcp:donalmacnamara,,38800,54aba59cbd2f533cb9bb78745c9ffdef7f7bbe74808a4447e89c9217aebe346f
+transcripts/donalmacnamara.md,transcript,processed,ohcp:donalmacnamara,,38833,bf3388735110e09d7630a9b3cca27c43e9f3ab7edcd459a321bb457296147f91
 transcripts/dongottfredson.md,transcript,processed,ohcp:dongottfredson,,54798,0ed2354be02009d4cc464f70c6df90dd75f96a5e4623292953dcd37c5b4f922c
 transcripts/dorothybracey.md,transcript,processed,ohcp:dorothybracey,,55892,504605238896c2a95e6572d583a45013b7fdfd8325346df6139e48ca26efedde
 transcripts/dwayneosgood.md,transcript,processed,ohcp:dwayneosgood,,69282,812af4348b681c3539d64df720e8e6240275149b0c0d2b007ab1d45ce088892b
@@ -42,7 +42,7 @@ transcripts/ernestosavona.md,transcript,processed,ohcp:ernestosavona,,21884,6f58
 transcripts/finnaageesbensen.md,transcript,processed,ohcp:finnaageesbensen,,68640,1273b4f4d7536b09f4dd75ab9fd8d195ec5bb28699b937023210a593ac588c36
 transcripts/francistcullen.md,transcript,processed,ohcp:francistcullen,,78094,e618a57a5964014d7773a43be27b6ff6996e2cafefe19877b589471a73d2fc0d
 transcripts/francoferracuti.md,transcript,processed,ohcp:francoferracuti,,43671,a80194832f367cf2264de506ab3f5d08b277514cd896f5fb07edf16749741d41
-transcripts/frankehagan.md,transcript,processed,ohcp:frankehagan,,41220,f8e4f54bf9e95460d468f62e2ef4b69a12f7499b9db7ba46a637b46712f99718
+transcripts/frankehagan.md,transcript,processed,ohcp:frankehagan,,41253,acf24d39e9fdca96c0095af9d123fe970ee8409cd7e5e64487ae1035a3513e00
 transcripts/franklinzimring.md,transcript,processed,ohcp:franklinzimring,,63480,82fffbd4e53f47bff5043d9cc27b2c790868efa4e0c86b5eb0bca5891c11d7ff
 transcripts/frankscarpitti.md,transcript,processed,ohcp:frankscarpitti,,48161,35fc287ba2aa6f836cea1189c90689b758627b86ce9414fe4fc26881f0621c80
 transcripts/fredaadler.md,transcript,processed,ohcp:fredaadler,,38869,21d3057a4aeca7d852dfc87197f33a9e402c665001b272a3c281b436907a08a5
@@ -154,7 +154,7 @@ transcripts/pdf/anthonyplatt.pdf,pdf,excluded,ohcp:anthonyplatt,"PDF copy of a t
 transcripts/pdf/austinturk.pdf,pdf,excluded,ohcp:austinturk,"PDF copy of a transcript. Kept for checking only, never counted.",,5c3e6da8a6f2818704d46dc416443e00c76f12b81ac3a697a350c6f226765aab
 transcripts/pdf/brendandooley.pdf,pdf,excluded,ohcp:brendandooley,"PDF copy of a transcript. Kept for checking only, never counted.",,b64913efb5a0b29a537bee70ef9472ba677267058284a30c36f821c1777f2686
 transcripts/pdf/candacekruttschnitt.pdf,pdf,excluded,ohcp:candacekruttschnitt,"PDF copy of a transcript. Kept for checking only, never counted.",,fa7e4cf78e11dd79723898a177a39708dfcc16eeecef9834937b77be635c6e23
-transcripts/pdf/cassia-spohn.pdf,pdf,excluded,ohcp:cassia-spohn,"PDF copy of a transcript. Kept for checking only, never counted.",,ff76969511b9ff2dca2449e9d7eeb0cd4e3606fc6568aaba724893221c6efe7f
+transcripts/pdf/cassia-spohn.pdf,pdf,excluded,ohcp:cassia-spohn,"PDF copy of a transcript. Kept for checking only, never counted.",,cb720cc69faee7e3dab62bf84ffb8c752745dc8da2964f8f0328d45571cb1857
 transcripts/pdf/cathy-spatz-widom.pdf,pdf,excluded,ohcp:cathy-spatz-widom,"PDF copy of a transcript. Kept for checking only, never counted.",,0c55ea1597d39570c9c2977f22646904010db66f25e5ca8438e275e56abd7542
 transcripts/pdf/charlesrtittle.pdf,pdf,excluded,ohcp:charlesrtittle,"PDF copy of a transcript. Kept for checking only, never counted.",,65e99a62c06ff558eb86e3f452701bd534e04dc49d77b96bc4a4b30c241fdba4
 transcripts/pdf/charleswellford.pdf,pdf,excluded,ohcp:charleswellford,"PDF copy of a transcript. Kept for checking only, never counted.",,a410847b8acbfc8b422b6ca2dfece8cad0ac1957824a1be1798ed6a8f1f1f3a3
@@ -175,7 +175,7 @@ transcripts/pdf/delbertelliott.pdf,pdf,excluded,ohcp:delbertelliott,"PDF copy of
 transcripts/pdf/denisegottfredson.pdf,pdf,excluded,ohcp:denisegottfredson,"PDF copy of a transcript. Kept for checking only, never counted.",,b656969d9576919915eef54a41f7bffb1896ae521652407331a6f6b4d7fda076
 transcripts/pdf/dinasiegel.pdf,pdf,excluded,ohcp:dinasiegel,"PDF copy of a transcript. Kept for checking only, never counted.",,22ab6eaeb3cdc52fc5778bd849ce8f3be9e99333def570a007975c42edf50bf2
 transcripts/pdf/donaldblack.pdf,pdf,excluded,ohcp:donaldblack,"PDF copy of a transcript. Kept for checking only, never counted.",,326c9426cda45ee259395c90d882221edeadff78e64fb7828f7bfec2dbcaa7f6
-transcripts/pdf/donalmacnamara.pdf,pdf,excluded,ohcp:donalmacnamara,"PDF copy of a transcript. Kept for checking only, never counted.",,22284252f5820aec4f29b73ffdf03aa2bab1a6a6733bed93e1fc41fec86d870f
+transcripts/pdf/donalmacnamara.pdf,pdf,excluded,ohcp:donalmacnamara,"PDF copy of a transcript. Kept for checking only, never counted.",,3cd6aedec3ba4f74d410bd64ab1e18a11a963530dabff5f8ee88d9500c10296d
 transcripts/pdf/dongottfredson.pdf,pdf,excluded,ohcp:dongottfredson,"PDF copy of a transcript. Kept for checking only, never counted.",,badbb7659d88b3a18fae15f1eb4e94e55b3085f2a6971821fc066680aed4d4f1
 transcripts/pdf/dorothybracey.pdf,pdf,excluded,ohcp:dorothybracey,"PDF copy of a transcript. Kept for checking only, never counted.",,ce6a3a0bc73a7beec965527949a715a2a7944b1f18729a04db7068d0d0105a1e
 transcripts/pdf/dwayneosgood.pdf,pdf,excluded,ohcp:dwayneosgood,"PDF copy of a transcript. Kept for checking only, never counted.",,e9a8c1772cfc476463f88e71f89ef21b191511b18409bb7495b6b075cc3fad4f
@@ -186,7 +186,7 @@ transcripts/pdf/ernestosavona.pdf,pdf,excluded,ohcp:ernestosavona,"PDF copy of a
 transcripts/pdf/finnaageesbensen.pdf,pdf,excluded,ohcp:finnaageesbensen,"PDF copy of a transcript. Kept for checking only, never counted.",,92c3b9d70ac713aa4437e22b95038b9c889d1844e010157e4c484bf197c5a4cb
 transcripts/pdf/francistcullen.pdf,pdf,excluded,ohcp:francistcullen,"PDF copy of a transcript. Kept for checking only, never counted.",,e079273080648d2c7786e317761d11b0f6cefb2ad234140d6601376b498594f8
 transcripts/pdf/francoferracuti.pdf,pdf,excluded,ohcp:francoferracuti,"PDF copy of a transcript. Kept for checking only, never counted.",,4bafee7e6e6476a36582c7d2bd41ca70b6e4dc97bf38040e6ae4c15dbfe0e96e
-transcripts/pdf/frankehagan.pdf,pdf,excluded,ohcp:frankehagan,"PDF copy of a transcript. Kept for checking only, never counted.",,26f3e16a4ff0f67cdf9d70b62092a4a52f887c7fbb7507ca72655d4ed29c509b
+transcripts/pdf/frankehagan.pdf,pdf,excluded,ohcp:frankehagan,"PDF copy of a transcript. Kept for checking only, never counted.",,0a63d60ff92b23d31626728604ba13836c241692de54866313349157cbb6a526
 transcripts/pdf/franklinzimring.pdf,pdf,excluded,ohcp:franklinzimring,"PDF copy of a transcript. Kept for checking only, never counted.",,b2fb16a9291c32ef887036bd3f5def066ec0a8dd7664e434f0ad011761017fdc
 transcripts/pdf/frankscarpitti.pdf,pdf,excluded,ohcp:frankscarpitti,"PDF copy of a transcript. Kept for checking only, never counted.",,b2efd3f29e5ffa5462af33105e4791ea11cb8dbf06bf913cbe964aba83dd09e6
 transcripts/pdf/fredaadler.pdf,pdf,excluded,ohcp:fredaadler,"PDF copy of a transcript. Kept for checking only, never counted.",,62d53b71255f15ab43902d6cbb32751bc33165c7c97b96110ffa208db11e7892

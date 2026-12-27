@@ -9,7 +9,7 @@
 | 4 | Coding alone and as a class | Built (pilot); awaits student coding |
 | 5 | Evaluation by a different model | Built; awaits student judgments to settle which model is right |
 | 6 | Public beta site. **Hold before anything goes live** | Live at https://ohcpexplorer.crimconsortium.com since 2026-12-27 (decisions 44 to 46) |
-| 7 | Launchers, guides, release candidate. **Hold for final review** | Release candidate 1.0.0rc1 committed; awaits Scott (RELEASE_CHECKLIST.md). No single-file installer |
+| 7 | Launchers, guides, release candidate. **Hold for final review** | 1.0.0 and 1.1.0 released 2026-12-27 (RELEASE_CHECKLIST.md). No single-file installer |
 
 **If time or credits run short:** Phases 1 to 3 with a basic launcher, then solo coding, class coding, then 5, 6 and 7.
 

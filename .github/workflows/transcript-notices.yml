@@ -1,0 +1,33 @@
+# Scott's computer checks the official transcripts daily and leaves its result on the follow-status branch.
+# This opens an issue, which GitHub emails, when a person is needed or when the computer has not checked for a week.
+name: Transcript notices
+on:
+  schedule: [{cron: "0 15 * * *"}]
+  workflow_dispatch:
+permissions: {contents: read, issues: write}
+jobs:
+  notice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+    steps:
+      - run: |
+          gh api "repos/$GH_REPO/contents/status.json?ref=follow-status" -H "Accept: application/vnd.github.raw" > status.json
+          python3 - <<'PY'
+          import json, datetime as d
+          s = json.load(open("status.json"))
+          age = (d.datetime.now(d.timezone.utc) - d.datetime.fromisoformat(s["checked_at"])).days
+          say = []
+          if age >= 7:
+              say.append(f"The computer that checks the official transcripts has not reported for {age} days. Turn it on and sign in; it catches up by itself.")
+          if s["stopped"]:
+              say.append("The last update stopped, and nothing further was published: " + s["stopped"])
+          if s["held"]:
+              say.append("Waiting for a person:\n" + "\n".join(f"- **{h['page']}**: {h['why']}" for h in s["held"]))
+          open("body.md", "w").write("\n\n".join(say) + ("\n\n@crimconsortium" if say else ""))
+          PY
+          open=$(gh issue list --state open --search 'in:title "Transcripts need a look"' --json number -q '.[0].number // empty')
+          if [ -s body.md ]; then
+            if [ -z "$open" ]; then gh issue create --title "Transcripts need a look" --body-file body.md
+            elif [ "$(gh issue view "$open" --json body -q .body)" != "$(cat body.md)" ]; then gh issue edit "$open" --body-file body.md; gh issue comment "$open" --body "This changed today. The list above is current. @crimconsortium"; fi
+          elif [ -n "$open" ]; then gh issue close "$open" --comment "Settled: the last check found nothing waiting."; fi
