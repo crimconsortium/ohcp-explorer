@@ -1,0 +1,77 @@
+# Class review: instructor guide
+
+Students check the transcripts, add their own categories and send you one file each. The tool compares their answers and shows you what the class agreed on. You approve, and the approved answers improve the tool.
+
+Students need only a web browser. They do not install anything, create accounts or see the software's suggestions.
+
+## What each student does
+
+| Part | Passages | What it improves |
+|---|---|---|
+| Who is speaking? | 21 | Wrong names on answers |
+| Should the public site show this? | 45 | What the public site holds back |
+| Is this the same name? | 6 or 8 | Searching for misheard names |
+| Your categories | As needed | The categories offered next time |
+| Four short questions | 4 | The software's rules, and your view of their thinking |
+
+Everyone checks the same 62 passages, so you can compare the whole class. Each student also gets 10 or 12 more, shared with neighboring codes. Any class size up to 25 works.
+
+Set aside two to three hours. That is an estimate; nobody has timed it yet. Try packet C01 yourself first.
+
+## Before class
+
+1. Give each student a code: C01, C02 and so on, in order, with no gaps. Neighboring codes share passages.
+2. Keep the list of names and codes in your own private file. Never put it in the project folder or on GitHub.
+3. Unzip the packets. Give each student only the packet with their code.
+4. Post the assignment text below.
+
+## Assignment text to paste
+
+```
+Class review: checking oral history transcripts
+
+You will check passages from the Oral History of Criminology Project, add your own categories, and submit one file.
+
+1. Download the packet with your code. Open it in Chrome, Edge or Firefox on a computer.
+2. Read the Start page. Then work through the three sets of passages. Give a reason for each answer.
+3. When the given categories do not fit, add your own. Give each one a name, a definition and a limit.
+4. Answer the four questions on the Finish page.
+5. Choose "Save my file". Submit the file that ends in _complete.csv. Do not put your name in it.
+
+Work on your own. We will compare answers in class. "Can't tell" is an acceptable answer when you explain why.
+
+Some passages mention suicide, sexual assault, harassment, illness and death. You may skip any passage without giving a reason.
+
+You choose whether your answers may be used to improve the tool. Your choice does not affect your grade.
+```
+
+## When files come back
+
+On Windows, open `Class review.cmd` in the project folder.
+
+1. Press 1. Put the students' files in the folder that opens.
+2. Open it again and press 2. The results folder opens.
+3. Read `CLASS_REPORT.md`. It shows who did what, what the class agreed on, what to discuss, the new categories and the students' written answers.
+4. After discussion, open `decisions.csv`. Agreed answers already say `yes`. Change any you reject, and add `yes` to any you accept.
+5. To adopt a student category, write its name under `adopt_as` in `student_categories.csv`. Give similar categories the same name to merge them.
+6. Save both files as CSV. Open `Class review.cmd` and press 3.
+
+On a Mac or Linux, use `explorer class read`, then `explorer class adopt --by "Your Name"`, then `explorer build`.
+
+An answer counts as agreed when at least two students answered and at least two thirds chose the same thing. Nothing changes until you press 3. The printed transcript never changes; an approved answer is stored beside it.
+
+## Grading
+
+The report shows passages answered, skips, length of reasons, use of recordings, categories added and memo answers. Suggested standards:
+
+- **Complete:** every passage answered or skipped, and all four questions answered.
+- **Reasoned:** reasons point to words in the passage or a time in the recording.
+- **Categories:** each has a definition and a limit another person could apply.
+
+Do not grade on matching the class. A student who disagrees may be right. The file shows the work submitted, but it cannot prove who did it.
+
+## Privacy and permission
+
+- Student work is an education record in the United States (FERPA). The tool keeps returned files in `data/`, which is never sent to GitHub. Approved answers are stored without student codes.
+- If you plan to publish about the students' answers, ask your ethics board first. Using them to correct the tool is a different purpose, and your board decides whether it needs review.
+- Students who answer "No" to the last question still get credit. Their answers and categories stay out of the class results.

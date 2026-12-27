@@ -1,0 +1,155 @@
+﻿record,packet,coder,task,item_id,turn_id,answer,kinds,confidence,basis,where,text,first_saved,last_saved
+status,ohcp/review-1,C01,,,,complete,,,,,74 of 74 passages,,2026-12-27T16:03:26.387Z
+answer,ohcp/review-1,C01,speaker,S003,ohcp:dorothybracey:t0024,Dorothy Bracey,Giving first-hand memories | Second witness,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 0",2026-12-27T16:03:12.867Z,2026-12-27T16:03:13.114Z
+answer,ohcp/review-1,C01,speaker,S012,ohcp:nicolehahnrafter:t0114,Nicole Hahn Rafter,Giving first-hand memories,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 1",2026-12-27T16:03:13.187Z,2026-12-27T16:03:13.313Z
+answer,ohcp/review-1,C01,speaker,S037,ohcp:georgefelkins:t0013,George Felkins,Giving first-hand memories,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 2",2026-12-27T16:03:13.371Z,2026-12-27T16:03:13.478Z
+answer,ohcp/review-1,C01,speaker,S033,ohcp:michaellbenson:t0076,Michael L. Benson,Giving first-hand memories,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 3",2026-12-27T16:03:13.538Z,2026-12-27T16:03:13.651Z
+answer,ohcp/review-1,C01,speaker,S027,ohcp:rossmatsueda:t0081,Ross Matsueda,Giving first-hand memories,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 4",2026-12-27T16:03:13.721Z,2026-12-27T16:03:13.828Z
+answer,ohcp/review-1,C01,speaker,S021,ohcp:marvinwolfgang:t0063,Marvin Wolfgang,Giving first-hand memories,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 5",2026-12-27T16:03:13.887Z,2026-12-27T16:03:14.017Z
+answer,ohcp/review-1,C01,speaker,S018,ohcp:rossmatsueda:t0082,Ross Matsueda,Giving first-hand memories,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 6",2026-12-27T16:03:14.088Z,2026-12-27T16:03:14.194Z
+answer,ohcp/review-1,C01,speaker,S031,ohcp:georgefelkins:t0061,George Felkins,Giving first-hand memories,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 7",2026-12-27T16:03:14.271Z,2026-12-27T16:03:14.385Z
+answer,ohcp/review-1,C01,speaker,S022,ohcp:gennarofvito:t0049,Gennaro F. Vito,Giving first-hand memories,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 8",2026-12-27T16:03:14.457Z,2026-12-27T16:03:14.561Z
+answer,ohcp/review-1,C01,speaker,S005,ohcp:michaellbenson:t0126,Michael L. Benson,Giving first-hand memories,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 9",2026-12-27T16:03:14.623Z,2026-12-27T16:03:14.743Z
+answer,ohcp/review-1,C01,speaker,S039,ohcp:marvinwolfgang:t0062,Marvin Wolfgang,Giving first-hand memories,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 10",2026-12-27T16:03:14.803Z,2026-12-27T16:03:14.910Z
+answer,ohcp/review-1,C01,speaker,S014,ohcp:johnconley:t0098,John Conley,Giving first-hand memories,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 11",2026-12-27T16:03:14.987Z,2026-12-27T16:03:15.098Z
+answer,ohcp/review-1,C01,speaker,S038,ohcp:crayjeffery:t0133,C. Ray Jeffery,Giving first-hand memories,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 12",2026-12-27T16:03:15.187Z,2026-12-27T16:03:15.295Z
+answer,ohcp/review-1,C01,speaker,S004,ohcp:crayjeffery:t0027,C. Ray Jeffery,Giving first-hand memories,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 13",2026-12-27T16:03:15.355Z,2026-12-27T16:03:15.464Z
+answer,ohcp/review-1,C01,speaker,S020,ohcp:joannebelknap:t0020,Joanne Belknap,Giving first-hand memories,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 14",2026-12-27T16:03:15.521Z,2026-12-27T16:03:15.627Z
+answer,ohcp/review-1,C01,speaker,S042,ohcp:travishirschi:t0039,Student Panel,Giving first-hand memories,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 15",2026-12-27T16:03:15.687Z,2026-12-27T16:03:15.798Z
+answer,ohcp/review-1,C01,speaker,S025,ohcp:toddclear:t0069,Todd Clear,Giving first-hand memories,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 16",2026-12-27T16:03:15.871Z,2026-12-27T16:03:15.976Z
+answer,ohcp/review-1,C01,speaker,S036,ohcp:alfredblumstein:t0020,Alfred Blumstein,Giving first-hand memories,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 17",2026-12-27T16:03:16.037Z,2026-12-27T16:03:16.157Z
+answer,ohcp/review-1,C01,speaker,S006,ohcp:lawrencewsherman:t0104,Lawrence W. Sherman,Giving first-hand memories,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 18",2026-12-27T16:03:16.220Z,2026-12-27T16:03:16.332Z
+answer,ohcp/review-1,C01,speaker,S013,ohcp:christopheruggen:t0009,Christopher Uggen,Giving first-hand memories,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 19",2026-12-27T16:03:16.404Z,2026-12-27T16:03:16.515Z
+answer,ohcp/review-1,C01,speaker,S017,ohcp:alidavmerlo:t0006,Alida V. Merlo,Giving first-hand memories,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 20",2026-12-27T16:03:16.587Z,2026-12-27T16:03:16.695Z
+answer,ohcp/review-1,C01,content,P070,ohcp:joannebelknap:t0142,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 0",2026-12-27T16:03:16.804Z,2026-12-27T16:03:16.929Z
+answer,ohcp/review-1,C01,content,P005,ohcp:joanmccord:t0042,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 1",2026-12-27T16:03:17.137Z,2026-12-27T16:03:17.251Z
+answer,ohcp/review-1,C01,content,P032,ohcp:edwardlatessa:t0002,Skipped,,,,,,2026-12-27T16:03:17.321Z,2026-12-27T16:03:17.321Z
+answer,ohcp/review-1,C01,content,P025,ohcp:cronaldhuff:t0017,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 3",2026-12-27T16:03:17.404Z,2026-12-27T16:03:17.515Z
+answer,ohcp/review-1,C01,content,P081,ohcp:donalmacnamara:t0104,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 4",2026-12-27T16:03:17.604Z,2026-12-27T16:03:17.710Z
+answer,ohcp/review-1,C01,content,P104,ohcp:charleswellford:t0108,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 5",2026-12-27T16:03:17.770Z,2026-12-27T16:03:17.941Z
+answer,ohcp/review-1,C01,content,P043,ohcp:austinturk:t0043,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 6",2026-12-27T16:03:18.003Z,2026-12-27T16:03:18.110Z
+answer,ohcp/review-1,C01,content,P086,ohcp:merrymorash:t0014,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 7",2026-12-27T16:03:18.170Z,2026-12-27T16:03:18.303Z
+answer,ohcp/review-1,C01,content,P105,ohcp:jefferytwalker:t0075,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 8",2026-12-27T16:03:18.370Z,2026-12-27T16:03:18.475Z
+answer,ohcp/review-1,C01,content,P098,ohcp:scottdecker:t0076,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 9",2026-12-27T16:03:18.537Z,2026-12-27T16:03:18.648Z
+answer,ohcp/review-1,C01,content,P023,ohcp:charlesrtittle:t0146,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 10",2026-12-27T16:03:18.720Z,2026-12-27T16:03:18.862Z
+answer,ohcp/review-1,C01,content,P094,ohcp:delbertelliott:t0036,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 11",2026-12-27T16:03:18.936Z,2026-12-27T16:03:19.048Z
+answer,ohcp/review-1,C01,content,P111,ohcp:marystohr:t0030,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 12",2026-12-27T16:03:19.121Z,2026-12-27T16:03:19.227Z
+answer,ohcp/review-1,C01,content,P066,ohcp:marystohr:t0040,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 13",2026-12-27T16:03:19.287Z,2026-12-27T16:03:19.398Z
+answer,ohcp/review-1,C01,content,P049,ohcp:anthonyplatt:t0096,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 14",2026-12-27T16:03:19.470Z,2026-12-27T16:03:19.577Z
+answer,ohcp/review-1,C01,content,P091,ohcp:margaretazahn:t0002,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 15",2026-12-27T16:03:19.637Z,2026-12-27T16:03:19.747Z
+answer,ohcp/review-1,C01,content,P108,ohcp:norvalmorris:t0045,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 16",2026-12-27T16:03:19.803Z,2026-12-27T16:03:19.910Z
+answer,ohcp/review-1,C01,content,P029,ohcp:juliusdebro:t0039,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 17",2026-12-27T16:03:19.970Z,2026-12-27T16:03:20.102Z
+answer,ohcp/review-1,C01,content,P010,ohcp:scottdecker:t0028,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 18",2026-12-27T16:03:20.171Z,2026-12-27T16:03:20.276Z
+answer,ohcp/review-1,C01,content,P046,ohcp:dwayneosgood:t0024,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 19",2026-12-27T16:03:20.336Z,2026-12-27T16:03:20.447Z
+answer,ohcp/review-1,C01,content,P015,ohcp:davidmcdowall:t0010,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 20",2026-12-27T16:03:20.520Z,2026-12-27T16:03:20.629Z
+answer,ohcp/review-1,C01,content,P079,ohcp:dwayneosgood:t0190,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 21",2026-12-27T16:03:20.703Z,2026-12-27T16:03:20.814Z
+answer,ohcp/review-1,C01,content,P054,ohcp:marystohr:t0020,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 22",2026-12-27T16:03:20.903Z,2026-12-27T16:03:21.009Z
+answer,ohcp/review-1,C01,content,P042,ohcp:donaldblack:t0030,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 23",2026-12-27T16:03:21.070Z,2026-12-27T16:03:21.179Z
+answer,ohcp/review-1,C01,content,P095,ohcp:williamchambliss:t0063,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 24",2026-12-27T16:03:21.236Z,2026-12-27T16:03:21.343Z
+answer,ohcp/review-1,C01,content,P077,ohcp:jmitchellmiller:t0054,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 25",2026-12-27T16:03:21.403Z,2026-12-27T16:03:21.513Z
+answer,ohcp/review-1,C01,content,P021,ohcp:joannebelknap:t0082,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 26",2026-12-27T16:03:21.588Z,2026-12-27T16:03:21.698Z
+answer,ohcp/review-1,C01,content,P089,ohcp:marjoriezatz:t0056,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 27",2026-12-27T16:03:21.770Z,2026-12-27T16:03:21.882Z
+answer,ohcp/review-1,C01,content,P028,ohcp:richardbennett:t0170,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 28",2026-12-27T16:03:21.953Z,2026-12-27T16:03:22.060Z
+answer,ohcp/review-1,C01,content,P030,ohcp:lawrencewsherman:t0108,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 29",2026-12-27T16:03:22.156Z,2026-12-27T16:03:22.281Z
+answer,ohcp/review-1,C01,content,P099,ohcp:jameslynch:t0114,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 30",2026-12-27T16:03:22.353Z,2026-12-27T16:03:22.460Z
+answer,ohcp/review-1,C01,content,P048,ohcp:nealshover:t0042,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 31",2026-12-27T16:03:22.520Z,2026-12-27T16:03:22.630Z
+answer,ohcp/review-1,C01,content,P113,ohcp:marystohr:t0048,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 32",2026-12-27T16:03:22.686Z,2026-12-27T16:03:22.795Z
+answer,ohcp/review-1,C01,content,P026,ohcp:davidfgreenberg:t0078,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 33",2026-12-27T16:03:22.870Z,2026-12-27T16:03:22.980Z
+answer,ohcp/review-1,C01,content,P012,ohcp:nicolehahnrafter:t0109,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 34",2026-12-27T16:03:23.053Z,2026-12-27T16:03:23.159Z
+answer,ohcp/review-1,C01,content,P061,ohcp:richardbennett:t0142,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 35",2026-12-27T16:03:23.237Z,2026-12-27T16:03:23.346Z
+answer,ohcp/review-1,C01,content,P052,ohcp:anthonyplatt:t0104,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 36",2026-12-27T16:03:23.403Z,2026-12-27T16:03:23.509Z
+answer,ohcp/review-1,C01,content,P057,ohcp:joannebelknap:t0046,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 37",2026-12-27T16:03:23.570Z,2026-12-27T16:03:23.680Z
+answer,ohcp/review-1,C01,content,P092,ohcp:christopheruggen:t0025,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 38",2026-12-27T16:03:23.737Z,2026-12-27T16:03:23.842Z
+answer,ohcp/review-1,C01,content,P080,ohcp:richardfelson:t0034,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 39",2026-12-27T16:03:23.903Z,2026-12-27T16:03:24.013Z
+answer,ohcp/review-1,C01,content,P033,ohcp:margaretazahn:t0006,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 40",2026-12-27T16:03:24.069Z,2026-12-27T16:03:24.178Z
+answer,ohcp/review-1,C01,content,P101,ohcp:marystohr:t0032,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 41",2026-12-27T16:03:24.237Z,2026-12-27T16:03:24.348Z
+answer,ohcp/review-1,C01,content,P082,ohcp:gerhardowmueller:t0044,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 42",2026-12-27T16:03:24.419Z,2026-12-27T16:03:24.527Z
+answer,ohcp/review-1,C01,content,P072,ohcp:gilbertgeis:t0085,Show it,Health or death,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 43",2026-12-27T16:03:24.586Z,2026-12-27T16:03:24.699Z
+answer,ohcp/review-1,C01,content,P022,ohcp:emarkwarr:t0032,Show it,Health or death,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 44",2026-12-27T16:03:24.769Z,2026-12-27T16:03:24.878Z
+answer,ohcp/review-1,C01,name,N038,ohcp:francoferracuti:t0001,Same,,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 0",2026-12-27T16:03:24.969Z,2026-12-27T16:03:25.043Z
+answer,ohcp/review-1,C01,name,N018,ohcp:marvinwolfgang:t0016,Same,,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 1",2026-12-27T16:03:25.103Z,2026-12-27T16:03:25.186Z
+answer,ohcp/review-1,C01,name,N039,ohcp:cherylmaxson:t0128,Same,,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 2",2026-12-27T16:03:25.254Z,2026-12-27T16:03:25.326Z
+answer,ohcp/review-1,C01,name,N044,ohcp:davidfarrington:t0073,Same,,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 3",2026-12-27T16:03:25.386Z,2026-12-27T16:03:25.463Z
+answer,ohcp/review-1,C01,name,N009,ohcp:robertbursik:t0022,Same,,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 4",2026-12-27T16:03:25.536Z,2026-12-27T16:03:25.609Z
+answer,ohcp/review-1,C01,name,N040,ohcp:dongottfredson:t0137,Same,,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 5",2026-12-27T16:03:25.669Z,2026-12-27T16:03:25.746Z
+answer,ohcp/review-1,C01,name,N011,ohcp:philipjcook:t0072,Same,,Sure,The words on this page,,"'-Reason, with ""quotes""
+and a second line 6",2026-12-27T16:03:25.803Z,2026-12-27T16:03:25.876Z
+answer,ohcp/review-1,C01,name,N026,ohcp:dongottfredson:t0137,Same,,Sure,The recording,12:40,"'-Reason, with ""quotes""
+and a second line 7",2026-12-27T16:03:25.936Z,2026-12-27T16:03:26.012Z
+category,ohcp/review-1,C01,speaker,Second witness,,,,,,Small talk,"'=The interviewer, ""on tape"", gives own memories",,2026-12-27T16:03:12.866Z
+memo,ohcp/review-1,C01,,hardest,,,,,,,A memo answer.,,2026-12-27T16:03:26.387Z
+memo,ohcp/review-1,C01,,missing,,,,,,,A memo answer.,,2026-12-27T16:03:26.387Z
+memo,ohcp/review-1,C01,,rule,,,,,,,A memo answer.,,2026-12-27T16:03:26.387Z
+memo,ohcp/review-1,C01,,ai_use,,,,,,,A memo answer.,,2026-12-27T16:03:26.387Z
+consent,ohcp/review-1,C01,,,,Yes,,,,,,,2026-12-27T16:03:26.387Z

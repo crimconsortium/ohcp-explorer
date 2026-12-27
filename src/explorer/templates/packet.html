@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>__TITLE__</title>
+<style>
+:root{--ink:#1d2730;--soft:#56636e;--line:#d5dce1;--bg:#f5f7f8;--card:#fff;--accent:#155e75;--mark:#fff6d6;--markline:#b7791f;--ok:#1f6f43;--bad:#a32a2a}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:920px;margin:auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.bar b{flex:1 1 200px}.bar span{color:var(--soft);font-variant-numeric:tabular-nums}
+nav{max-width:920px;margin:auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--soft);padding:8px 10px;white-space:nowrap}
+nav button[aria-current=true]{color:var(--ink);border-color:var(--accent);font-weight:600}
+main{max-width:920px;margin:auto;padding:24px 20px 80px}
+h1{font-size:28px;line-height:1.2;margin:0 0 12px}h2{font-size:20px;margin:28px 0 8px}h1,h2{text-wrap:balance}p,li{max-width:68ch}
+button,.file{font:inherit;padding:9px 16px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer;display:inline-block}
+button:hover,.file:hover{border-color:var(--accent)}button.go{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #7cb8c9;outline-offset:2px}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid #7cb8c9}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 20px}.dots button{padding:0;min-width:46px;height:28px;font-size:13px}
+.dots .done{background:#e3f1e9;border-color:#9fcab1}.dots [aria-current=true]{outline:2px solid var(--accent)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.turn{padding:12px 18px;border-top:1px solid var(--line)}.turn:first-child{border:0}.turn p{margin:4px 0;overflow-wrap:anywhere}
+.turn.mark{background:var(--mark);box-shadow:inset 4px 0 var(--markline)}.who{font-weight:600}.who small{font-weight:400;color:#7a4f0c;margin-left:8px}
+.turn:not(.mark){color:#3f4b55}mark{background:#f6d57a;color:inherit}
+fieldset{border:0;padding:0;margin:22px 0 0}legend,.lab{font-weight:600;padding:0;margin-bottom:6px;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:8px 12px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.opts label:has(:checked){border-color:var(--accent);background:#e8f3f6}input[type=radio],input[type=checkbox]{accent-color:var(--accent);margin:0;flex:none}
+textarea,input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid #aeb9c1;border-radius:6px;background:#fff;color:var(--ink)}textarea{min-height:84px}
+.hint{color:var(--soft);font-size:15px;margin:4px 0}.need{color:var(--bad)}.fine{color:var(--ok)}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:12px 0}.box input,.box textarea{margin-bottom:10px}a{color:var(--accent)}
+footer{max-width:920px;margin:auto;padding:0 20px 40px;color:var(--soft);font-size:14px}
+</style></head><body>
+<header><div class="bar"><b id="ttl"></b><span id="prog"></span><button id="save">Save my file</button></div><nav id="nav" aria-label="Sections"></nav></header>
+<main id="main" tabindex="-1"></main><footer id="foot"></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent),$=id=>document.getElementById(id),KEY="review:"+D.packet+":"+D.coder;
+const fresh=()=>({answers:{},cats:{speaker:[],content:[]},memo:{},consent:""});
+let S=fresh(),view={p:-1,i:0},stored=true;
+try{const x=localStorage.getItem(KEY);if(x)S=Object.assign(fresh(),JSON.parse(x))}catch(e){stored=false}
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){stored=false}head()}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=(s,v)=>{let h=esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+?)\*/g,"<em>$1</em>");
+  if(v)h=h.split(esc(v)).join("<mark>"+esc(v)+"</mark>");return h.split(/\n\s*\n/).map(p=>"<p>"+p+"</p>").join("")};
+const kindsOf=P=>P.kinds.concat((S.cats[P.task]||[]).map(c=>c.name));
+function missing(P,it){const a=S.answers[it.id]||{};if(a.answer===D.skip)return[];const m=[];if(!a.answer)m.push("an answer");
+  if(P.kinds_question&&!(a.kinds||[]).length)m.push("a category");if(!a.confidence)m.push("how sure you are");if(!a.basis)m.push("what you relied on");
+  if(a.basis&&a.basis!==D.basis[0]&&!(a.where||"").trim())m.push("where to find your evidence");if((a.text||"").trim().length<10)m.push("a reason");return m}
+const all=D.parts.flatMap(P=>P.items.map(it=>[P,it])),doneN=()=>all.filter(([P,it])=>!missing(P,it).length).length;
+const memoLeft=()=>Object.keys(D.memo).filter(k=>!(S.memo[k]||"").trim()).length+(S.consent?0:1),complete=()=>doneN()===all.length&&!memoLeft();
+function head(){$("prog").textContent=doneN()+" of "+all.length+" passages done"}
+function nav(){const names=["Start",...D.parts.map(P=>P.title),"Your categories","Finish"];$("nav").innerHTML=names.map((n,k)=>`<button data-go="${k-1}" aria-current="${view.p===k-1}">${esc(n)}</button>`).join("")}
+function go(p,i=0){view={p,i};draw();$("main").focus({preventScroll:true});scrollTo(0,0)}
+const radios=(name,opts,val,type="radio",help={})=>`<div class="opts">`+opts.map(o=>`<label title="${esc(help[o]||"")}"><input type="${type}" name="${name}" value="${esc(o)}" ${(type==="radio"?val===o:(val||[]).includes(o))?"checked":""}>${esc(o)}</label>`).join("")+`</div>`;
+function draw(){nav();head();const n=D.parts.length,M=$("main");
+  if(view.p===-1)M.innerHTML=start();else if(view.p<n)item();else if(view.p===n)cats();else finish()}
+function start(){return `<h1>Class review of the ${esc(D.collection)}</h1>
+<p>Your code is <b>${esc(D.coder)}</b>. You will check ${all.length} short passages from recorded interviews with criminologists. Your answers and your own categories will be used to improve a public research tool, if you agree at the end.</p>
+<h2>What to do</h2><ol>${D.parts.map(P=>`<li><b>${esc(P.title)}</b> ${P.items.length} passages.</li>`).join("")}
+<li><b>Your categories.</b> Add one whenever the given ones do not fit.</li><li><b>Finish.</b> Answer four short questions, then save your file and submit it to your instructor.</li></ol>
+<h2>How to judge a passage</h2><ul><li>Read the whole marked turn and the turns around it.</li><li>Give a reason another reader could check. Point to words in the passage.</li>
+<li>"Can't tell" is a real answer. Do not guess to be finished.</li><li>Links open the interview page or video if you want to hear it. Hearing it is the best evidence for who is speaking.</li><li>Work on your own. The class compares answers afterward.</li></ul>
+<div class="box"><b>Content note</b><p>Some passages mention suicide, sexual assault, harassment, illness and death. You can skip any passage without giving a reason, and it still counts as done.</p></div>
+<h2>Saving</h2><p>Work saves in this browser as you go. ${stored?"":"<b class='need'>This browser is not allowing that, so save your file before you close the page.</b> "}Choose "Save my file" at the end of each sitting to keep a copy. To continue on another computer, open this packet there and load that copy.</p>
+<p>Your file holds your code, your answers and the times you saved them. It does not hold your name, and nothing is sent anywhere until you submit it.</p>
+<div class="row"><button class="go" data-go="0">Begin</button><label class="file">Load a saved file<input type="file" id="load" accept=".csv"></label><span id="msg" role="status"></span></div>`}
+function item(){const P=D.parts[view.p],it=P.items[view.i],a=S.answers[it.id]||{};
+  $("main").innerHTML=`<h1>${esc(P.title)}</h1><p>${esc(P.intro)}</p><div class="dots" aria-label="Passages">${P.items.map((x,k)=>`<button data-i="${k}" class="${missing(P,x).length?"":"done"}" aria-current="${k===view.i}" aria-label="Passage ${x.id}${missing(P,x).length?"":", done"}">${x.id}</button>`).join("")}</div>
+<p class="hint"><b>${it.id}</b>, from the interview with ${esc(it.interview)}. <a href="${esc(it.page)}" target="_blank" rel="noopener noreferrer">Interview page</a>${it.video?` · <a href="${esc(it.video)}" target="_blank" rel="noopener noreferrer">Video</a>`:""}</p>
+<div class="ex">${it.turns.map(t=>`<div class="turn ${t.mark?"mark":""}"><div class="who">${esc(t.label)}${t.mark?"<small>Marked turn</small>":""}</div>${say(t.text,t.mark&&it.variant)}</div>`).join("")}</div>
+${it.variant?`<p>Printed here: <b>${esc(it.variant)}</b><br>Possibly meant: <b>${esc(it.canonical)}</b></p>`:""}
+<form id="f"><fieldset><legend>${esc(P.question)}</legend>${radios("answer",it.options||P.options,a.answer)}</fieldset>
+${P.kinds_question?`<fieldset><legend>${esc(P.kinds_question)}</legend>${radios("kinds",kindsOf(P),a.kinds,"checkbox",P.help)}<div class="row" style="margin-top:8px"><button type="button" id="addcat">Add my own category</button></div><div id="catbox"></div></fieldset>`:""}
+<fieldset><legend>How sure are you?</legend>${radios("confidence",D.confidence,a.confidence)}</fieldset>
+<fieldset><legend>What did you rely on most?</legend>${radios("basis",D.basis,a.basis)}</fieldset>
+<div id="wherebox" ${a.basis&&a.basis!==D.basis[0]?"":"hidden"}><label class="lab" for="where" style="margin-top:14px">Time in the recording (such as 12:40), or a link to the source</label><input type="text" id="where" name="where" value="${esc(a.where||"")}"></div>
+<fieldset><label class="lab" for="text">Why? One or two sentences.</label><textarea id="text" name="text">${esc(a.text||"")}</textarea></fieldset></form>
+<p id="need" class="hint" role="status"></p><div class="row"><button data-step="-1" ${view.i===0?"disabled":""}>Back</button><button class="go" data-step="1">Next</button><button id="skip">${a.answer===D.skip?"Undo skip":"Skip this passage"}</button></div>`;need()}
+function need(){const P=D.parts[view.p],it=P.items[view.i],m=missing(P,it),n=$("need"),a=S.answers[it.id]||{};if(!n)return;
+  n.className="hint "+(m.length?"":"fine");n.textContent=a.answer===D.skip?"Skipped. This counts as done.":m.length?"Still needed: "+m.join(", ")+".":"Done.";
+  const b=document.querySelector(`.dots [data-i="${view.i}"]`);b.classList.toggle("done",!m.length)}
+function edit(e){const P=D.parts[view.p],it=P.items[view.i],f=$("f"),old=S.answers[it.id]||{},g=new FormData(f);
+  if(P.none&&e&&e.target.name==="kinds"&&e.target.checked)for(const c of f.querySelectorAll("[name=kinds]"))if((e.target.value===P.none)!==(c.value===P.none))c.checked=false;
+  const now=new Date().toISOString();S.answers[it.id]={answer:g.get("answer")||"",kinds:[...f.querySelectorAll("[name=kinds]:checked")].map(c=>c.value),confidence:g.get("confidence")||"",basis:g.get("basis")||"",where:g.get("where")||"",text:g.get("text")||"",first:old.first||now,last:now};
+  $("wherebox").hidden=!S.answers[it.id].basis||S.answers[it.id].basis===D.basis[0];$("skip").textContent="Skip this passage";keep();need()}
+const catForm=t=>`<div class="box" data-cat="${t}"><label class="lab">Category name<input type="text" class="cn" maxlength="60"></label><label class="lab">Definition: what belongs in it<textarea class="cd"></textarea></label><label class="lab">What does not belong in it<input type="text" class="cx"></label><button type="button" class="go" data-addcat="${t}">Add category</button> <span class="need" role="status"></span></div>`;
+function addCat(b){const t=b.dataset.addcat,x=b.closest(".box"),name=x.querySelector(".cn").value.trim().replace(/\|/g,"/"),def=x.querySelector(".cd").value.trim(),P=D.parts.find(p=>p.task===t),e=x.querySelector(".need");
+  if(!name||def.length<10){e.textContent="Give a name and a definition.";return}
+  if(kindsOf(P).some(k=>k.toLowerCase()===name.toLowerCase())){e.textContent="That category already exists.";return}
+  S.cats[t].push({name,definition:def,excludes:x.querySelector(".cx").value.trim(),saved:new Date().toISOString()});
+  if(view.p<D.parts.length){const it=P.items[view.i],a=S.answers[it.id]||(S.answers[it.id]={answer:"",kinds:[],first:new Date().toISOString()});if(a.answer===D.skip)a.answer="";a.kinds=(a.kinds||[]).filter(k=>k!==P.none).concat(name);a.last=new Date().toISOString()}
+  keep();draw()}
+function cats(){$("main").innerHTML=`<h1>Your categories</h1><p>A good category has a name, a definition and a limit. Someone else should be able to use it and choose the same passages you would.</p>`+D.parts.filter(P=>P.kinds_question).map(P=>`<h2>${esc(P.title)}</h2>`+(S.cats[P.task].map((c,k)=>{const u=P.items.filter(i=>((S.answers[i.id]||{}).kinds||[]).includes(c.name)).length;return `<div class="box"><b>${esc(c.name)}</b><p>${esc(c.definition)}</p>${c.excludes?`<p class="hint">Does not include: ${esc(c.excludes)}</p>`:""}<p class="hint">Used on ${u} passage${u===1?"":"s"}.</p>${u?"":`<button data-del="${P.task}:${k}">Remove</button>`}</div>`}).join("")||`<p class="hint">None yet.</p>`)+catForm(P.task)).join("")}
+function finish(){const left=all.length-doneN();$("main").innerHTML=`<h1>Finish</h1>${Object.entries(D.memo).map(([k,q])=>`<fieldset><label class="lab" for="m_${k}">${esc(q)}</label><textarea id="m_${k}" data-memo="${k}">${esc(S.memo[k]||"")}</textarea></fieldset>`).join("")}
+<fieldset><legend>May your answers and categories be used to improve the research tool?</legend><p class="hint">Only your code is attached. Choosing "No" keeps them out of the tool. You still submit the file as coursework.</p>${radios("consent",["Yes","No"],S.consent)}</fieldset>
+<h2>Submit</h2><p id="left"></p><div class="row"><button class="go" id="save2">Save my file</button></div><p>Then upload that file, whose name ends in <b>.csv</b>, wherever your instructor collects assignments. Do not rename it or add your name to it.</p>`;leftMsg()}
+function leftMsg(){const l=$("left");if(!l)return;const a=all.length-doneN(),b=memoLeft();l.className=a||b?"need":"fine";l.textContent=a||b?`Still open: ${a} passage${a===1?"":"s"} and ${b} question${b===1?"":"s"} on this page.`:"Everything is done. Save your file and submit it."}
+const cell=v=>{v=String(v==null?"":v);if(/^[=+\-@]/.test(v))v="'"+v;return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function rows(){const now=new Date().toISOString(),R=[],add=o=>R.push(D.fields.map(f=>cell(Object.assign({packet:D.packet,coder:D.coder},o)[f])).join(","));
+  add({record:"status",answer:complete()?"complete":"in progress",text:doneN()+" of "+all.length+" passages",last_saved:now});
+  for(const[P,it]of all){const a=S.answers[it.id];if(a&&!missing(P,it).length)add({record:"answer",task:P.task,item_id:it.id,turn_id:it.turn,answer:a.answer,kinds:(a.kinds||[]).join(" | "),confidence:a.confidence,basis:a.basis,where:a.where,text:a.text,first_saved:a.first,last_saved:a.last});
+    else if(a)add({record:"draft",task:P.task,item_id:it.id,turn_id:it.turn,answer:a.answer,kinds:(a.kinds||[]).join(" | "),confidence:a.confidence,basis:a.basis,where:a.where,text:a.text,first_saved:a.first,last_saved:a.last})}
+  for(const t in S.cats)for(const c of S.cats[t])add({record:"category",task:t,item_id:c.name,text:c.definition,where:c.excludes,last_saved:c.saved});
+  for(const k in D.memo)if(S.memo[k])add({record:"memo",item_id:k,text:S.memo[k],last_saved:now});
+  if(S.consent)add({record:"consent",answer:S.consent,last_saved:now});return "\ufeff"+D.fields.join(",")+"\r\n"+R.join("\r\n")+"\r\n"}
+function save(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows()],{type:"text/csv"}));a.download=D.file+(complete()?"_complete":"_in-progress")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function parse(t){t=t.replace(/^\ufeff/,"");const R=[[]];let c="",q=false;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===","){R[R.length-1].push(c);c=""}else if(x==="\n"){R[R.length-1].push(c.replace(/\r$/,""));c="";R.push([])}else c+=x}if(c||R[R.length-1].length)R[R.length-1].push(c);
+  const h=R.shift();return R.filter(r=>r.length===h.length).map(r=>Object.fromEntries(h.map((k,i)=>[k,/^'[=+\-@]/.test(r[i])?r[i].slice(1):r[i]])))}
+async function load(f){const m=$("msg");try{const R=parse(await f.text());if(!R.length||R.some(r=>r.packet!==D.packet))throw Error("That file is not from this assignment.");if(R.some(r=>r.coder!==D.coder))throw Error("That file belongs to another code. This packet is "+D.coder+".");
+  const N=fresh();for(const r of R){if(r.record==="answer"||r.record==="draft")N.answers[r.item_id]={answer:r.answer,kinds:r.kinds?r.kinds.split(" | "):[],confidence:r.confidence,basis:r.basis,where:r.where,text:r.text,first:r.first_saved,last:r.last_saved};
+    if(r.record==="category")N.cats[r.task].push({name:r.item_id,definition:r.text,excludes:r.where,saved:r.last_saved});if(r.record==="memo")N.memo[r.item_id]=r.text;if(r.record==="consent")N.consent=r.answer}
+  S=N;keep();draw();$("msg").textContent="Loaded. "+doneN()+" passages done."}catch(e){m.className="need";m.textContent=e.message||"That file could not be read."}}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.go!==undefined)go(+d.go);else if(d.i!==undefined)go(view.p,+d.i);else if(d.step){const k=view.i+ +d.step;k>=D.parts[view.p].items.length?go(view.p+1):go(view.p,k)}
+  else if(b.id==="save"||b.id==="save2")save();else if(b.id==="addcat"){$("catbox").innerHTML=catForm(D.parts[view.p].task);$("catbox").querySelector("input").focus()}
+  else if(d.addcat)addCat(b);else if(d.del){const[t,k]=d.del.split(":");S.cats[t].splice(+k,1);keep();draw()}
+  else if(b.id==="skip"){const it=D.parts[view.p].items[view.i],a=S.answers[it.id]||{},n=new Date().toISOString();S.answers[it.id]=a.answer===D.skip?{first:a.first,last:n}:{answer:D.skip,kinds:[],first:a.first||n,last:n};keep();draw()}});
+document.addEventListener("input",e=>{const t=e.target;if(t.id==="load"){if(t.files[0])load(t.files[0])}else if(t.dataset.memo){S.memo[t.dataset.memo]=t.value;keep();leftMsg()}else if(t.name==="consent"){S.consent=t.value;keep();leftMsg()}else if(t.closest("#f")&&!t.closest(".box"))edit(e)});
+document.addEventListener("submit",e=>e.preventDefault());
+$("ttl").textContent="Class review, "+D.coder;$("foot").textContent=D.attribution+" Transcripts: "+D.license+". Source version "+D.commit.slice(0,12)+". Software chose the flagged passages. No AI-written suggestions are shown here.";draw();
+</script></body></html>

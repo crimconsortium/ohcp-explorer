@@ -1,0 +1,1426 @@
+{
+ "assignment": "review-1",
+ "source_commit": "72f5b65d83ad7080e012f2e3fc302d48a18c701b",
+ "seed": 1,
+ "random_pool": 2934,
+ "shared": [
+  "S022",
+  "S020",
+  "S006",
+  "S039",
+  "S033",
+  "S027",
+  "S018",
+  "S004",
+  "S037",
+  "S031",
+  "S005",
+  "S012",
+  "S013",
+  "S036",
+  "S017",
+  "S003",
+  "S014",
+  "S021",
+  "S025",
+  "P023",
+  "P025",
+  "P105",
+  "P029",
+  "P048",
+  "P080",
+  "P052",
+  "P043",
+  "P081",
+  "P046",
+  "P079",
+  "P005",
+  "P089",
+  "P111",
+  "P066",
+  "P012",
+  "P010",
+  "P095",
+  "P032",
+  "P022",
+  "P099",
+  "P077",
+  "P021",
+  "P033",
+  "P113",
+  "P098",
+  "P049",
+  "P092",
+  "P026",
+  "P015",
+  "P082",
+  "P057",
+  "P070",
+  "P030",
+  "P091",
+  "P054",
+  "P101",
+  "P108",
+  "P061",
+  "N038",
+  "N039",
+  "N040",
+  "N026"
+ ],
+ "blocks": [
+  [
+   "N011",
+   "N018",
+   "S038",
+   "P042",
+   "P028",
+   "P104"
+  ],
+  [
+   "N044",
+   "N009",
+   "S042",
+   "P072",
+   "P094",
+   "P086"
+  ],
+  [
+   "N025",
+   "N016",
+   "S009",
+   "P059",
+   "P040",
+   "P069"
+  ],
+  [
+   "N029",
+   "N020",
+   "S001",
+   "P088",
+   "P109",
+   "P004"
+  ],
+  [
+   "N007",
+   "N043",
+   "S028",
+   "P102",
+   "P020",
+   "P037"
+  ],
+  [
+   "N027",
+   "N021",
+   "S019",
+   "P093",
+   "P063",
+   "P058"
+  ],
+  [
+   "N048",
+   "N022",
+   "S044",
+   "P031",
+   "P024",
+   "P053"
+  ],
+  [
+   "N050",
+   "N028",
+   "S016",
+   "P062",
+   "P003",
+   "P084"
+  ],
+  [
+   "N045",
+   "N013",
+   "S040",
+   "P112",
+   "P107",
+   "P036"
+  ],
+  [
+   "N010",
+   "N017",
+   "S011",
+   "P011",
+   "P067",
+   "P085"
+  ],
+  [
+   "N019",
+   "N034",
+   "S030",
+   "P013",
+   "P087",
+   "P009"
+  ],
+  [
+   "N014",
+   "N023",
+   "S029",
+   "P096",
+   "P001",
+   "P039"
+  ],
+  [
+   "N035",
+   "N005",
+   "S023",
+   "P114",
+   "P076",
+   "P034"
+  ],
+  [
+   "N046",
+   "N015",
+   "S032",
+   "P103",
+   "P035",
+   "P056"
+  ],
+  [
+   "N008",
+   "N032",
+   "S007",
+   "P064",
+   "P075",
+   "P045"
+  ],
+  [
+   "N051",
+   "N049",
+   "S002",
+   "P083",
+   "P110",
+   "P090"
+  ],
+  [
+   "N004",
+   "N001",
+   "S026",
+   "P002",
+   "P014",
+   "P055"
+  ],
+  [
+   "N012",
+   "N031",
+   "S043",
+   "P073",
+   "P074",
+   "P041"
+  ],
+  [
+   "N036",
+   "N042",
+   "S034",
+   "P068",
+   "P078",
+   "P007"
+  ],
+  [
+   "N003",
+   "N024",
+   "S035",
+   "P017",
+   "P018",
+   "P051"
+  ],
+  [
+   "N041",
+   "N047",
+   "S010",
+   "P050",
+   "P038",
+   "P016"
+  ],
+  [
+   "N030",
+   "N002",
+   "S041",
+   "P008",
+   "P097",
+   "P100"
+  ],
+  [
+   "N033",
+   "N037",
+   "S008",
+   "P006",
+   "P071",
+   "P065"
+  ],
+  [
+   "N006",
+   "N052",
+   "S024",
+   "P060",
+   "P027",
+   "P019"
+  ],
+  [
+   "S015",
+   "P106",
+   "P047",
+   "P044"
+  ]
+ ],
+ "items": {
+  "N001": {
+   "task": "name",
+   "turn": "ohcp:finnaageesbensen:t0076",
+   "origin": "flagged",
+   "variant": "Bloomstein",
+   "canonical": "Blumstein"
+  },
+  "N002": {
+   "task": "name",
+   "turn": "ohcp:scottdecker:t0008",
+   "origin": "flagged",
+   "variant": "Ted Cherikos",
+   "canonical": "Ted Chiricos"
+  },
+  "N003": {
+   "task": "name",
+   "turn": "ohcp:francistcullen:t0006",
+   "origin": "flagged",
+   "variant": "John Kagan",
+   "canonical": "John Hagan"
+  },
+  "N004": {
+   "task": "name",
+   "turn": "ohcp:georgefelkins:t0001",
+   "origin": "flagged",
+   "variant": "Falkins",
+   "canonical": "Felkins"
+  },
+  "N005": {
+   "task": "name",
+   "turn": "ohcp:janetlauritsen:t0054",
+   "origin": "flagged",
+   "variant": "Al Biederman",
+   "canonical": "Al Bitterman"
+  },
+  "N006": {
+   "task": "name",
+   "turn": "ohcp:toddclear:t0053",
+   "origin": "flagged",
+   "variant": "David Weisbrod",
+   "canonical": "David Weisburd"
+  },
+  "N007": {
+   "task": "name",
+   "turn": "ohcp:rossmatsueda:t0122",
+   "origin": "flagged",
+   "variant": "Blunstein",
+   "canonical": "Blumstein"
+  },
+  "N008": {
+   "task": "name",
+   "turn": "ohcp:cronaldhuff:t0007",
+   "origin": "flagged",
+   "variant": "Joan Peterselia",
+   "canonical": "Joan Petersilia"
+  },
+  "N009": {
+   "task": "name",
+   "turn": "ohcp:robertbursik:t0022",
+   "origin": "flagged",
+   "variant": "Shwartz",
+   "canonical": "Schwartz"
+  },
+  "N010": {
+   "task": "name",
+   "turn": "ohcp:ralphtaylor:t0008",
+   "origin": "flagged",
+   "variant": "Lorraine Maserole",
+   "canonical": "Lorraine Mazerolle"
+  },
+  "N011": {
+   "task": "name",
+   "turn": "ohcp:philipjcook:t0072",
+   "origin": "flagged",
+   "variant": "John McDonald",
+   "canonical": "John MacDonald"
+  },
+  "N012": {
+   "task": "name",
+   "turn": "ohcp:austinturk:t0003",
+   "origin": "flagged",
+   "variant": "Marshall Plenard",
+   "canonical": "Marshall Clinard"
+  },
+  "N013": {
+   "task": "name",
+   "turn": "ohcp:robertbohm:t0028",
+   "origin": "flagged",
+   "variant": "Ted Chirikos",
+   "canonical": "Ted Chiricos"
+  },
+  "N014": {
+   "task": "name",
+   "turn": "ohcp:janetlauritsen:t0104",
+   "origin": "flagged",
+   "variant": "Colin Lofton",
+   "canonical": "Colin Loftin"
+  },
+  "N015": {
+   "task": "name",
+   "turn": "ohcp:cronaldhuff:t0031",
+   "origin": "flagged",
+   "variant": "John Monaghan",
+   "canonical": "John Monahan"
+  },
+  "N016": {
+   "task": "name",
+   "turn": "ohcp:danglaser:t0064",
+   "origin": "flagged",
+   "variant": "Sarnoff Mednik",
+   "canonical": "Sarnoff Mednick"
+  },
+  "N017": {
+   "task": "name",
+   "turn": "ohcp:adrianraine:t0020",
+   "origin": "flagged",
+   "variant": "Peter Vanables",
+   "canonical": "Peter Venables"
+  },
+  "N018": {
+   "task": "name",
+   "turn": "ohcp:marvinwolfgang:t0016",
+   "origin": "flagged",
+   "variant": "Jackson Tobey",
+   "canonical": "Jackson Toby"
+  },
+  "N019": {
+   "task": "name",
+   "turn": "ohcp:ralphtaylor:t0008",
+   "origin": "flagged",
+   "variant": "Maserole",
+   "canonical": "Mazerolle"
+  },
+  "N020": {
+   "task": "name",
+   "turn": "ohcp:gilbertgeis:t0121",
+   "origin": "flagged",
+   "variant": "David Weisberg",
+   "canonical": "David Weisburd"
+  },
+  "N021": {
+   "task": "name",
+   "turn": "ohcp:ronaldvclarke:t0342",
+   "origin": "flagged",
+   "variant": "Ferrington",
+   "canonical": "Farrington"
+  },
+  "N022": {
+   "task": "name",
+   "turn": "ohcp:danglaser:t0111",
+   "origin": "flagged",
+   "variant": "McDonald",
+   "canonical": "MacDonald"
+  },
+  "N023": {
+   "task": "name",
+   "turn": "ohcp:sallysimpson:t0042",
+   "origin": "flagged",
+   "variant": "Weisbord",
+   "canonical": "Weisburd"
+  },
+  "N024": {
+   "task": "name",
+   "turn": "ohcp:joanmccord:t0001",
+   "origin": "flagged",
+   "variant": "Joan McChord",
+   "canonical": "Joan McCord"
+  },
+  "N025": {
+   "task": "name",
+   "turn": "ohcp:davidfarrington:t0073",
+   "origin": "flagged",
+   "variant": "Blumstien",
+   "canonical": "Blumstein"
+  },
+  "N026": {
+   "task": "name",
+   "turn": "ohcp:dongottfredson:t0137",
+   "origin": "flagged",
+   "variant": "Godforson",
+   "canonical": "Gottfredson"
+  },
+  "N027": {
+   "task": "name",
+   "turn": "ohcp:robertcrutchfield:t0138",
+   "origin": "flagged",
+   "variant": "Julius Debrow",
+   "canonical": "Julius Debro"
+  },
+  "N028": {
+   "task": "name",
+   "turn": "ohcp:cherylmaxson:t0128",
+   "origin": "flagged",
+   "variant": "Rob Sanson",
+   "canonical": "Rob Samson"
+  },
+  "N029": {
+   "task": "name",
+   "turn": "ohcp:cronaldhuff:t0003",
+   "origin": "flagged",
+   "variant": "Donald Cressy",
+   "canonical": "Donald Cressey"
+  },
+  "N030": {
+   "task": "name",
+   "turn": "ohcp:rossmatsueda:t0122",
+   "origin": "flagged",
+   "variant": "Al Blunstein",
+   "canonical": "Al Blumstein"
+  },
+  "N031": {
+   "task": "name",
+   "turn": "ohcp:cronaldhuff:t0007",
+   "origin": "flagged",
+   "variant": "Peterselia",
+   "canonical": "Petersilia"
+  },
+  "N032": {
+   "task": "name",
+   "turn": "ohcp:gilbertgeis:t0008",
+   "origin": "flagged",
+   "variant": "Marshall Clenard",
+   "canonical": "Marshall Clinard"
+  },
+  "N033": {
+   "task": "name",
+   "turn": "ohcp:norvalmorris:t0002",
+   "origin": "flagged",
+   "variant": "Kreeger",
+   "canonical": "Kreager"
+  },
+  "N034": {
+   "task": "name",
+   "turn": "ohcp:sallysimpson:t0042",
+   "origin": "flagged",
+   "variant": "David Weisbord",
+   "canonical": "David Weisburd"
+  },
+  "N035": {
+   "task": "name",
+   "turn": "ohcp:georgefelkins:t0001",
+   "origin": "flagged",
+   "variant": "George Falkins",
+   "canonical": "George Felkins"
+  },
+  "N036": {
+   "task": "name",
+   "turn": "ohcp:marjoriezatz:t0060",
+   "origin": "flagged",
+   "variant": "John Hagen",
+   "canonical": "John Hagan"
+  },
+  "N037": {
+   "task": "name",
+   "turn": "ohcp:donaldblack:t0116",
+   "origin": "flagged",
+   "variant": "David Matzah",
+   "canonical": "David Matza"
+  },
+  "N038": {
+   "task": "name",
+   "turn": "ohcp:francoferracuti:t0001",
+   "origin": "flagged",
+   "variant": "American side of criminology",
+   "canonical": "American Society of Criminology"
+  },
+  "N039": {
+   "task": "name",
+   "turn": "ohcp:cherylmaxson:t0128",
+   "origin": "flagged",
+   "variant": "Godforson",
+   "canonical": "Gottfredson"
+  },
+  "N040": {
+   "task": "name",
+   "turn": "ohcp:dongottfredson:t0137",
+   "origin": "flagged",
+   "variant": "Godforson",
+   "canonical": "Gottfredson"
+  },
+  "N041": {
+   "task": "name",
+   "turn": "ohcp:finnaageesbensen:t0076",
+   "origin": "flagged",
+   "variant": "Al Bloomstein",
+   "canonical": "Al Blumstein"
+  },
+  "N042": {
+   "task": "name",
+   "turn": "ohcp:martinkillias:t0033",
+   "origin": "flagged",
+   "variant": "Martin Kilias",
+   "canonical": "Martin Killias"
+  },
+  "N043": {
+   "task": "name",
+   "turn": "ohcp:frankehagan:t0241",
+   "origin": "flagged",
+   "variant": "Peter Benikas",
+   "canonical": "Peter Benekos"
+  },
+  "N044": {
+   "task": "name",
+   "turn": "ohcp:davidfarrington:t0073",
+   "origin": "flagged",
+   "variant": "Al Blumstien",
+   "canonical": "Al Blumstein"
+  },
+  "N045": {
+   "task": "name",
+   "turn": "ohcp:danielnagin:t0009",
+   "origin": "flagged",
+   "variant": "Ray Patternoster",
+   "canonical": "Ray Paternoster"
+  },
+  "N046": {
+   "task": "name",
+   "turn": "ohcp:cherylmaxson:t0032",
+   "origin": "flagged",
+   "variant": "Dan Glazer",
+   "canonical": "Dan Glaser"
+  },
+  "N047": {
+   "task": "name",
+   "turn": "ohcp:dwayneosgood:t0086",
+   "origin": "flagged",
+   "variant": "Marcus Nelson",
+   "canonical": "Marcus Felson"
+  },
+  "N048": {
+   "task": "name",
+   "turn": "ohcp:charlesrtittle:t0020",
+   "origin": "flagged",
+   "variant": "Godfreyson",
+   "canonical": "Gottfredson"
+  },
+  "N049": {
+   "task": "name",
+   "turn": "ohcp:frankehagan:t0114",
+   "origin": "flagged",
+   "variant": "Finkenauer",
+   "canonical": "Finckenauer"
+  },
+  "N050": {
+   "task": "name",
+   "turn": "ohcp:rossmatsueda:t0024",
+   "origin": "flagged",
+   "variant": "Gary Jansen",
+   "canonical": "Gary Jensen"
+  },
+  "N051": {
+   "task": "name",
+   "turn": "ohcp:davidfarrington:t0052",
+   "origin": "flagged",
+   "variant": "Lee Robbins",
+   "canonical": "Lee Robins"
+  },
+  "N052": {
+   "task": "name",
+   "turn": "ohcp:danglaser:t0110",
+   "origin": "flagged",
+   "variant": "McDowell",
+   "canonical": "McDowall"
+  },
+  "P001": {
+   "task": "content",
+   "turn": "ohcp:lawrencewsherman:t0090",
+   "origin": "random"
+  },
+  "P002": {
+   "task": "content",
+   "turn": "ohcp:albertreiss:t0186",
+   "origin": "random"
+  },
+  "P003": {
+   "task": "content",
+   "turn": "ohcp:robertagnew:t0014",
+   "origin": "random"
+  },
+  "P004": {
+   "task": "content",
+   "turn": "ohcp:danmears:t0006",
+   "origin": "random"
+  },
+  "P005": {
+   "task": "content",
+   "turn": "ohcp:joanmccord:t0042",
+   "origin": "flagged"
+  },
+  "P006": {
+   "task": "content",
+   "turn": "ohcp:michaelgottfredson:t0024",
+   "origin": "random"
+  },
+  "P007": {
+   "task": "content",
+   "turn": "ohcp:denisegottfredson:t0020",
+   "origin": "random"
+  },
+  "P008": {
+   "task": "content",
+   "turn": "ohcp:jackpgibbs:t0084",
+   "origin": "random"
+  },
+  "P009": {
+   "task": "content",
+   "turn": "ohcp:tombarker:t0042",
+   "origin": "random"
+  },
+  "P010": {
+   "task": "content",
+   "turn": "ohcp:scottdecker:t0028",
+   "origin": "flagged"
+  },
+  "P011": {
+   "task": "content",
+   "turn": "ohcp:alidavmerlo:t0011",
+   "origin": "random"
+  },
+  "P012": {
+   "task": "content",
+   "turn": "ohcp:nicolehahnrafter:t0109",
+   "origin": "flagged"
+  },
+  "P013": {
+   "task": "content",
+   "turn": "ohcp:albertcohen:t0020",
+   "origin": "random"
+  },
+  "P014": {
+   "task": "content",
+   "turn": "ohcp:larryhoover:t0014",
+   "origin": "random"
+  },
+  "P015": {
+   "task": "content",
+   "turn": "ohcp:davidmcdowall:t0010",
+   "origin": "flagged"
+  },
+  "P016": {
+   "task": "content",
+   "turn": "ohcp:emarkwarr:t0062",
+   "origin": "random"
+  },
+  "P017": {
+   "task": "content",
+   "turn": "ohcp:janvandijk:t0018",
+   "origin": "random"
+  },
+  "P018": {
+   "task": "content",
+   "turn": "ohcp:williamchambliss:t0049",
+   "origin": "random"
+  },
+  "P019": {
+   "task": "content",
+   "turn": "ohcp:marvinwolfgang:t0026",
+   "origin": "random"
+  },
+  "P020": {
+   "task": "content",
+   "turn": "ohcp:alidavmerlo:t0087",
+   "origin": "random"
+  },
+  "P021": {
+   "task": "content",
+   "turn": "ohcp:joannebelknap:t0082",
+   "origin": "flagged"
+  },
+  "P022": {
+   "task": "content",
+   "turn": "ohcp:emarkwarr:t0032",
+   "origin": "flagged"
+  },
+  "P023": {
+   "task": "content",
+   "turn": "ohcp:charlesrtittle:t0146",
+   "origin": "flagged"
+  },
+  "P024": {
+   "task": "content",
+   "turn": "ohcp:marcusfelson:t0036",
+   "origin": "random"
+  },
+  "P025": {
+   "task": "content",
+   "turn": "ohcp:cronaldhuff:t0017",
+   "origin": "flagged"
+  },
+  "P026": {
+   "task": "content",
+   "turn": "ohcp:davidfgreenberg:t0078",
+   "origin": "flagged"
+  },
+  "P027": {
+   "task": "content",
+   "turn": "ohcp:anthonyplatt:t0110",
+   "origin": "random"
+  },
+  "P028": {
+   "task": "content",
+   "turn": "ohcp:richardbennett:t0170",
+   "origin": "random"
+  },
+  "P029": {
+   "task": "content",
+   "turn": "ohcp:juliusdebro:t0039",
+   "origin": "flagged"
+  },
+  "P030": {
+   "task": "content",
+   "turn": "ohcp:lawrencewsherman:t0108",
+   "origin": "flagged"
+  },
+  "P031": {
+   "task": "content",
+   "turn": "ohcp:tonytravisano:t0004",
+   "origin": "random"
+  },
+  "P032": {
+   "task": "content",
+   "turn": "ohcp:edwardlatessa:t0002",
+   "origin": "flagged"
+  },
+  "P033": {
+   "task": "content",
+   "turn": "ohcp:margaretazahn:t0006",
+   "origin": "flagged"
+  },
+  "P034": {
+   "task": "content",
+   "turn": "ohcp:malcolmwklein:t0114",
+   "origin": "random"
+  },
+  "P035": {
+   "task": "content",
+   "turn": "ohcp:philipjcook:t0036",
+   "origin": "random"
+  },
+  "P036": {
+   "task": "content",
+   "turn": "ohcp:alexrpiquero:t0017",
+   "origin": "random"
+  },
+  "P037": {
+   "task": "content",
+   "turn": "ohcp:johnlaub:t0074",
+   "origin": "random"
+  },
+  "P038": {
+   "task": "content",
+   "turn": "ohcp:stevenfmessner:t0136",
+   "origin": "random"
+  },
+  "P039": {
+   "task": "content",
+   "turn": "ohcp:alisonliebling:t0006",
+   "origin": "random"
+  },
+  "P040": {
+   "task": "content",
+   "turn": "ohcp:martin-schwartz:t0006",
+   "origin": "random"
+  },
+  "P041": {
+   "task": "content",
+   "turn": "ohcp:elenalarrauri:t0030",
+   "origin": "random"
+  },
+  "P042": {
+   "task": "content",
+   "turn": "ohcp:donaldblack:t0030",
+   "origin": "random"
+  },
+  "P043": {
+   "task": "content",
+   "turn": "ohcp:austinturk:t0043",
+   "origin": "flagged"
+  },
+  "P044": {
+   "task": "content",
+   "turn": "ohcp:karenheimer:t0004",
+   "origin": "random"
+  },
+  "P045": {
+   "task": "content",
+   "turn": "ohcp:terriemoffitt:t0078",
+   "origin": "random"
+  },
+  "P046": {
+   "task": "content",
+   "turn": "ohcp:dwayneosgood:t0024",
+   "origin": "flagged"
+  },
+  "P047": {
+   "task": "content",
+   "turn": "ohcp:jonathansimon:t0155",
+   "origin": "random"
+  },
+  "P048": {
+   "task": "content",
+   "turn": "ohcp:nealshover:t0042",
+   "origin": "flagged"
+  },
+  "P049": {
+   "task": "content",
+   "turn": "ohcp:anthonyplatt:t0096",
+   "origin": "flagged"
+  },
+  "P050": {
+   "task": "content",
+   "turn": "ohcp:michaellbenson:t0089",
+   "origin": "random"
+  },
+  "P051": {
+   "task": "content",
+   "turn": "ohcp:michaelgottfredson:t0070",
+   "origin": "random"
+  },
+  "P052": {
+   "task": "content",
+   "turn": "ohcp:anthonyplatt:t0104",
+   "origin": "flagged"
+  },
+  "P053": {
+   "task": "content",
+   "turn": "ohcp:gilbertgeis:t0351",
+   "origin": "random"
+  },
+  "P054": {
+   "task": "content",
+   "turn": "ohcp:marystohr:t0020",
+   "origin": "flagged"
+  },
+  "P055": {
+   "task": "content",
+   "turn": "ohcp:philipjcook:t0103",
+   "origin": "random"
+  },
+  "P056": {
+   "task": "content",
+   "turn": "ohcp:gennarofvito:t0006",
+   "origin": "random"
+  },
+  "P057": {
+   "task": "content",
+   "turn": "ohcp:joannebelknap:t0046",
+   "origin": "flagged"
+  },
+  "P058": {
+   "task": "content",
+   "turn": "ohcp:adrianraine:t0060",
+   "origin": "random"
+  },
+  "P059": {
+   "task": "content",
+   "turn": "ohcp:marcusfelson:t0109",
+   "origin": "random"
+  },
+  "P060": {
+   "task": "content",
+   "turn": "ohcp:richardrosenfeld:t0060",
+   "origin": "random"
+  },
+  "P061": {
+   "task": "content",
+   "turn": "ohcp:richardbennett:t0142",
+   "origin": "flagged"
+  },
+  "P062": {
+   "task": "content",
+   "turn": "ohcp:garylafree:t0014",
+   "origin": "random"
+  },
+  "P063": {
+   "task": "content",
+   "turn": "ohcp:robertkmerton:t0012",
+   "origin": "random"
+  },
+  "P064": {
+   "task": "content",
+   "turn": "ohcp:jefferytwalker:t0066",
+   "origin": "random"
+  },
+  "P065": {
+   "task": "content",
+   "turn": "ohcp:jonathansimon:t0042",
+   "origin": "random"
+  },
+  "P066": {
+   "task": "content",
+   "turn": "ohcp:marystohr:t0040",
+   "origin": "flagged"
+  },
+  "P067": {
+   "task": "content",
+   "turn": "ohcp:shaunlgabbidon:t0026",
+   "origin": "random"
+  },
+  "P068": {
+   "task": "content",
+   "turn": "ohcp:ronaldvclarke:t0278",
+   "origin": "random"
+  },
+  "P069": {
+   "task": "content",
+   "turn": "ohcp:shawnbushway:t0035",
+   "origin": "random"
+  },
+  "P070": {
+   "task": "content",
+   "turn": "ohcp:joannebelknap:t0142",
+   "origin": "flagged"
+  },
+  "P071": {
+   "task": "content",
+   "turn": "ohcp:michaellbenson:t0058",
+   "origin": "random"
+  },
+  "P072": {
+   "task": "content",
+   "turn": "ohcp:gilbertgeis:t0085",
+   "origin": "random"
+  },
+  "P073": {
+   "task": "content",
+   "turn": "ohcp:sallysimpson:t0060",
+   "origin": "random"
+  },
+  "P074": {
+   "task": "content",
+   "turn": "ohcp:davidfarrington:t0014",
+   "origin": "random"
+  },
+  "P075": {
+   "task": "content",
+   "turn": "ohcp:garylafree:t0052",
+   "origin": "random"
+  },
+  "P076": {
+   "task": "content",
+   "turn": "ohcp:garycordner:t0004",
+   "origin": "random"
+  },
+  "P077": {
+   "task": "content",
+   "turn": "ohcp:jmitchellmiller:t0054",
+   "origin": "flagged"
+  },
+  "P078": {
+   "task": "content",
+   "turn": "ohcp:howardbecker:t0272",
+   "origin": "random"
+  },
+  "P079": {
+   "task": "content",
+   "turn": "ohcp:dwayneosgood:t0190",
+   "origin": "flagged"
+  },
+  "P080": {
+   "task": "content",
+   "turn": "ohcp:richardfelson:t0034",
+   "origin": "flagged"
+  },
+  "P081": {
+   "task": "content",
+   "turn": "ohcp:donalmacnamara:t0104",
+   "origin": "flagged"
+  },
+  "P082": {
+   "task": "content",
+   "turn": "ohcp:gerhardowmueller:t0044",
+   "origin": "flagged"
+  },
+  "P083": {
+   "task": "content",
+   "turn": "ohcp:fredaadler:t0022",
+   "origin": "random"
+  },
+  "P084": {
+   "task": "content",
+   "turn": "ohcp:davidfarrington:t0040",
+   "origin": "random"
+  },
+  "P085": {
+   "task": "content",
+   "turn": "ohcp:peterbenekos:t0058",
+   "origin": "random"
+  },
+  "P086": {
+   "task": "content",
+   "turn": "ohcp:merrymorash:t0014",
+   "origin": "random"
+  },
+  "P087": {
+   "task": "content",
+   "turn": "ohcp:johnhagan:t0056",
+   "origin": "random"
+  },
+  "P088": {
+   "task": "content",
+   "turn": "ohcp:johnhagan:t0030",
+   "origin": "random"
+  },
+  "P089": {
+   "task": "content",
+   "turn": "ohcp:marjoriezatz:t0056",
+   "origin": "flagged"
+  },
+  "P090": {
+   "task": "content",
+   "turn": "ohcp:howardbecker:t0146",
+   "origin": "random"
+  },
+  "P091": {
+   "task": "content",
+   "turn": "ohcp:margaretazahn:t0002",
+   "origin": "flagged"
+  },
+  "P092": {
+   "task": "content",
+   "turn": "ohcp:christopheruggen:t0025",
+   "origin": "flagged"
+  },
+  "P093": {
+   "task": "content",
+   "turn": "ohcp:malcolmwklein:t0020",
+   "origin": "random"
+  },
+  "P094": {
+   "task": "content",
+   "turn": "ohcp:delbertelliott:t0036",
+   "origin": "random"
+  },
+  "P095": {
+   "task": "content",
+   "turn": "ohcp:williamchambliss:t0063",
+   "origin": "flagged"
+  },
+  "P096": {
+   "task": "content",
+   "turn": "ohcp:frankscarpitti:t0034",
+   "origin": "random"
+  },
+  "P097": {
+   "task": "content",
+   "turn": "ohcp:henrypontell:t0118",
+   "origin": "random"
+  },
+  "P098": {
+   "task": "content",
+   "turn": "ohcp:scottdecker:t0076",
+   "origin": "flagged"
+  },
+  "P099": {
+   "task": "content",
+   "turn": "ohcp:jameslynch:t0114",
+   "origin": "flagged"
+  },
+  "P100": {
+   "task": "content",
+   "turn": "ohcp:richardrosenfeld:t0030",
+   "origin": "random"
+  },
+  "P101": {
+   "task": "content",
+   "turn": "ohcp:marystohr:t0032",
+   "origin": "flagged"
+  },
+  "P102": {
+   "task": "content",
+   "turn": "ohcp:marystohr:t0064",
+   "origin": "random"
+  },
+  "P103": {
+   "task": "content",
+   "turn": "ohcp:merrymorash:t0016",
+   "origin": "random"
+  },
+  "P104": {
+   "task": "content",
+   "turn": "ohcp:charleswellford:t0108",
+   "origin": "random"
+  },
+  "P105": {
+   "task": "content",
+   "turn": "ohcp:jefferytwalker:t0075",
+   "origin": "flagged"
+  },
+  "P106": {
+   "task": "content",
+   "turn": "ohcp:georgefelkins:t0102",
+   "origin": "random"
+  },
+  "P107": {
+   "task": "content",
+   "turn": "ohcp:anthonyplatt:t0024",
+   "origin": "random"
+  },
+  "P108": {
+   "task": "content",
+   "turn": "ohcp:norvalmorris:t0045",
+   "origin": "flagged"
+  },
+  "P109": {
+   "task": "content",
+   "turn": "ohcp:frankehagan:t0222",
+   "origin": "random"
+  },
+  "P110": {
+   "task": "content",
+   "turn": "ohcp:margaretshaw:t0006",
+   "origin": "random"
+  },
+  "P111": {
+   "task": "content",
+   "turn": "ohcp:marystohr:t0030",
+   "origin": "flagged"
+  },
+  "P112": {
+   "task": "content",
+   "turn": "ohcp:jameslynch:t0010",
+   "origin": "random"
+  },
+  "P113": {
+   "task": "content",
+   "turn": "ohcp:marystohr:t0048",
+   "origin": "flagged"
+  },
+  "P114": {
+   "task": "content",
+   "turn": "ohcp:nicolehahnrafter:t0137",
+   "origin": "random"
+  },
+  "S001": {
+   "task": "speaker",
+   "turn": "ohcp:davidfarrington:t0060",
+   "origin": "repeated"
+  },
+  "S002": {
+   "task": "speaker",
+   "turn": "ohcp:denisegottfredson:t0005",
+   "origin": "repeated"
+  },
+  "S003": {
+   "task": "speaker",
+   "turn": "ohcp:dorothybracey:t0024",
+   "origin": "flagged"
+  },
+  "S004": {
+   "task": "speaker",
+   "turn": "ohcp:crayjeffery:t0027",
+   "origin": "flagged"
+  },
+  "S005": {
+   "task": "speaker",
+   "turn": "ohcp:michaellbenson:t0126",
+   "origin": "flagged"
+  },
+  "S006": {
+   "task": "speaker",
+   "turn": "ohcp:lawrencewsherman:t0104",
+   "origin": "flagged"
+  },
+  "S007": {
+   "task": "speaker",
+   "turn": "ohcp:tombarker:t0196",
+   "origin": "repeated"
+  },
+  "S008": {
+   "task": "speaker",
+   "turn": "ohcp:denisegottfredson:t0023",
+   "origin": "repeated"
+  },
+  "S009": {
+   "task": "speaker",
+   "turn": "ohcp:gilbertgeis:t0045",
+   "origin": "repeated"
+  },
+  "S010": {
+   "task": "speaker",
+   "turn": "ohcp:alexrpiquero:t0003",
+   "origin": "repeated"
+  },
+  "S011": {
+   "task": "speaker",
+   "turn": "ohcp:vincentwebb:t0091",
+   "origin": "repeated"
+  },
+  "S012": {
+   "task": "speaker",
+   "turn": "ohcp:nicolehahnrafter:t0114",
+   "origin": "flagged"
+  },
+  "S013": {
+   "task": "speaker",
+   "turn": "ohcp:christopheruggen:t0009",
+   "origin": "flagged"
+  },
+  "S014": {
+   "task": "speaker",
+   "turn": "ohcp:johnconley:t0098",
+   "origin": "flagged"
+  },
+  "S015": {
+   "task": "speaker",
+   "turn": "ohcp:rolfloeber:t0066",
+   "origin": "repeated"
+  },
+  "S016": {
+   "task": "speaker",
+   "turn": "ohcp:rolfloeber:t0107",
+   "origin": "repeated"
+  },
+  "S017": {
+   "task": "speaker",
+   "turn": "ohcp:alidavmerlo:t0006",
+   "origin": "flagged"
+  },
+  "S018": {
+   "task": "speaker",
+   "turn": "ohcp:rossmatsueda:t0082",
+   "origin": "flagged"
+  },
+  "S019": {
+   "task": "speaker",
+   "turn": "ohcp:howardbecker:t0020",
+   "origin": "repeated"
+  },
+  "S020": {
+   "task": "speaker",
+   "turn": "ohcp:joannebelknap:t0020",
+   "origin": "flagged"
+  },
+  "S021": {
+   "task": "speaker",
+   "turn": "ohcp:marvinwolfgang:t0063",
+   "origin": "flagged"
+  },
+  "S022": {
+   "task": "speaker",
+   "turn": "ohcp:gennarofvito:t0049",
+   "origin": "flagged"
+  },
+  "S023": {
+   "task": "speaker",
+   "turn": "ohcp:gennarofvito:t0035",
+   "origin": "repeated"
+  },
+  "S024": {
+   "task": "speaker",
+   "turn": "ohcp:rolfloeber:t0068",
+   "origin": "repeated"
+  },
+  "S025": {
+   "task": "speaker",
+   "turn": "ohcp:toddclear:t0069",
+   "origin": "flagged"
+  },
+  "S026": {
+   "task": "speaker",
+   "turn": "ohcp:nicolehahnrafter:t0096",
+   "origin": "repeated"
+  },
+  "S027": {
+   "task": "speaker",
+   "turn": "ohcp:rossmatsueda:t0081",
+   "origin": "flagged"
+  },
+  "S028": {
+   "task": "speaker",
+   "turn": "ohcp:rolfloeber:t0063",
+   "origin": "repeated"
+  },
+  "S029": {
+   "task": "speaker",
+   "turn": "ohcp:gilbertgeis:t0054",
+   "origin": "repeated"
+  },
+  "S030": {
+   "task": "speaker",
+   "turn": "ohcp:candacekruttschnitt:t0032",
+   "origin": "repeated"
+  },
+  "S031": {
+   "task": "speaker",
+   "turn": "ohcp:georgefelkins:t0061",
+   "origin": "flagged"
+  },
+  "S032": {
+   "task": "speaker",
+   "turn": "ohcp:frankehagan:t0048",
+   "origin": "repeated"
+  },
+  "S033": {
+   "task": "speaker",
+   "turn": "ohcp:michaellbenson:t0076",
+   "origin": "flagged"
+  },
+  "S034": {
+   "task": "speaker",
+   "turn": "ohcp:howardbecker:t0224",
+   "origin": "repeated"
+  },
+  "S035": {
+   "task": "speaker",
+   "turn": "ohcp:marshallclinard:t0042",
+   "origin": "repeated"
+  },
+  "S036": {
+   "task": "speaker",
+   "turn": "ohcp:alfredblumstein:t0020",
+   "origin": "flagged"
+  },
+  "S037": {
+   "task": "speaker",
+   "turn": "ohcp:georgefelkins:t0013",
+   "origin": "flagged"
+  },
+  "S038": {
+   "task": "speaker",
+   "turn": "ohcp:crayjeffery:t0133",
+   "origin": "repeated"
+  },
+  "S039": {
+   "task": "speaker",
+   "turn": "ohcp:marvinwolfgang:t0062",
+   "origin": "flagged"
+  },
+  "S040": {
+   "task": "speaker",
+   "turn": "ohcp:cronaldhuff:t0005",
+   "origin": "repeated"
+  },
+  "S041": {
+   "task": "speaker",
+   "turn": "ohcp:juliusdebro:t0118",
+   "origin": "repeated"
+  },
+  "S042": {
+   "task": "speaker",
+   "turn": "ohcp:travishirschi:t0039",
+   "origin": "repeated"
+  },
+  "S043": {
+   "task": "speaker",
+   "turn": "ohcp:ralphtaylor:t0068",
+   "origin": "repeated"
+  },
+  "S044": {
+   "task": "speaker",
+   "turn": "ohcp:charlesrtittle:t0041",
+   "origin": "repeated"
+  }
+ }
+}

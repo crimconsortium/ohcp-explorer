@@ -14,6 +14,10 @@ CREATE TABLE segment (interview_id TEXT, seq INTEGER, kind TEXT, start INTEGER, 
 CREATE TABLE flag (id TEXT PRIMARY KEY, turn_id TEXT REFERENCES turn(id), type TEXT, priority INTEGER, detail TEXT, evidence TEXT, rule TEXT, decision TEXT, decided_by TEXT, decided_at TEXT);
 CREATE INDEX flag_turn ON flag(turn_id);
 CREATE INDEX turn_interview ON turn(interview_id, ord);
+-- Answers the lead approved after a class review. The printed label and text stay as they are.
+CREATE TABLE review_decision (turn_id TEXT REFERENCES turn(id), task TEXT, decision TEXT, role TEXT, assignment TEXT, approved_by TEXT, approved_on TEXT, PRIMARY KEY (turn_id, task));
+CREATE VIEW turn_speaker AS SELECT t.id AS turn_id, s.original_label AS printed_label, coalesce(d.decision, p.name) AS person, coalesce(d.role, s.role) AS role, d.turn_id IS NOT NULL AS reviewed
+  FROM turn t JOIN speaker s ON s.id=t.speaker_id LEFT JOIN person p ON p.id=s.person_id LEFT JOIN review_decision d ON d.turn_id=t.id AND d.task='speaker';
 -- Filled in later phases. Declared now so IDs and history rules are fixed from the start.
 CREATE TABLE run (id TEXT PRIMARY KEY, kind TEXT, model TEXT, model_digest TEXT, prompt_version TEXT, settings TEXT, source_commit TEXT, started_at TEXT, finished_at TEXT, eligible_units INTEGER);
 CREATE TABLE codebook (id TEXT, version INTEGER, title TEXT, frozen_at TEXT, PRIMARY KEY (id, version));

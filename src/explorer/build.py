@@ -30,6 +30,7 @@ def section(turn_words: int, text: str, role: str, order: int, total: int, cfg: 
 
 
 def build(col: Collection) -> sqlite3.Connection:
+    from .classwork import apply_decisions
     from .qa import run_checks
     verify(col)
     col.data.mkdir(parents=True, exist_ok=True)
@@ -106,6 +107,7 @@ def build(col: Collection) -> sqlite3.Connection:
         db.execute("INSERT INTO source_file VALUES (?,?,?,?,?,?,?)",
                    (c["source"][key], sha256(path.read_bytes()), "metadata", "excluded", "Used to cross-check counts.", None, None))
     run_checks(db, col)
+    apply_decisions(db, col)
     db.commit()
     return db
 

@@ -11,3 +11,7 @@
 | 7 | Basic mode uses keyword search only | Meaning-based search needs a downloaded model | Awaiting Scott |
 | 8 | One extra quote rule: ignore formatting marks such as italics | Marks are not words | Awaiting Scott |
 | 9 | If time runs short, drop REFI-QDA export and reranking first | Least effect on the core | Awaiting Scott |
+| 10 | Manual checking is class work wherever possible: packets for students, results for Scott to approve | Scott, 2026-12-27: the project is partly a class project, so students learn and contribute | Made |
+| 11 | The Phase 1 review moves to students and no longer holds up Phase 2. The release filter stays unapproved, so nothing public can be built | Same | Made |
+| 12 | Students do not see the software's or the assistant's suggestion | Otherwise agreement would partly measure copying | Made |
+| 13 | Agreed means at least two answers and at least two thirds alike | A simple rule students can check | Proposed |

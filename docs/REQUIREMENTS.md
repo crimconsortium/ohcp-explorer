@@ -19,3 +19,4 @@ Condensed from the Master Build Prompt, version 3. If the two differ, the prompt
 | 13 | Coders appear as C01, C02. The name key stays on the lead's computer. | `.gitignore`, Phase 4 tests | Ignore rule in place |
 | 14 | The core never names a collection. | `test_core_never_mentions_this_collection` | Working |
 | 15 | The source is never modified. | File fingerprints in `source.lock.json` | Working |
+| 16 | Manual checking is designed as student work, with submitted evidence, and approved answers and categories improve the tool. | `test_classwork.py` | Working for the Phase 1 review |

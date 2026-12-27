@@ -3,7 +3,7 @@
 | Phase | Delivers | Status |
 |---|---|---|
 | 0 | Reuse check | Done |
-| 1 | Audit, database, quality report | Built. **Hold: Scott reviews** |
+| 1 | Audit, database, quality report | Built. Review moved to students, see CLASS_GUIDE.md |
 | 2 | Search, filters, quote checker, 40-question test set | Next |
 | 3 | Local app, asking questions, simple Windows launcher | Planned |
 | 4 | Coding alone and as a class. **Hold before starting** | Planned |
@@ -14,3 +14,5 @@
 **If time or credits run short:** Phases 1 to 3 with a basic launcher, then solo coding, class coding, then 5, 6 and 7.
 
 **Later:** latent coding, other collections, meaning-based search if tests show it helps.
+
+**Class work built into later phases:** students check the search test questions (Phase 2), judge answers against passages (Phases 3 and 5) and code passages (Phase 4). Each uses the same kind of packet. Work that needs answers before students are available is marked provisional until they check it.

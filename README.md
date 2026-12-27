@@ -51,3 +51,7 @@ It starts with the [Oral History of Criminology Project](https://www.criminology
 Code: [MIT](LICENSE). Transcripts and material derived from them: [CC BY-NC-SA 4.0](DATA_LICENSE.md).
 
 This software was built with AI assistance under human direction.
+
+## Using it with a class
+
+Students check passages in a browser, add their own categories and return one file. They need no accounts or installation. `explorer class make` writes the packets. See [the instructor guide](docs/CLASS_GUIDE.md).

@@ -1,15 +1,18 @@
 # Handoff
 
-**Where things stand.** Phases 0 and 1 are built. Work is stopped at the Phase 1 hold.
+**Where things stand.** Phases 0 and 1 are built. The Phase 1 review is now a class assignment (`review-1`). It does not hold up Phase 2.
+
+**Standing rule:** design manual checking as work for graduate students. Make a packet, collect evidence of the work, and feed approved answers and student categories back into the tool. Scott approves; he does not do the checking.
 
 **Waiting on Scott**
-1. Decisions on `reports/QA_REPORT.md`, parts 1 to 4, and the proposed release filter.
-2. The credit balance.
-3. Before Phase 3: connect the computer with the RTX card.
+1. The credit balance.
+2. Before Phase 3: connect the computer with the RTX card.
+
+**Waiting on students:** returned files for `review-1`. See `CLASS_GUIDE.md`.
 
 **When decisions arrive**
-1. Record label decisions in `collections/ohcp/`, dated and with his approval. Keep the printed label.
-2. Add approved aliases to `name_aliases.csv`.
+1. Speaker, release and name answers go through `explorer class adopt`, which records them with his name and date.
+2. The printed label and text never change.
 3. Update `release_filter.toml`; set `status` to approved only when he says so.
 4. Run `explorer build`, `explorer report` and `pytest`, then start Phase 2.
 

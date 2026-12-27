@@ -3,7 +3,9 @@
 Source: [crimconsortium/criminologystories](https://github.com/crimconsortium/criminologystories/tree/72f5b65d83ad7080e012f2e3fc302d48a18c701b) at commit `72f5b65d83ad7080e012f2e3fc302d48a18c701b`.
 Written by `explorer report`. Nothing in the source was changed. A flag is a question, not a finding.
 
-**How to review (about 30 minutes):** read parts 1 to 4. Turn links open the exact line in the source. Turns are numbered in order, so `t0062` is the 62nd turn on that page.
+**A class can do this review.** See `docs/CLASS_GUIDE.md`. Do not show this report to students first: it contains suggested answers.
+
+**To review it yourself (about 30 minutes):** read parts 1 to 4. Turn links open the exact line in the source. Turns are numbered in order, so `t0062` is the 62nd turn on that page.
 Reply "accept your suggestions", then list any exceptions by turn. Parts 5 to 7 are reference.
 
 "My reading" is the AI assistant's opinion from the text alone. It has not listened to any recording.
