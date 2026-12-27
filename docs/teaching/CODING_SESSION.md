@@ -29,3 +29,11 @@ The assignment is `coding-1`. Packets: `data/ohcp/class/coding-1/OHCP_coding-1_s
 ## Assessing the work
 
 The class report shows, per student, how many answers they gave, how long their reasons were, which categories they added, and how often they matched the class's top answer. Matching is not a grade: a student who disagrees may be right. Reasons that point to the speaker's words, and useful proposals for the codebook, are better evidence of learning.
+
+## Showing the counts in class (10 minutes, optional)
+
+Open the app (`explorer app`) and choose **Systematic analysis**. The table gives each code's count with what it is out of; choosing a number lists the passages behind it.
+
+1. Show the pilot's figure for career advice (45% of passages) next to the class's view of the same passages. Ask: what would a paper say if it reported the AI's figure unchecked?
+2. Open the "present" passages for one code and read three aloud. Students decide on the spot whether each is right.
+3. Point out the label "not yet validated". Ask what evidence would justify removing it.
