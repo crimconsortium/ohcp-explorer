@@ -3,6 +3,7 @@
 ## 1.0.0rc1 (release candidate, 2026-12-27)
 - Every passage is now published; 176 carry a note where the speaker's name or a word may be wrong. `review-1` no longer asks what the site should show.
 - Public site restyled in the CrimConsortium colours and fonts, with a light/dark switch and links to the CrimConsortium dashboards and tools.
+- Public site: text runs to the page's right margin, darker gray text in light mode, a new headline, and a site icon (a speech bubble with quotation marks).
 - Phase 7: launcher for Ubuntu and macOS, offline test, user guide, student setup sheet, release checklist.
 
 ## 0.1.0

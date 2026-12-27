@@ -72,6 +72,9 @@ def test_held_back_passages_reach_no_page_and_no_search_record(lab):
         assert "data-theme-toggle" in text and "theme.js" in text and "fonts.g" not in text
     assert (c.data / "site" / "fonts" / "Inter-normal.woff2").exists()
     assert "faculty.crimconsortium.com" in home
+    for name in ("icon.svg", "favicon.ico", "apple-touch-icon.png"):
+        assert (c.data / "site" / name).exists() and f'href="{name}"' in home
+        assert f'href="../../{name}"' in pages
     assert "sitemap.xml" in (c.data / "site" / "robots.txt").read_text(encoding="utf-8")
     assert json.loads((c.data / "site" / "release.json").read_text(encoding="utf-8"))["release_filter"]["status"] == "approved"
 

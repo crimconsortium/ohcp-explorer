@@ -86,6 +86,7 @@ def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str =
 <title>{full}</title><meta name="description" content="{esc(desc or s['description_text'])}">
 <meta property="og:title" content="{full}"><meta property="og:description" content="{esc(desc or s['description_text'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}">
 <meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{up}icon.svg" type="image/svg+xml"><link rel="icon" href="{up}favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}site.css"><script src="{up}theme.js"></script>{head_search}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"><a class="name" href="{up}">{esc(s['title'])} <span class="beta">Beta</span></a><nav aria-label="Main">{links}</nav>{TOGGLE}</div></header>
@@ -175,6 +176,8 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
     shutil.copy(CSS, out / "site.css")
     shutil.copy(CSS.with_name("site-search.js"), out / "search.js")
     shutil.copy(CSS.with_name("site-theme.js"), out / "theme.js")
+    for name in ("icon.svg", "favicon.ico", "apple-touch-icon.png"):
+        shutil.copy(CSS.with_name(name), out / name)
     shutil.copytree(CSS.with_name("fonts"), out / "fonts", dirs_exist_ok=True)
     (out / "CNAME").write_text(s["domain"] + "\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
