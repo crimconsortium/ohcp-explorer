@@ -71,6 +71,7 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--interview", action="append", default=[], help="page name, as in the web address; repeat for more")
     g.add_argument("--all", action="store_true", help="every interview")
     g.add_argument("--resume", metavar="RUN", help="carry on a run that stopped")
+    g.add_argument("--same-turns", metavar="RUN", help="code exactly the turns of an earlier run, for example with another model")
     x.add_argument("--seed", type=int, default=2027)
     x.add_argument("--limit", type=int, help="code at most this many turns now")
     c.add_parser("runs", help="list runs")
@@ -82,6 +83,13 @@ def main(argv: list[str] | None = None) -> int:
     x.add_argument("--students", type=int, default=25)
     x.add_argument("--per-block", type=int, default=4, help="passages each student shares with one neighbor")
     x.add_argument("--shared", type=int, default=4, help="passages every student codes")
+    v = sub.add_parser("review", help="evaluation by a different model").add_subparsers(dest="step", required=True)
+    x = v.add_parser("claims", help="a second model reviews every saved Ask claim")
+    x.add_argument("--model", default="phi4:14b")
+    x.add_argument("--answered-by", default="qwen3:14b")
+    x = v.add_parser("report", help="write reports/EVALUATION.md")
+    x.add_argument("--model", default="phi4:14b")
+    x.add_argument("--runs", nargs=2, metavar=("RUN_A", "RUN_B"), help="two coding runs on the same turns")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -168,7 +176,14 @@ def main(argv: list[str] | None = None) -> int:
                     raise SystemExit("Name the codebook with --codebook, or carry on a run with --resume.")
                 cb = K.Codebook(col, a.codebook)
                 cb.check_frozen()
-                if a.all:
+                if a.same_turns:
+                    old = K.store(col).execute("SELECT scope, eligible FROM run WHERE id=?", (a.same_turns,)).fetchone()
+                    if not old:
+                        raise SystemExit(f"There is no run called '{a.same_turns}'.")
+                    scope = json.loads(old[0]) | {"same_turns_as": a.same_turns}
+                    scope["description"] = scope.get("description", "") + f" (same turns as {a.same_turns})"
+                    turns = json.loads(old[1])
+                elif a.all:
                     scope, slugs = {"description": "every interview"}, None
                 elif a.interview:
                     scope, slugs = {"description": "chosen interviews: " + ", ".join(a.interview), "interviews": a.interview}, a.interview
@@ -176,7 +191,8 @@ def main(argv: list[str] | None = None) -> int:
                     n = a.interviews or 5
                     slugs = K.pick_interviews(db, cb, n, a.seed)
                     scope = {"description": f"{len(slugs)} interviews chosen at random (seed {a.seed}): " + ", ".join(slugs), "interviews": slugs, "seed": a.seed}
-                turns = K.eligible(db, cb, slugs)
+                if not a.same_turns:
+                    turns = K.eligible(db, cb, slugs)
                 try:
                     rid = K.start_run(db, col, cb, m, scope, turns)
                 except ModelError as err:
@@ -191,6 +207,18 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Written to {K.write_results(db, col, a.run)}")
         else:
             print(f"Packets written to {K.make_packets(db, col, a.name, a.run, a.students, per_block=a.per_block, shared=a.shared, blocks=a.students)}")
+    elif a.cmd == "review":
+        from . import review as V
+        from .models import LocalModel
+        if a.step == "claims":
+            r = V.review_claims(col, LocalModel(a.model), a.answered_by)
+            s = V.claims_summary(r["claims"])
+            print(f"{s['claims']} claims reviewed: {dict(s['verdicts'])}. Saved in {r['path']}")
+        else:
+            p = col.data / "reviews" / f"claims_{a.model.replace(':', '-')}.jsonl"
+            rows = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()] if p.exists() else []
+            (col.reports / "EVALUATION.md").write_text(V.write_report(B.connect(col), col, rows, tuple(a.runs) if a.runs else None), encoding="utf-8", newline="\n")
+            print(f"Written to {col.reports / 'EVALUATION.md'}")
     else:
         r = B.get_turn(B.connect(col), col, a.id)
         print(f"{r['id']}  {r['original_label']} ({r['role']})  {r['source_path']}\n\n{r['text']}")

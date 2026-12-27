@@ -8,5 +8,6 @@ Standing rule (Scott, 2026-12-27): every build step that students can learn from
 | Phase 2: search | `review-2`: does this passage answer the question? | Instructions inside the packet | [Class guide](../CLASS_GUIDE.md), "The search assignment" | Ready; not yet given |
 | Phase 3: Ask | `review-3`: do the words support the AI's claim? | [AI answers handout](AI_ANSWERS_HANDOUT.md), instructions inside the packet | [Session plan](AI_ANSWERS_SESSION.md), [Class guide](../CLASS_GUIDE.md), "The AI answers assignment" | Ready; not yet given |
 | Phase 4: coding | `coding-1`: is the code there? | [Coding handout](CODING_HANDOUT.md), instructions inside the packet | [Coding session plan](CODING_SESSION.md), [Class guide](../CLASS_GUIDE.md), "The coding assignment" | Ready; not yet given |
+| Phase 5: evaluation | Built into `review-3` and `coding-1`: compare the class, Ask's checks and a second AI | Nothing extra; students judge first | Sections "When an AI checks an AI" and "Two AIs, one class" in the two session plans | Ready |
 
 Every packet works offline in a browser, needs no account, and identifies the student only by a code such as C01.

@@ -27,3 +27,6 @@
 - **Coding runs start from the command line.** The app shows results and the passages behind each count, but cannot start a run.
 - **The AI points to too many sentences.** For a "present" code it often picks several sentences around the one that matters, so the evidence shown is longer than it needs to be.
 - **No REFI-QDA export yet.** CSV and JSONL only. It is the first thing to cut (decision 9).
+- **Ask's checks miss many weak claims, and the second model is no fix.** phi4:14b found 25 weak claims no check had flagged; about 9 are real problems, and about 11 are phi4's own mistakes (EVALUATION.md). Students' `review-3` judgments will settle which.
+- **The checks do not see the speaker's name or the question.** A claim that names the speaker from context can look "not there" to a checker; an answer beside the point of the question is never caught.
+- **Two models can share a mistake.** qwen3 and phi4 agree well on mentors and career advice, yet the spot check found both codes over-applied.

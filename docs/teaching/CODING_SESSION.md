@@ -37,3 +37,7 @@ Open the app (`explorer app`) and choose **Systematic analysis**. The table give
 1. Show the pilot's figure for career advice (45% of passages) next to the class's view of the same passages. Ask: what would a paper say if it reported the AI's figure unchecked?
 2. Open the "present" passages for one code and read three aloud. Students decide on the spot whether each is right.
 3. Point out the label "not yet validated". Ask what evidence would justify removing it.
+
+## Two AIs, one class (10 minutes, optional)
+
+Two models coded the same pilot passages. For schooling they agree only moderately (kappa 0.54); for mentors and career advice they agree well (0.75 and 0.76), though a spot check found both codes over-applied. After the class's answers are in, compare all three. Ask: why can two AIs agree with each other and still disagree with careful readers?

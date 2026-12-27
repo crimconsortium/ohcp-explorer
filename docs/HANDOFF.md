@@ -1,6 +1,6 @@
 # Handoff
 
-**Where things stand.** Phases 0 to 3 are built, and the Phase 4 pilot (manifest coding) is built and tested. Phase 3 was tried once with qwen3:14b on Scott's RTX computer, which runs Ubuntu 24.04, not Windows (TESTING.md). Two class assignments are ready: `review-1` (transcripts) and `review-2` (search). Neither holds up the build.
+**Where things stand.** Phases 0 to 5 are built. Phase 4 lacks only the optional REFI-QDA export. Phase 5's figures wait on student judgments to say which model is right. Phase 3 was tried once with qwen3:14b on Scott's RTX computer, which runs Ubuntu 24.04, not Windows (TESTING.md). Two class assignments are ready: `review-1` (transcripts) and `review-2` (search). Neither holds up the build.
 
 **Standing rule:** make teaching materials at every step students can learn from, at the same time as the step (list in `docs/teaching/README.md`). **Standing rule:** design manual checking as work for graduate students. Make a packet, collect evidence of the work, and feed approved answers and student categories back into the tool. Scott approves; he does not do the checking.
 
@@ -17,8 +17,10 @@
 
 **Rules that are easy to break:** never edit source text; never report a local-model result that was not run on his computer; never estimate credits; keep the repository private until he approves.
 
-**Next.** Scott reviews the pilot codebook definitions (decision 23); then a third assignment, `coding-1`, from the pilot run. Phase 4 is built except REFI-QDA export, which is optional. Then Phase 5 (evaluation), which needs a different model to review the checks.
+**Next.** Phase 6, the static public site, which is a HOLD: no deployment or DNS change without Scott's approval, and the release filter is still unapproved. When `review-3` and `coding-1` come back, rerun `explorer review report` and compare the class with both models.
 
 **Rebuild:** `explorer fetch`, `explorer build`, `pytest`. For search by meaning: `pip install -e ".[meaning]"`, `explorer meaning`, then `explorer evaluate`. If a parser change is intended, review it, then run `explorer build --write-index`.
 
 **Coding:** `explorer code freeze`, `explorer code run`, `explorer code report`, `explorer code packets`. AI runs live in `data/ohcp/coding.sqlite3`; human decisions in `collections/ohcp/coding_decisions.csv`.
+
+**Evaluation:** `explorer review claims --model phi4:14b`; `explorer code run --codebook pilot --same-turns RUN --model phi4:14b`; `explorer review report --runs RUN_A RUN_B`.

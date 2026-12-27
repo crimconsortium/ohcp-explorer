@@ -17,3 +17,11 @@ The assignment is `review-3`. Packets: `data/ohcp/class/review-3/OHCP_review-3_s
 ## Afterwards
 
 Approve answers in `decisions.csv`, then run `explorer class adopt --name review-3 --by "Your Name"`. The judgments go into `collections/ohcp/claim_judgments.csv`, which the evaluation phase uses to measure the checks. Student-proposed rules from the memo questions go to the next version of the checks.
+
+## When an AI checks an AI (20 minutes, after the class's own judgments)
+
+A second model, phi4:14b, reviewed the same claims (`reports/EVALUATION.md`). Show it only after students have submitted, so it cannot sway them.
+
+1. Put three answers side by side for the shared claims: the class, Ask's own checks, and phi4.
+2. Find claims where phi4 said "not there" only because the claim named the speaker or filled in who "he" was. Ask: is that the claim's fault or the checker's?
+3. Ask: if two AIs agree, does that make them right? What would you need before trusting either?

@@ -28,3 +28,6 @@
 | 24 | Very long turns are coded in pieces of up to 1,500 words; a code is present if any piece has it | The longest interviewee turn is 3,427 words | Made |
 | 25 | The AI may only mark a code present by pointing to sentences. Without valid sentences it counts as failed, never present | Same rule as Ask: no evidence, no claim | Made |
 | 26 | Teaching materials are made at every step students can learn from, at the same time as the step | Scott, 2026-12-27: they are essential to the project and easy to forget | Made |
+| 27 | phi4:14b, made by Microsoft, is the second model for evaluation; qwen3:14b, made by Alibaba, does the work | The brief asks for a different model; it is already on the RTX computer and costs nothing | Made |
+| 28 | Agreement between models is reported, never called accuracy. Students' approved judgments are the reference | Two models can share a mistake | Made |
+| 29 | The checks are not changed in response to these results yet. A change is tested on claims students have judged | Changing the checks on the same claims used to find their faults would make them look better than they are | Made |

@@ -319,3 +319,41 @@ def test_the_app_shows_counts_and_the_passages_behind_them(lab):
     assert rows["total"] == len(turns) - 5 and len(rows["rows"]) <= 50
     assert web.get("/api/coding/nothing-here").status_code == 404
     assert web.get(f"/api/coding/{rid}/rows", params={"code": "school", "value": "maybe"}).status_code == 400
+
+
+def test_a_second_model_reviews_claims_and_coding(lab):
+    from explorer import review as V
+    c, db = lab
+    turns = [r[0] for r in db.execute("SELECT t.id FROM turn t JOIN turn_speaker v ON v.turn_id=t.id WHERE v.role='interviewee' AND t.words>40 ORDER BY t.id LIMIT 6")]
+    with (c.data / "asked.jsonl").open("w", encoding="utf-8") as f:
+        for n, t in enumerate(turns):
+            ev = {"turn_id": t, "start": 0, "end": 10, "text": "x"}
+            notes = [["The speaker hedges (maybe). The claim does not."], ["AI wording check: the claim may be too strong."], []][n % 3]
+            f.write(json.dumps({"id": f"a{n}", "question": f"Q{n}?", "model": "qwen3:14b", "kind": "local", "source_commit": c.commit,
+                                "claims": [{"claim": f"Claim {n}", "evidence": [ev], "notes": notes}, {"claim": f"Other {n}", "evidence": [ev], "notes": []}]}) + "\n")
+
+    class Reviewer:
+        kind, name = "local", "rev:1"
+        calls = 0
+
+        def chat(self, system, user, schema):
+            Reviewer.calls += 1
+            items = json.loads(user)
+            return {"results": [{"number": x["number"], "result": "not there" if x["claim"].startswith("Other 1") else "same strength"} for x in items]}, {"digest": "r"}
+    r = V.review_claims(c, Reviewer())
+    assert len(r["claims"]) == 12 and Reviewer.calls == 6
+    V.review_claims(c, Reviewer())
+    assert Reviewer.calls == 6                                        # nothing reviewed twice
+    s = V.claims_summary(r["claims"])
+    assert s["verdicts"]["not there"] == 1 and len(s["weak_unflagged"]) == 1 and s["fine_flagged"] == 4
+    cb = freeze(c)
+    t2 = K.eligible(db, cb, ["travishirschi"])
+    ra = K.start_run(db, c, cb, Fake(), {}, t2)
+    K.run(db, c, ra, Fake())
+    m2 = Fake(bad_on=["Utah"])
+    rb = K.start_run(db, c, cb, m2, {}, t2)
+    K.run(db, c, rb, m2)
+    cmp = {x["code"]: x for x in V.compare_runs(db, c, ra, rb)}
+    assert cmp["mentor"]["agree"] == cmp["mentor"]["compared"] and cmp["school"]["left_out"] >= 1
+    md = V.write_report(db, c, r["claims"], (ra, rb))
+    assert "is not accuracy" in md and "Cohen's kappa" in md
