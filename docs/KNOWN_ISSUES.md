@@ -15,3 +15,4 @@
 - **An AI can answer beside the point.** In a trial, a small model gave an unrelated claim to a question with no answer.
 - **Ask depends on search.** If search misses a passage, the AI never sees it.
 - **Windows launcher.** `Start Explorer.cmd` needs Python installed first. A simpler installer is planned for Phase 7.
+- **Is Gerhard Mueller a panelist or an interviewer?** In the Franco Ferracuti interview he counts as a panelist, so his words are used as evidence, yet at least one of his turns is a question. Not changed. It belongs with the speaker rules awaiting Scott (decision 6).
