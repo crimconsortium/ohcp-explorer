@@ -1,0 +1,106 @@
+# Label-to-person rules that matching against the page's own metadata cannot settle.
+# They only say WHO a printed label refers to. They never change transcript text.
+# status = "proposed" until Scott approves. basis = why the rule was written.
+
+nicknames = [
+  ["Pete", "Peter"], ["Jim", "James"], ["Bob", "Robert"], ["Gil", "Gilbert"], ["Matt", "Matthew"],
+  ["Tony", "Anthony"], ["Alex", "Alexandra"], ["Jeffrey", "Jeffery"], ["Mitchel", "Mitchell"], ["Daniel", "Dan"],
+]
+
+[[rule]]
+page = "johnconley"
+label = "John"
+person = "John Hepburn"
+role = "interviewer"
+basis = "Both men are named John. After the introductions the page uses 'John' for the questions and 'Conley' for the answers."
+
+[[rule]]
+page = "nealshover"
+label = "Brendan"
+person = "Brendan (surname not printed)"
+role = "interviewer"
+basis = "Speaks briefly from behind the camera, then asks questions. Not listed as an interviewer in the metadata."
+
+[[rule]]
+page = "crayjeffery"
+label = "Matthew"
+person = "Matthew Robinson"
+role = "interviewer"
+basis = "Asks questions. Not listed as an interviewer in the metadata."
+
+[[rule]]
+page = "crayjeffery"
+label = "Matthew Robinson"
+person = "Matthew Robinson"
+role = "interviewer"
+basis = "Asks questions. Not listed as an interviewer in the metadata."
+
+[[rule]]
+page = "gilbertgeis"
+label = "Robert Meyer"
+person = "Robert Meier"
+role = "interviewer"
+basis = "The metadata names Robert Meier as the only interviewer. Spelling differs."
+
+[[rule]]
+page = "georgefelkins"
+label = "George Falkins"
+person = "George Felkins"
+role = "interviewee"
+basis = "The page and metadata name George Felkins. Spelling differs."
+
+[[rule]]
+page = "donalmacnamara"
+label = "Donal E J McNamara"
+person = "Donal MacNamara"
+role = "interviewee"
+basis = "The page and metadata name Donal MacNamara. Spelling differs."
+
+[[rule]]
+page = "joanmccord"
+label = "Joan McChord"
+person = "Joan McCord"
+role = "interviewee"
+basis = "The page and metadata name Joan McCord. Spelling differs."
+
+[[rule]]
+page = "hansjurgenkerner"
+label = "Hans-Jürgen Körner"
+person = "Hans Jurgen Kerner"
+role = "interviewee"
+basis = "The page and metadata name Hans Jurgen Kerner. Spelling differs."
+
+[[rule]]
+page = "ralphtaylor"
+label = "Ralph Breck-Taylor"
+person = "Ralph Taylor"
+role = "interviewee"
+basis = "The page and metadata name Ralph Taylor. Label differs."
+
+[[rule]]
+page = "jmitchellmiller"
+label = "iller"
+person = "J. Mitchell Miller"
+role = "interviewee"
+basis = "Looks like 'Miller' with its first letter lost."
+
+[[rule]]
+page = "travishirschi"
+label = "*"
+person = "Student panel member"
+role = "interviewer"
+basis = "Everyone but Hirschi on this page is a student asking him questions."
+
+[[rule]]
+page = "*"
+label = "Frank Taylor"
+person = "Frank Taylor"
+role = "interviewer"
+basis = "Introduces recordings as project director and gives no testimony."
+
+[[rule]]
+page = "jmitchellmiller"
+label = "J.C."
+person = "J.C. Barnes"
+role = "interviewer"
+basis = "The metadata names J.C. Barnes as interviewer; the label uses his initials."

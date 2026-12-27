@@ -1,0 +1,54 @@
+# Everything specific to the Oral History of Criminology Project lives in this folder.
+id = "ohcp"
+name = "Oral History of Criminology Project"
+site = "https://www.criminologystories.com"
+attribution = "An Oral History of Criminology Project resource, built by CrimConsortium."
+data_license = "CC BY-NC-SA 4.0"
+
+[source]
+repo = "crimconsortium/criminologystories"
+commit = "72f5b65d83ad7080e012f2e3fc302d48a18c701b"
+archive_url = "https://github.com/crimconsortium/criminologystories/archive/{commit}.zip"
+transcripts = "transcripts/*.md"
+pdfs = "transcripts/pdf/*.pdf"
+videos_csv = "data/ohcp_videos.csv"
+interviews_csv = "data/ohcp_interviews.csv"
+
+[parse]
+# Lines that split one page into its separate recordings, in page order.
+recording_dividers = ['^PART \d+\s*$', '^INTERVIEW WITH .+$']
+header_note = "professionally proofread"
+
+[speakers]
+interviewer_labels = ['^interviewer( \d+)?$']
+other_labels = ['^p?s?peaker \d+$', '^female speaker$', '^crew$', '^cameraman$', '^unidentified speaker$']
+titles = ["dr", "sir", "professor", "prof"]
+
+# Two pages, one recording, both people interviewed. The second page repeats the first.
+[[joint]]
+canonical = "jonathansimon"
+duplicate = "malcolmfeeley"
+interviewees = ["Jonathan Simon", "Malcolm Feeley"]
+reason = "The two pages embed the same conversation and their transcripts are identical."
+
+[sections]
+# Interviewer career recitals (start) and award citations (end) are interviewer speech, not testimony.
+opening_turns = 8
+closing_share = 0.12
+recital_words = 90
+recital_cues = ["professor", "received", "degree", "ph.d", "doctorate", "author", "published", "award", "fellow", "president", "university", "career", "served", "editor", "books", "articles"]
+citation_cues = ["award", "citation", "recognition", "honor", "presented", "medal", "fellow", "contributions"]
+
+[qa]
+# "American ____ of Criminology" with anything but the expected word is probably misheard.
+phrase_checks = [
+  { pattern = '\bAmerican (\w+) (?:of|for) Criminology\b', expected = ["society", "journal"], full = "American Society of Criminology" },
+  { pattern = '\bAcademy (?:of|for) Criminal (\w+) Sciences?\b', expected = ["justice"], full = "Academy of Criminal Justice Sciences" },
+]
+watch_words = [
+  { text = "Godforson", guess = "Gottfredson", basis = "Named by Scott as a suspected mishearing." },
+]
+report_notes = [
+  "**Joint interview:** the Jonathan Simon and Malcolm Feeley pages carry one identical transcript. It is stored once with two interviewees. The published total of 1,239,960 words covers the interview pages, leaves out the two panels, and counts this transcript twice.",
+  "**Martin Schwartz:** 42 of his labels are printed without a colon. A simple reader would credit those answers to the interviewer. They are read here as his.",
+]

@@ -1,0 +1,29 @@
+turn_id,confidence,reading,suggestion
+ohcp:marvinwolfgang:t0062,high,"Labeled Freda. The words 'when I was instructing you as an instructor' and the long answer to her own question fit Wolfgang.",Relabel as Marvin
+ohcp:gennarofvito:t0049,high,"Labeled Brendan. He has just asked the question; this answer is about being asked to testify on 'my research'.",Relabel as Gennaro
+ohcp:joannebelknap:t0020,high,"Labeled Helen. She has just asked what the program is; this explains it, and Helen then says 'I didn't know that'.",Relabel as Joanne
+ohcp:lawrencewsherman:t0104,high,"Labeled John. He has just asked the question; this is the answer, about British policing, and John's next turn asks another question.",Relabel as Lawrence
+ohcp:johnconley:t0098,medium,"Labeled John (Hepburn). It sits between two short remarks by the interviewer and gives first-hand detail about early ACJS.",Relabel as Conley
+ohcp:rossmatsueda:t0081,medium,"Labeled Ross in three turns running. This one explains Kornhauser and then asks a question, which fits Brendan.",Listen to the recording
+ohcp:rossmatsueda:t0082,medium,"Labeled Ross. Reads as his answer to the question in the turn before, so this label is probably right.",Keep
+ohcp:dorothybracey:t0024,low,"Two Donna turns running. The first ('Has stolen them from us anthropologists') may be Dorothy, an anthropologist. This one reads as Donna.",Listen to the recording
+ohcp:michaellbenson:t0076,medium,"The turn before (t0075, also Sally) opens with a question, then seems to become Michael's answer: 'I saw that question on the guidelines that you gave me'. This turn then replies to that.",Listen to the recording; t0075 is withheld until then
+ohcp:michaellbenson:t0126,low,"Sally comments at length. Nothing suggests a swap.",Keep
+ohcp:nicolehahnrafter:t0114,low,"Chester comments, then asks. Nothing suggests a swap.",Keep
+ohcp:crayjeffery:t0027,low,"Jeffery turns the question around and Interviewer 2 answers about himself or herself. The label looks right, and it is not Jeffery's testimony.",Keep
+ohcp:georgefelkins:t0013,low,"Harold Becker, listed as interviewer, gives first-hand memories of Berkeley. The label looks right, but he acts as a second witness here.",Keep label; decide whether Becker also counts as an interviewee
+ohcp:georgefelkins:t0061,low,"Same as above: Harold Becker gives first-hand memories.",Keep label; decide whether Becker also counts as an interviewee
+ohcp:alfredblumstein:t0020,high,"The interviewer restarts after a break in taping.",Keep
+ohcp:alidavmerlo:t0006,medium,"Pete speaks before and after a sound cut. The label looks right.",Keep
+ohcp:toddclear:t0069,high,"Natasha continues her own remark.",Keep
+ohcp:francoferracuti:t0001,high,"'American side of criminology meeting' fits 'American Society of Criminology meeting'.",Show a note; never change the text
+ohcp:cherylmaxson:t0128,medium,"'People like Godforson' in a list of criminologists.",Add an alias only if you recognize the name
+ohcp:dongottfredson:t0137,high,"Michael introduces himself and his father, Don M., on the Don Gottfredson page.",Approve alias Godforson = Gottfredson for this page
+ohcp:juliusdebro:t0039,high,"The interviewer says the previous turn (t0038, disliking Philadelphia) may need to be edited out.",Withhold t0038 and t0039
+ohcp:richardfelson:t0034,high,"He says 'maybe we should strike that' about calling friends' theories rehashes.",Withhold
+ohcp:nealshover:t0042,medium,"He starts to joke about stealing, then says 'I better not say that'.",Withhold until you decide
+ohcp:jefferytwalker:t0075,high,"A joke. The turn before it says only that they have known each other too long. No private content.",Publish
+ohcp:charlesrtittle:t0146,high,"A remark about talking after the tape is off. No private content.",Publish
+ohcp:cronaldhuff:t0017,high,"Quotes what unnamed wardens told him off the record years ago.",Publish
+ohcp:christopheruggen:t0009,high,"'Britt' is marked uncertain and is not on the page. The words are 'I didn't know that.'",Leave as unknown speaker
+ohcp:marvinwolfgang:t0063,medium,"Labeled Freda. It replies 'I have to agree with you' and mentions founding Advances in Criminological Theory. The label looks right.",Keep
