@@ -93,3 +93,29 @@ CrimRxiv = "https://www.crimrxiv.com"
 "Jobs Explorer" = "https://jobs.crimconsortium.com/"
 "Mentor Match" = "https://mentors.crimconsortium.com/"
 "Is Your Criminology Open?" = "https://open.crimconsortium.com/"
+
+# The research brief: a count of one search, set out as a one-page picture. Remove this table and the site has no brief page and no button for one.
+[brief]
+button = "Make a research brief"
+title = "Research brief"
+description = "Count how often a word or a name is said in the Oral History of Criminology Project interviews, and by whom, and save the count as a one-page research brief."
+placeholder = "A word or a name, such as: Wolfgang, mentor"
+intro = """
+Count how often a word or a name is said in the interviews, and by whom. The count is set out as a one-page brief you can save as an image.
+
+**It counts words.** It does not measure views, influence or importance, and the brief says so.
+"""
+how = """
+## How the counting works
+
+- A mention is any word in a passage that begins with your search word. A search for "mentor" also counts "mentors" and "mentoring". The note on the brief lists the longer words it counted most. A word of three letters or fewer is counted only when it stands whole.
+- A search of two or more words is counted as a phrase when the phrase is said at all. You can count one of the words instead.
+- The search also finds a word in a speaker's name. Those passages hold no mention, so they are left out, and the note says how many.
+- For a person's name, mentions are grouped by the name beside them ("Scott Decker", "Joe Scott"). The page cannot tell who a lone "Scott" is. You can read those passages and say.
+- A transcript can be wrong, and so can a count made from it. Read the passages before you rely on a number.
+- Nothing here is written by AI. The counting and the picture are made in your browser, and nothing you type into this page is sent anywhere or kept. The same search of the same transcripts gives the same brief.
+"""
+# These three go into the brief's own sentences: "... {where}", "Mentions of X in {interviews}", "The effect of X on {field} cannot be estimated from these data."
+where = "in criminology’s oral histories"
+interviews = "Oral History of Criminology Project interviews"
+field = "criminology"

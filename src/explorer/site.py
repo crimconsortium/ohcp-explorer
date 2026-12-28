@@ -74,7 +74,7 @@ TOGGLE = ('<button class="theme" type="button" data-theme-toggle aria-label="Swi
           '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button>')
 
 
-def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str = "", search: bool = False, path: str | None = None) -> str:
+def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str = "", search: bool = False, path: str | None = None, head: str = "") -> str:
     up = "../" * depth
     url = f"https://{s['domain']}/{here if path is None else path}"
     nav = [("", "Search"), ("interviews/", "Interviews"), ("beta/", "About the beta"), ("help/", "Help improve it"), ("about/", "About")]
@@ -89,7 +89,7 @@ def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str =
 <meta property="og:title" content="{full}"><meta property="og:description" content="{esc(desc or s['description_text'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}">
 <meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{up}icon.svg" type="image/svg+xml"><link rel="icon" href="{up}favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
-<link rel="stylesheet" href="{up}site.css"><script src="{up}theme.js"></script>{head_search}</head><body>
+<link rel="stylesheet" href="{up}site.css"><script src="{up}theme.js"></script>{head_search}{head}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"><a class="name" href="{up}">{esc(s['title'])} <span class="beta">Beta</span></a><nav aria-label="Main">{links}</nav>{TOGGLE}</div></header>
 <main id="main">{body}</main>
@@ -103,6 +103,69 @@ COLUMNS = ["passage_id", "interview", "speaker", "role", "year", "text", "note",
 def one_line(text: str) -> str:
     """A paragraph break becomes a space: Excel stretches the row of any cell that holds a line break."""
     return re.sub(r"\s*[\r\n]\s*", " ", text)
+
+
+BRIEF_FILES = {"site-brief.js": "brief.js", "site-brief-count.js": "count.js", "site-brief-draw.js": "draw.js", "site-brief.css": "brief.css"}
+
+
+def brief_page(s: dict) -> str:
+    """The research brief page: one search, counted and set out as a picture, all in the visitor's browser.
+
+    The controls are the same for every collection. What the brief says about this one (its field, what its interviews are called) comes from [brief] in site.toml.
+    """
+    b = s["brief"]
+    words = {"name": s["name"], "site": s["title"], "domain": s["domain"], "credit": f"Built by {s['publisher']}.", "license": s["license"],
+             "where": b["where"], "interviews": b["interviews"], "field": b["field"]}
+    data = json.dumps(words, ensure_ascii=False).replace("<", "\\u003c")      # a JSON block in the page, so it must not be able to close its own tag
+    find = lambda n: "".join(f'<div class="finding"><input aria-label="Finding {i} number" data-edit="f{i - 1}n" autocomplete="off"><textarea aria-label="Finding {i} sentence" rows="2" data-edit="f{i - 1}t"></textarea></div>' for i in range(1, n + 1))
+    return f"""<h1>{esc(b['title'])}</h1>
+<div class="lede">{prose(b['intro'])}</div>
+<form id="bf" role="search"><label for="bq" class="vh">Word or name to count</label><input id="bq" type="search" autocomplete="off" placeholder="{esc(b['placeholder'])}"><button type="submit">Count</button></form>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<p id="back" hidden><a href="../">Read the passages for this search</a></p>
+<noscript><p>The research brief needs JavaScript. You can still <a href="../interviews/">browse every interview</a>.</p></noscript>
+<section class="bench" id="bench" hidden aria-label="Your research brief">
+<div class="controls">
+<fieldset><legend>1. What to show</legend>
+<div class="field" id="countField" hidden><label for="count">Count</label><select id="count"></select></div>
+<div class="field"><label for="dim">Split the count by</label><select id="dim"></select></div>
+</fieldset>
+<fieldset><legend>2. Rows</legend>
+<p class="hint">Type over a name to change it. Give two rows the same name to join them. Tick “Leave out” to drop a row; the brief will say so in its note.</p>
+<label class="check" id="assumeField" hidden><input type="checkbox" id="assume"><span id="assumeText"></span></label>
+<ul class="rows" id="rows"></ul>
+<p class="row-tools"><button class="link" type="button" id="moreRows" hidden></button><button class="link" type="button" id="resetRows" hidden>Undo my renaming and leaving out</button></p>
+<details id="review" hidden><summary>Check each mention yourself</summary>
+<p class="hint">The page groups mentions by the word next to them. It cannot tell who is meant when a passage gives one name only. Read the passage, then type who it is.</p>
+<div class="field inline"><label for="reviewShow">Show</label><select id="reviewShow"><option value="open">mentions with no second name</option><option value="all">every mention</option></select></div>
+<ol class="mentions" id="mentions"></ol>
+<p class="row-tools"><button class="link" type="button" id="moreMentions" hidden></button><button class="link" type="button" id="resetMentions" hidden>Undo my changes to the mentions</button></p>
+<datalist id="groupNames"></datalist>
+</details>
+</fieldset>
+<fieldset><legend>3. Wording</legend>
+<p class="hint">The page suggests the wording. Change anything you like.</p>
+<p class="warn" id="editWarn" hidden>You changed some wording by hand. It will stay as you wrote it if the numbers change. <button class="link" type="button" id="resetWords">Use the suggested wording again</button></p>
+<div class="field"><label for="w-headline">Headline</label><textarea id="w-headline" rows="3" data-edit="headline"></textarea></div>
+<div class="field"><label for="w-sub">Line under the headline</label><textarea id="w-sub" rows="2" data-edit="sub"></textarea></div>
+<div class="field"><span class="label">Three findings: a number, then a sentence that follows it</span>{find(3)}</div>
+<div class="field"><label for="w-lim">Limitations</label><textarea id="w-lim" rows="2" data-edit="limitations"></textarea></div>
+<div class="field"><label for="w-note">Note</label><textarea id="w-note" rows="4" data-edit="note"></textarea></div>
+<div class="field"><label for="extra">A sentence of your own to add to the note</label><input id="extra" autocomplete="off"></div>
+<div class="field"><label for="author">Your name, as a citation would give it</label><input id="author" autocomplete="off" placeholder="Such as: Lee, A."><p class="hint">Leave this empty and the brief has no “Cite as” line.</p></div>
+</fieldset>
+</div>
+<aside class="preview" aria-label="Preview">
+<img id="brief" alt="" width="1080" height="1350">
+<p class="fit warn" id="fitWarn" hidden></p>
+<div class="actions"><button class="btn primary" type="button" id="save">Save the image</button><button class="btn" type="button" id="copyImg" hidden>Copy the image</button></div>
+<p class="hint">A 2,160 by 2,700 pixel picture, a tall shape that suits a phone screen. If saving does not start, press and hold the picture, or right-click it, and choose to save it.</p>
+<div class="field"><label for="alt">Description for people who cannot see the image (alt text)</label><textarea id="alt" rows="5" readonly></textarea>
+<p class="row-tools"><button class="link" type="button" id="copyAlt">Copy the description</button><span class="hint" id="altCount"></span></p></div>
+</aside>
+</section>
+<section class="how">{prose(b['how'])}</section>
+<script type="application/json" id="brief-words">{data}</script>"""
 
 
 def write_passages(records: list, out: Path, col: Collection, s: dict) -> None:
@@ -190,7 +253,7 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
     s["description_text"] = fill(s["description"])
     home = f"""<section class="hero"><h1>{esc(s['tagline'])}</h1>{prose(fill(s['intro']))}</section>
 <div class="betabox">{prose(fill(s['beta']))}</div>
-<section aria-label="Search the interviews"><form id="sf" role="search"><label for="q" class="vh">Search the interviews</label><input id="q" type="search" autocomplete="off" placeholder="{esc(s['search_placeholder'])}"><button type="submit">Search</button></form>
+<section aria-label="Search the interviews"><form id="sf" role="search"{f' data-brief="{esc(s["brief"]["button"])}"' if s.get("brief") else ""}><label for="q" class="vh">Search the interviews</label><input id="q" type="search" autocomplete="off" placeholder="{esc(s['search_placeholder'])}"><button type="submit">Search</button></form>
 <p class="hint">Use "quotation marks" for an exact phrase. Results are passages to read, not a count of views.</p><div id="out" aria-live="polite"></div>
 <noscript><p>Search needs JavaScript. You can still <a href="interviews/">browse every interview</a>.</p></noscript></section>"""
     (out / "index.html").write_text(page(s, s["title"], home, 0, "", search=True), encoding="utf-8")
@@ -202,6 +265,12 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
     for key, (title, body, here) in pages.items():
         (out / key).mkdir()
         (out / key / "index.html").write_text(page(s, title, body, 1, here), encoding="utf-8")
+    if s.get("brief"):                         # a collection with no [brief] in its site.toml has no brief page and no button for one
+        (out / "brief").mkdir()
+        head = '<link rel="stylesheet" href="brief.css"><script type="module" src="brief.js"></script>'
+        (out / "brief" / "index.html").write_text(page(s | {"name": col.dir.name}, s["brief"]["title"], brief_page(s | {"name": col.dir.name}), 1, "brief/", desc=fill(s["brief"]["description"]), head=head), encoding="utf-8")
+        for src, name in BRIEF_FILES.items():
+            shutil.copy(CSS.with_name(src), out / "brief" / name)
     shutil.copy(CSS, out / "site.css")
     shutil.copy(CSS.with_name("site-search.js"), out / "search.js")
     shutil.copy(CSS.with_name("site-theme.js"), out / "theme.js")
@@ -211,7 +280,7 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
     (out / "CNAME").write_text(s["domain"] + "\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: https://{s['domain']}/sitemap.xml\n", encoding="utf-8")
-    urls = [""] + [f"{k}/" for k in pages] + [f"i/{iv['slug']}/" for iv, _, _ in listing]
+    urls = [""] + [f"{k}/" for k in pages] + (["brief/"] if s.get("brief") else []) + [f"i/{iv['slug']}/" for iv, _, _ in listing]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>https://{s['domain']}/{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
     (out / "release.json").write_text(json.dumps({"source_commit": col.commit, "release_filter": {k: rules[k] for k in ("status", "approved_by", "approved_on")},
