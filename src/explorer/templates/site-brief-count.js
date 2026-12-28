@@ -154,7 +154,7 @@ const s = (n, one, many = one + "s") => n === 1 ? one : many;
 export function pluralName(t) { return /(s|x|z|ch|sh)$/i.test(t) ? t + "es" : t + "s"; }
 // The opening words of the headline for a share: 0.45 gives "Nearly half of all".
 export function shareWords(p) {
-  if (p >= 0.995) return "All";
+  if (p >= 1) return "All";
   if (p >= 0.9) return "Nearly all";
   if (p >= 0.85) return "Nearly nine in ten";
   if (p >= 0.78) return "Roughly four in five";
@@ -192,7 +192,8 @@ export function analyze(data, settings = {}) {
     if (option.id.startsWith("p:") && !data.query.includes('"') && !findMentions(data.rows, option).length) option = options[options.length - 1];
   }
   const mentions = findMentions(data.rows, option);
-  const isName = looksLikeName(mentions);
+  // "Any of the words" counts different words together, so it is never treated as one name.
+  const isName = !option.any && looksLikeName(mentions);
   const base = option.patterns[0][0].root, typed = option.patterns[0][0].word;
   const forms = new Set([typed, base, base + "s", base + "es"]), lowerOf = m => bare(m.row._toks[m.ti].t).toLowerCase();
   const T = isName ? cap(mostCommon(mentions.filter(m => lowerOf(m) === typed).map(m => bare(m.row._toks[m.ti].t))) || mostCommon(mentions.filter(m => lowerOf(m) === base).map(m => bare(m.row._toks[m.ti].t))) || typed) : option.term;
@@ -238,9 +239,17 @@ export function analyze(data, settings = {}) {
     m.group = dim.id === "name" && overrides.has(String(m.id)) ? overrides.get(String(m.id)) : renames.has(k) ? renames.get(k) : label(k);
     m.over = dim.id === "name" && overrides.has(String(m.id));
   });
+  // What the author did to the rows: a row with a new name, or rows joined under one name. The note lists these.
+  const changed = [];
   const groupMap = new Map();
   mentions.forEach(m => { let g = groupMap.get(m.group); if (!g) groupMap.set(m.group, g = { label: m.group, count: 0, keys: new Set(), first: m.id, hidden: hidden.has(m.group), bare: false }); g.count++; if (!m.over) g.keys.add(m.key); });
-  groupMap.forEach(g => { g.bare = g.keys.size === 1 && g.keys.has(BARE) && g.label === bareLabel; g.keys = [...g.keys]; });
+  groupMap.forEach(g => {
+    g.bare = g.keys.size === 1 && g.keys.has(BARE) && g.label === bareLabel; g.keys = [...g.keys];
+    const from = g.keys.map(label).filter(l => l !== g.label);
+    g.made = from.length > 0;      // the row is no longer one name, interview or speaker as the transcripts give it
+    if (!g.made || hidden.has(g.label)) return;
+    changed.push(g.keys.length === 1 ? `“${from[0]}” is shown as “${g.label}”` : from.length < g.keys.length ? `${list(from.map(l => `“${l}”`))} ${from.length === 1 ? "is" : "are"} counted with “${g.label}”` : `${list(from.map(l => `“${l}”`))} are counted together as “${g.label}”`);
+  });
   const order = dim.id === "decade" ? (a, b) => a.label.localeCompare(b.label) : (a, b) => b.count - a.count || a.first - b.first;
   const groups = [...groupMap.values()].sort((a, b) => b.count - a.count || a.first - b.first);
   const shown = groups.filter(g => !g.hidden);
@@ -281,23 +290,25 @@ export function analyze(data, settings = {}) {
   const share = top ? top.count / n : 0, lead = shareWords(share);
   const of = lead && / of all$/.test(lead) ? " " : lead ? " " : "";
   const noun = person && dim.id === "name" ? Tp : isName ? `mentions of ${T}` : Tp;
+  const most = top ? Math.ceil(100 * top.count / n - 1e-9) : 0;      // rounded up, so that "no more than" is true
   let headline;
   if (!n) headline = `No ${noun} were found ${where}`;
   else if (dim.id === "name") {
     if (!person) {
       const what = top.bare ? `give ${T} on its own` : `are to “${top.label}”`;
       if (shown.length === 1) headline = `All ${noun} ${where} ${what}`;
-      else if (!lead) headline = `No single name accounts for more than ${pc(top.count, n)}% of ${noun} ${where}`;
+      else if (!lead) headline = `No single name accounts for more than ${most}% of ${noun} ${where}`;
       else headline = `${lead}${of}${noun} ${where} ${what}`;
     }
     else if (shown.length === 1) headline = `Every ${T} ${where} is the same ${T}`;
-    else if (!lead) headline = `No single ${T} accounts for more than ${pc(top.count, n)}% of ${Tp} ${where}`;
+    else if (!lead) headline = `No single ${T} accounts for more than ${most}% of ${Tp} ${where}`;
     else if (top.bare) headline = `${lead}${of}${Tp} ${where} are given no second name`;
     else headline = `${lead}${of}${Tp} ${where} are the same ${T}`;
   } else {
-    const tail = { interview: "come from one interview", speaker: "are spoken by one person", decade: `were recorded in the ${top?.label}`, role: `are spoken by ${(top?.label || "").replace(/^(The|A|Someone)/, x => x.toLowerCase())}`, form: `take the form “${top?.label}”` }[dim.id];
+    // A row the author renamed or joined is no longer "one interview" or "one person", so the headline only names it.
+    const tail = top?.made ? `fall under “${top.label}”` : { interview: "come from one interview", speaker: "are spoken by one person", decade: `were recorded in the ${top?.label}`, role: `are spoken by ${(top?.label || "").replace(/^(The|A|Someone)/, x => x.toLowerCase())}`, form: `take the form “${top?.label}”` }[dim.id];
     if (shown.length === 1) headline = `All ${noun} ${where} ${tail}`;
-    else if (!lead) headline = `No single ${dim.unit} accounts for more than ${pc(top.count, n)}% of ${noun} ${where}`;
+    else if (!lead) headline = `No single ${dim.unit} accounts for more than ${most}% of ${noun} ${where}`;
     else headline = `${lead}${of}${noun} ${where} ${tail}`;
   }
   const kinds_ = { name: "names", interview: "interviews", speaker: "speakers", decade: "decades", role: "kinds of speaker", form: "forms" }[dim.id];
@@ -325,9 +336,14 @@ export function analyze(data, settings = {}) {
   const spell = w => w.split("").join("-");
   const inc = longer.length ? `, including ${list([...longer.slice(0, 3).map(([, v]) => `“${v.as}” (n = ${num(v.n)})`), ...(longer.length > 3 ? [plural(longer.length - 3, "other form")] : [])])}` : "";
   const one = option.patterns.length === 1 && option.patterns[0].length === 1;
-  // A word of three letters or fewer is matched whole, so the note must not say "beginning with".
-  if (one) note.push(option.patterns[0][0].word.length <= 3 ? `Counts the word “${option.patterns[0][0].word}” in passage text, and no longer word that begins with it.` : `Counts every word beginning with ${spell(base)} in passage text${inc}.`);
-  else if (option.any) note.push(`Counts every word in passage text beginning with ${list(option.any.map(w => `“${root(w)}”`), "or")}${inc}.`);
+  // The note describes the patterns as they were counted. A word of three letters or fewer is matched whole.
+  const q = w => `“${w}”`;
+  if (one) note.push(option.patterns[0][0].word.length <= 3 ? `Counts the word ${q(option.patterns[0][0].word)} in passage text, and no longer word that begins with it.` : `Counts every word beginning with ${spell(base)} in passage text${inc}.`);
+  else if (option.any) {
+    const each = option.patterns.map(p => p[0]), whole = each.filter(t => t.word.length <= 3).map(t => q(t.word)), start = each.filter(t => t.word.length > 3).map(t => q(t.root));
+    const parts = [start.length ? `every word beginning with ${list(start, "or")}` : "", whole.length ? `the ${s(whole.length, "word")} ${list(whole, "and")} whole` : ""].filter(Boolean);
+    note.push(`Counts ${parts.join(", and ")} in passage text${inc}.`);
+  }
   else note.push(`Counts every appearance of the phrase “${option.term}” in passage text, with its word endings free to vary${inc}.`);
   if (others.length) {
     const names = others.map(g => g.label), kind = dim.id === "name" ? "name" : dim.unit, rest = others.reduce((a, g) => a + g.count, 0);
@@ -335,11 +351,14 @@ export function analyze(data, settings = {}) {
     if (!otherShown) note.push(`Not shown: ${plural(names.length, "other " + kind)}, ${each}, holding ${num(rest)} mentions (${pc(rest, n)}%) between them.`);
     else note.push(names.length <= 6 && names.join(", ").length < 130 ? `*${list(names)}.` : `*${plural(names.length, "other " + kind)}, ${each}.`);
   }
-  if (speakerOnly) note.push(`Excludes ${plural(speakerOnly, "search result")} that matched only on the speaker’s name.`);
-  if (related) note.push(`Excludes ${plural(related, "search result")} in which ${one || option.any ? "the word" : "the phrase"} itself does not appear.`);
+  const what = one || option.any ? "the word" : "the phrase";
+  if (speakerOnly) note.push(`Excludes ${plural(speakerOnly, "search result")} in which ${what} is only in the speaker’s name.`);
+  if (related) note.push(`Excludes ${plural(related, "search result")} in which ${what} itself does not appear.`);
   const out = groups.filter(g => g.hidden);
   if (out.length) note.push(`Leaves out ${plural(mentions.length - n, "mention")} at the author’s choice (${list(out.map(g => g.label))}).`);
-  if (assumed.filter(m => !hidden.has(m.group)).length && dim.id === "name") note.push(`A “${T}” with no second name was taken to be the ${T} the interview is with, or the only ${T} named in full in it (n = ${num(assumed.filter(m => !hidden.has(m.group)).length)}).`);
+  const guessed = assumed.filter(m => !hidden.has(m.group) && !m.over).length;      // a guess the author then settled by reading is no longer a guess
+  if (guessed && dim.id === "name") note.push(`A “${T}” with no second name was taken to be the ${T} the interview is with, or the only ${T} named in full in it (n = ${num(guessed)}).`);
+  if (changed.length) note.push(changed.length <= 3 ? `At the author’s choice, ${list(changed)}.` : `${num(changed.length)} rows were renamed or joined by the author.`);
   const moved = dim.id === "name" ? counted.filter(m => overrides.has(String(m.id)) && overrides.get(String(m.id)) !== label(m.key)).length : 0;
   if (moved) note.push(`${plural(moved, "mention")} ${moved === 1 ? "was" : "were"} assigned by the author after reading the passage.`);
   const sum = bars.reduce((a, b) => a + b.pct, 0);

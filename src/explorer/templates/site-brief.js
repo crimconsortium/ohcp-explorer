@@ -49,7 +49,7 @@ function update(fresh) {
   settings.count = model.option.id; settings.dim = model.dim.id;
   words = wording(model, edits, settings.author, settings.extra);
   const st = model.stats, left = [];
-  if (st.speakerOnly) left.push(`${num(st.speakerOnly)} left out because the word is only in the speaker’s name`);
+  if (st.speakerOnly) left.push(`${num(st.speakerOnly)} left out because ${model.option.patterns[0].length > 1 ? "the phrase" : "the word"} is only in the speaker’s name`);
   if (st.related) left.push(`${num(st.related)} left out because ${model.option.patterns[0].length > 1 ? "the phrase" : "the word"} itself is not in the passage`);
   say(`The search for “${shown(data.query)}” found <strong>${num(st.results)} ${st.results === 1 ? "passage" : "passages"}</strong>. Counted <strong>${num(model.mentions.length)} ${model.mentions.length === 1 ? "mention" : "mentions"}</strong> in ${num(st.withWord)} of them${left.length ? "; " + left.join(", and ") : ""}.`);
 
@@ -107,7 +107,7 @@ function showMentions() {
   const only = $("#reviewShow").value === "open";
   const pool = model.mentions.filter(m => !only || m.key === BARE || m.assumed || settings.overrides[m.id] != null), list = pool.slice(0, mentionLimit);
   $("#mentions").innerHTML = list.length ? list.map(m => {
-    const t = m.row.text, a = Math.max(0, m.s - 110), b = Math.min(t.length, m.e + 110), clean = s => esc(s.replace(/\*+/g, ""));
+    const t = m.row.text, a = Math.max(0, m.s - 110), b = Math.min(t.length, m.e + 110), clean = esc;      // the passage's own characters, unchanged
     const safe = (m.row.link || "").startsWith(`https://${WORDS.domain}/`);
     return `<li><p class="ex">${a ? "…" : ""}${clean(t.slice(a, m.s))}<mark>${clean(t.slice(m.s, m.e))}</mark>${clean(t.slice(m.e, b))}${b < t.length ? "…" : ""}</p>
       <p class="who">${esc(m.row.speaker)}${m.row.interview && m.row.interview !== m.row.speaker ? `, in the ${esc(m.row.interview)} interview` : ""}${m.row.year ? `, ${esc(m.row.year)}` : ""}${safe ? `. <a href="${esc(m.row.link)}" target="_blank" rel="noopener">Read the passage</a>` : ""}${m.assumed && settings.overrides[m.id] == null ? `<span class="tag">a guess</span>` : ""}</p>
@@ -136,7 +136,7 @@ document.addEventListener("input", e => {
   const k = e.target.dataset && e.target.dataset.edit;
   if (k) { const v = e.target.value.replace(/\s*\n\s*/g, " "); if (v === suggested(k)) delete edits[k]; else edits[k] = v; $("#editWarn").hidden = !Object.keys(edits).length; words = wording(model, edits, settings.author, settings.extra); render(true); }
   else if (e.target.id === "extra") { settings.extra = e.target.value; words = wording(model, edits, settings.author, settings.extra); render(true); }
-  else if (e.target.id === "author") { settings.author = e.target.value; clearTimeout(authorWait); authorWait = setTimeout(() => update(), 250); }
+  else if (e.target.id === "author") { settings.author = e.target.value; stale(); clearTimeout(authorWait); authorWait = setTimeout(() => update(), 250); }
 });
 let authorWait;
 document.addEventListener("focusout", e => {
@@ -147,7 +147,9 @@ $("#resetWords").addEventListener("click", () => { edits = {}; update(true); });
 
 // ---------- the picture ----------
 let wait;
-function render(typing) { clearTimeout(wait); wait = setTimeout(paint, typing ? 180 : 0); }
+// The picture on hand is out of date the moment anything changes, so it cannot be saved or copied until the new one is drawn.
+function stale() { blob = null; drawing++; $("#save").disabled = true; $("#copyImg").disabled = true; }
+function render(typing) { stale(); clearTimeout(wait); wait = setTimeout(paint, typing ? 180 : 0); }
 async function paint() {
   const turn = ++drawing, w = words, m = model;
   await fontsReady([w.headline, w.sub, w.note, w.limitations, w.source, w.cite ? w.cite.before : "", ...m.bars.map(b => b.label), ...w.findings.map(f => f.t)].join(" "));
@@ -162,7 +164,7 @@ async function paint() {
   $("#alt").value = w.alt; $("#altCount").textContent = `${num(w.alt.length)} characters`;
   canvas.toBlob(b => {
     if (turn !== drawing || !b) return;
-    blob = b; const old = blobUrl; blobUrl = URL.createObjectURL(b);
+    blob = b; $("#save").disabled = false; $("#copyImg").disabled = false; const old = blobUrl; blobUrl = URL.createObjectURL(b);
     const img = $("#brief"); img.src = blobUrl; img.alt = w.alt; if (old) setTimeout(() => URL.revokeObjectURL(old), 2000);
   }, "image/png");
 }

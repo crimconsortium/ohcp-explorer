@@ -8,5 +8,5 @@ console.log(JSON.stringify(jobs.map(j => {
   if (m.error) return { error: m.error };
   const w = wording(m, j.edits || {}, j.author || "");
   return { n: m.n, name: m.isName, person: m.person, dim: m.dim.id, dims: m.dims.map(d => d.id), options: m.options.map(o => o.id), bars: m.bars.map(b => [b.label, b.count, b.pctText]),
-           groups: m.groups.map(g => [g.label, g.count]), otherShown: m.otherShown, others: m.others.length, stats: m.stats, words: w };
+           groups: m.groups.map(g => [g.label, g.count]), otherShown: m.otherShown, others: m.others.length, othersCount: m.others.reduce((a, g) => a + g.count, 0), stats: m.stats, words: w };
 })));

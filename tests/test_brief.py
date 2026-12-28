@@ -93,11 +93,11 @@ def test_brief_counts_agree_with_a_separate_count(lab, tmp_path):
         assert b["n"] == n > 0 and b["stats"]["withWord"] == passages, q
         assert {k: v for k, v in b["groups"]} == {k: v for k, v in per.items() if v}, q
         assert b["stats"]["results"] == len(jobs[list(searches).index(q)]["rows"])
-        assert sum(count for _, count, _ in b["bars"]) == n or not b["otherShown"], q
+        assert sum(count for _, count in b["groups"]) == n and sum(count for _, count, _ in b["bars"]) + (0 if b["otherShown"] else b["othersCount"]) == n, q
         assert "in the test histories" in b["words"]["headline"] and "Test Project interviews" in b["words"]["sub"] and "on testing cannot be estimated" in b["words"]["limitations"]
         assert b["words"]["source"] == f"Test Explorer search for “{q}”, 5 Jan. 2026 (example.org). Built by Testers. Transcripts: CC0."
     wolfgang, mentor, courts, go = briefs(tmp_path, [j | {"settings": {}} for j in jobs])
-    assert wolfgang["person"] and wolfgang["dim"] == "name" and wolfgang["stats"]["speakerOnly"] > 0 and "matched only on the speaker’s name" in wolfgang["words"]["note"]
+    assert wolfgang["person"] and wolfgang["dim"] == "name" and wolfgang["stats"]["speakerOnly"] > 0 and "in which the word is only in the speaker’s name" in wolfgang["words"]["note"]
     assert not mentor["name"] and mentor["dim"] == "interview" and "name" not in mentor["dims"] and "“mentoring”" in mentor["words"]["note"]
     assert courts["options"][0] == "p:drug courts" and "the phrase “drug courts”" in courts["words"]["note"]
     assert not go["name"] and go["words"]["note"].startswith("Counts the word “go” in passage text")
@@ -150,3 +150,31 @@ def test_brief_keeps_a_final_s_when_dropping_it_would_count_something_else(tmp_p
     assert dict(plural["groups"]) == {"courts": 1, "court": 1}                                           # an ordinary plural also counts the singular
     assert dict(whole["groups"]) == {"status": 1}                                                        # "statu" is never said, so "statute" is not counted
     assert dict(never["groups"]) == {"Park": 1}                                                          # "Parks" is never said; "Park" is
+
+
+@node
+def test_brief_note_stays_true_when_words_are_mixed_or_rows_are_changed(tmp_path):
+    rows = [row("Hart Bell met Ann Wells. Wells left; go on, said Hart.", "Bo Chan", "Ann Wells"), row("Wells and Hart again. William was gone.", "Bo Chan", "Mary Hart"), row("Dr. Hart spoke.", "Bo Chan", "Hart Bell")]
+    job = {"rows": rows, "words": WORDS}
+    both, short, joined, renamed, settled = briefs(tmp_path, [
+        job | {"query": "Hart Wells"}, job | {"query": "Wells go", "settings": {"count": "any"}},
+        job | {"query": "Hart", "settings": {"dim": "interview", "renames": {"Mary Hart": "Ann Wells"}}}, job | {"query": "Hart", "settings": {"dim": "interview", "renames": {"Hart Bell": "Tape 3"}}},
+        job | {"query": "Hart", "settings": {"assume": True, "overrides": {"3": "Hart Bell"}}}])
+    # Two names searched together are two words, not one person: no "the same Hart".
+    assert both["dim"] == "interview" and not both["name"] and both["n"] == 7 and "name" not in both["dims"] and "same" not in both["words"]["headline"]
+    assert both["words"]["note"].startswith("Counts every word beginning with “hart” or “wells” in passage text.")      # "Wells" keeps its s: it is a name here
+    assert short["words"]["note"].startswith("Counts every word beginning with “wells”, and the word “go” whole in passage text.")
+    # Joining two interviews makes a row that is not one interview, and the brief says who joined them.
+    assert dict(joined["groups"]) == {"Ann Wells": 3, "Hart Bell": 1} and joined["words"]["headline"] == "About three quarters of all mentions of Hart in the test histories fall under “Ann Wells”"
+    assert "At the author’s choice, “Mary Hart” is counted with “Ann Wells”." in joined["words"]["note"] and "“Hart Bell” is shown as “Tape 3”" in renamed["words"]["note"]
+    # A guess the author then settles by hand is reported as the author's, not as a guess.
+    assert settled["stats"]["assumed"] == 3 and "(n = 2)" in settled["words"]["note"] and "1 mention was assigned by the author" not in settled["words"]["note"]      # the author agreed with the guess, so nothing moved
+
+
+@node
+def test_brief_headline_never_overstates_a_share(tmp_path):
+    rows = [row("mentor " * 199, "Speaker 0", "Speaker 0"), row("mentor", "Speaker 1", "Speaker 1")]
+    spread = [row("mentor " * (29 if i == 0 else 3), f"Speaker {i}", f"Speaker {i}") for i in range(127)]      # 29 of 407 is 7.13%
+    nearly, flat = briefs(tmp_path, [{"rows": rows, "query": "mentor", "words": WORDS}, {"rows": spread, "query": "mentor", "words": WORDS}])
+    assert nearly["words"]["headline"].startswith("Nearly all mentions")      # 199 of 200 is not "All"
+    assert flat["n"] == 407 and flat["bars"][0][2] == "7%" and flat["words"]["headline"].startswith("No single interview accounts for more than 8% of")

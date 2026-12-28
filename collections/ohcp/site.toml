@@ -108,12 +108,12 @@ Count how often a word or a name is said in the interviews, and by whom. The cou
 how = """
 ## How the counting works
 
-- A mention is any word in a passage that begins with your search word. A search for "mentor" also counts "mentors" and "mentoring". The note on the brief lists the longer words it counted.
+- A mention is any word in a passage that begins with your search word. A search for "mentor" also counts "mentors" and "mentoring". The note on the brief lists the longer words it counted most. A word of three letters or fewer is counted only when it stands whole.
 - A search of two or more words is counted as a phrase when the phrase is said at all. You can count one of the words instead.
 - The search also finds a word in a speaker's name. Those passages hold no mention, so they are left out, and the note says how many.
 - For a person's name, mentions are grouped by the name beside them ("Scott Decker", "Joe Scott"). The page cannot tell who a lone "Scott" is. You can read those passages and say.
 - A transcript can be wrong, and so can a count made from it. Read the passages before you rely on a number.
-- Nothing here is written by AI, and nothing you type leaves your browser. The same search of the same transcripts gives the same brief.
+- Nothing here is written by AI. The counting and the picture are made in your browser, and nothing you type into this page is sent anywhere or kept. The same search of the same transcripts gives the same brief.
 """
 # These three go into the brief's own sentences: "... {where}", "Mentions of X in {interviews}", "The effect of X on {field} cannot be estimated from these data."
 where = "in criminology’s oral histories"

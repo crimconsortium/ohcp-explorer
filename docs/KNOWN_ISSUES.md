@@ -40,5 +40,6 @@
 - **Person or place is a rough test.** A name counts as a person when it comes with a second name at least half as often as it sits in a title ("Chicago School"). Near the line it can choose wrongly; the visitor can change how the count is split.
 - **A bare first name is not assigned unless the visitor ticks a box.** The box takes "Scott" on its own to mean the Scott the interview is with, or the only Scott that interview names in full. It is a guess, and the note says it was made.
 - **The brief counts longer words too** ("Paris" also counts "parish"). The note lists them with their counts, and "Form of the word" shows each as a row that can be left out.
-- **The separate count in the tests covers totals and the split by interview**, not the grouping of names. Name grouping is tested on made-up passages only.
+- **The second count in the tests covers totals and the split by interview**, not the grouping of names, and it does not run the site's search. Name grouping is tested on made-up passages only. The whole path, from search to picture, was checked by hand in a browser (TESTING.md).
+- **"Left out because the word is only in the speaker's name" is worked out, not known.** The brief sees that a found passage does not contain the word and that the speaker's name does. It cannot see why the search found the passage.
 - **The brief has not been tried on a real phone**, only at phone width on a computer. Saving a picture differs between phones.
