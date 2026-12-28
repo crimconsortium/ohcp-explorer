@@ -189,3 +189,12 @@ def test_brief_folds_accents_and_does_not_call_a_place_a_person(tmp_path):
     assert accent["n"] == plain["n"] == 4 and accent["groups"] == plain["groups"]      # as the search does: with or without the accent
     assert place["name"] and not place["person"] and place["dim"] == "interview" and "Berkeleys" not in json.dumps(place, ensure_ascii=False)      # 2 of 22 come with another name: not enough to say "person"
     assert vowel["person"] and "mentioned an Olin" in json.dumps(vowel["words"], ensure_ascii=False)
+
+
+def test_brief_is_drawn_in_the_colours_of_the_site():
+    import re
+    from explorer.site import CSS
+    draw = (CSS.parent / "site-brief-draw.js").read_text(encoding="utf-8")
+    light = CSS.read_text(encoding="utf-8").split('[data-theme="dark"]{')[0]      # the light theme comes first
+    colours = set(re.findall(r"#[0-9a-f]{6}", draw))
+    assert len(colours) >= 5 and all(c in light for c in colours), sorted(c for c in colours if c not in light)
