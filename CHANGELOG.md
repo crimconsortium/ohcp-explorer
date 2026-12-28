@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Research brief: the picture uses the site's own colours (the CrimConsortium family's paper, ink and orange) in place of the dark blue bars on off-white.
 - Public site: a search has a "Make a research brief" link beside the download button. It opens a page that counts how often the word or name is said in the passages and sets the count out as a one-page picture to save. The visitor chooses how the count is split, can rename, join or leave out rows, and can edit the headline and the other sentences; the brief's note records what was counted and what was left out. Everything runs in the visitor's browser. Awaiting Scott's approval (decision 58).
 - Public site: the message during a search reads "Searching..." instead of "Searching."
 - Public site: downloaded results put each passage on one line, with a space where a paragraph break was, so Excel no longer makes some rows very tall.
