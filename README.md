@@ -78,4 +78,4 @@ explorer site build
 python3 -m http.server 8801 -d data/ohcp/site
 ```
 
-Then open http://127.0.0.1:8801. Every passage is published; passages whose speaker or wording is in doubt carry a note. The live site is at [ohcpexplorer.crimconsortium.com](https://ohcpexplorer.crimconsortium.com/).
+Then open http://127.0.0.1:8801. Every passage is published; passages whose speaker or wording is in doubt carry a note. A search can be downloaded as a CSV file or turned into a one-page "research brief" that counts how often the word is said. The live site is at [ohcpexplorer.crimconsortium.com](https://ohcpexplorer.crimconsortium.com/).

@@ -33,6 +33,7 @@ source repository (fixed version)
 | `classwork.py` | Student packets, returned files, approved answers |
 | `report.py` | Write the inventory and reports |
 | `schema.sql` | All tables, including those later phases will fill |
+| `site.py`, `templates/site*` | The public site: pages, search in the browser, the CSV download and the research brief (`site-brief*.js`). The brief is written only when the collection's `site.toml` has a `[brief]` table; it counts and draws in the visitor's browser and sends nothing anywhere |
 
 **Stable IDs.** `ohcp:marvinwolfgang:t0062` is collection, page and turn number. `turn_index.csv` stores a fingerprint of every turn. If a code change would move an ID, a test fails.
 

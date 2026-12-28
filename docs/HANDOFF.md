@@ -24,6 +24,8 @@
 
 **Public site:** `explorer site build` (needs Node for the search index; `--no-index` skips it), then `python3 -m http.server 8801 -d data/ohcp/site`. Wording lives in `collections/ohcp/site.toml`.
 
+**Research brief:** `brief/?q=word` on the public site (decisions 58 and 59). The generator writes it only when `site.toml` has a `[brief]` table. The page runs the search itself (`site-brief.js`, using `rank` and `table` from `search.js`), counts (`site-brief-count.js`) and draws (`site-brief-draw.js`); none of it touches the transcripts. `tests/brief_count.mjs` runs the counting outside a browser.
+
 **Rebuild:** `explorer fetch`, `explorer build`, `pytest`. For search by meaning: `pip install -e ".[meaning]"`, `explorer meaning`, then `explorer evaluate`. If a parser change is intended, review it, then run `explorer build --write-index`.
 
 **Following the official transcripts:** criminologystories.com is the version of record. Scott's RTX computer checks it daily at 6:30 (systemd timer `ohcp-follow.timer`, folder `~/.local/share/ohcp-follow`, set up by `follow/install.sh`) and carries changes to the dataset repository, Explorer and the public site. `explorer follow --check` only reports; `explorer follow --accept PAGE` publishes a held page after a person has looked. Notices arrive as a GitHub issue. Always `git pull` before editing: the follower commits to `main`. Never edit `turn_index.csv`, `passage_changes.csv` or `versions.csv` by hand.

@@ -36,7 +36,7 @@ def test_search_and_app_work_with_no_internet(db, col, no_internet):
 
 def test_nothing_the_user_opens_loads_from_the_internet():
     src = Collection().root / "src" / "explorer"
-    files = [*(src / "web").glob("*.*"), src / "templates" / "packet.html", src / "templates" / "site.css", src / "templates" / "site-search.js"]
+    files = [*(src / "web").glob("*.*"), src / "templates" / "packet.html", src / "templates" / "site.css", src / "templates" / "site-search.js", *(src / "templates").glob("site-brief*")]
     for p in files:
         t = p.read_text(encoding="utf-8")
         assert not re.search(r"""(src|href)\s*=\s*["']https?://[^"']*\.(js|css|woff2?)|@import|url\(\s*["']?https?:|import\(\s*["']https?:|fonts\.googleapis""", t), p.name
