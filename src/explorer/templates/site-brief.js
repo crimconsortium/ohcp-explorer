@@ -24,7 +24,11 @@ async function run(q) {
   try {
     const found = await rank(q);
     if (turn !== searching) return;
-    if (!found.hits.length) { say(`No passages found for “${shown(q)}”. Try another word or name.` + still, true); return; }
+    if (!found.hits.length) {
+      // An odd number of quotation marks leaves a phrase unfinished, and the search then finds nothing.
+      const odd = (q.match(/"/g) || []).length % 2;
+      say((odd ? `No passages found. The search has a quotation mark without its pair: ${esc(q)}. Add the other mark or take this one out.` : `No passages found for “${shown(q)}”. Try another word or name.`) + still, true); return;
+    }
     say(`Reading ${num(found.hits.length)} ${found.hits.length === 1 ? "passage" : "passages"}...`);
     const t = await table(q, found);
     if (turn !== searching) return;
@@ -38,8 +42,12 @@ async function run(q) {
 }
 $("#bf").addEventListener("submit", e => {
   e.preventDefault(); const q = $("#bq").value.trim();
-  history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : location.pathname); run(q);
+  // Each search is a step the Back button can return to.
+  if (q !== asked()) history.pushState(null, "", q ? "?q=" + encodeURIComponent(q) : location.pathname);
+  run(q);
 });
+const asked = () => (new URLSearchParams(location.search).get("q") || "").trim();
+addEventListener("popstate", () => { const q = asked(); $("#bq").value = q; if (q) run(q); else { searching++; say(""); } });
 { const q = (new URLSearchParams(location.search).get("q") || "").trim(); if (q) { $("#bq").value = q; run(q); } }
 
 // ---------- working out the brief and showing the controls ----------
@@ -154,18 +162,25 @@ async function paint() {
   const turn = ++drawing, w = words, m = model;
   await fontsReady([w.headline, w.sub, w.note, w.limitations, w.source, w.cite ? w.cite.before : "", ...m.bars.map(b => b.label), ...w.findings.map(f => f.t)].join(" "));
   if (turn !== drawing) return;
+  const img = $("#brief"), fw = $("#fitWarn");
+  // With nothing counted there is no picture to draw, and the page says why.
+  img.hidden = !m.n;
+  if (!m.n) {
+    fw.hidden = false; fw.textContent = m.mentions.length ? "Every row is left out, so there is nothing to draw. Untick “Leave out” on a row." : "Nothing is counted this way, so there is nothing to draw. Choose something else to count, or search for another word.";
+    $("#alt").value = ""; $("#altCount").textContent = ""; return;
+  }
   const fit = draw(canvas, m, w, 2);
   const problems = [];
   if (fit.overlap) problems.push("There is too much text to fit the page. Shorten the note or the findings.");
   if (fit.labelsCut) problems.push(`${fit.labelsCut === 1 ? "One row name is" : `${fit.labelsCut} row names are`} too long and ${fit.labelsCut === 1 ? "is" : "are"} cut short. Shorten ${fit.labelsCut === 1 ? "it" : "them"} under “Rows”.`);
   if (fit.numsCut) problems.push(`${fit.numsCut === 1 ? "A finding’s number is" : "Some of the findings’ numbers are"} too long for the space and ${fit.numsCut === 1 ? "is" : "are"} cut short.`);
   if (m.otherShown && !w.note.includes("*")) problems.push("The last row is marked * but the note no longer says what it stands for.");
-  const fw = $("#fitWarn"); fw.hidden = !problems.length; fw.textContent = problems.join(" ");
+  fw.hidden = !problems.length; fw.textContent = problems.join(" ");
   $("#alt").value = w.alt; $("#altCount").textContent = `${num(w.alt.length)} characters`;
   canvas.toBlob(b => {
     if (turn !== drawing || !b) return;
     blob = b; $("#save").disabled = false; $("#copyImg").disabled = false; const old = blobUrl; blobUrl = URL.createObjectURL(b);
-    const img = $("#brief"); img.src = blobUrl; img.alt = w.alt; if (old) setTimeout(() => URL.revokeObjectURL(old), 2000);
+    img.src = blobUrl; img.alt = w.alt; if (old) setTimeout(() => URL.revokeObjectURL(old), 2000);
   }, "image/png");
 }
 const slug = () => (data.query.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 60) || "search");

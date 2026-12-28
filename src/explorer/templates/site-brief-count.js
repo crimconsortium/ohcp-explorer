@@ -26,9 +26,11 @@ export function results(rows, query, words, date = new Date()) {
 // ---------- what was searched for ----------
 const WORD = /[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu;
 const bare = w => w.replace(/['’]s?$/i, "");
+// Words are compared in lower case and without accents, as the search does: "José" finds "Jose".
+const lower = s => s.toLowerCase().normalize("NFD").replace(/\p{M}+/gu, "");
 // "courts" also finds "court", as the Explorer does, so the shared beginning of the word is what is matched.
 function root(w) {
-  w = bare(w.toLowerCase());
+  w = lower(bare(w));
   if (w.length > 4 && w.endsWith("ies")) return w.slice(0, -3);
   if (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) return w.slice(0, -1);
   return w;
@@ -40,7 +42,7 @@ export function parseQuery(q) {
   const words = [...new Set(all.filter(w => w.length > 1 && !STOP.has(w)))];
   return { phrases, words, all };
 }
-const pattern = s => (s.match(WORD) || []).map(w => ({ word: bare(w.toLowerCase()), root: root(w) }));
+const pattern = s => (s.match(WORD) || []).map(w => ({ word: lower(bare(w)), root: root(w) }));
 // The choices offered under "What to count".
 export function countOptions(q) {
   const { phrases, words, all } = parseQuery(q), out = [];
@@ -57,7 +59,7 @@ export function tokenize(text) {
   while ((m = WORD.exec(text))) out.push({ t: m[0], s: m.index, e: m.index + m[0].length });
   return out;
 }
-const hit = (tok, p) => { const w = bare(tok.t.toLowerCase()); return p.word.length <= 3 ? w === p.word : w.startsWith(p.root); };
+const hit = (tok, p) => { const w = lower(bare(tok.t)); return p.word.length <= 3 ? w === p.word : w.startsWith(p.root); };
 export function findMentions(rows, option) {
   const mentions = [];
   rows.forEach(r => {
@@ -97,7 +99,7 @@ function settle(options, rows) {
   rows.forEach(r => {
     const toks = r._toks || (r._toks = tokenize(r.text));
     toks.forEach((t, i) => {
-      const w = bare(t.t.toLowerCase()), typed = want.get(w), short = shorts.get(w);
+      const w = lower(bare(t.t)), typed = want.get(w), short = shorts.get(w);
       if (short) short.short++;
       if (typed) { typed.all.push(upper(t.t)); if (!sentenceStart(r.text, toks, i)) typed.inside.push(upper(t.t)); }
     });
@@ -116,11 +118,11 @@ export function looksLikeName(mentions) {
 const spaceOnly = s => /^[ \u00a0]+$/.test(s);
 const proper = t => upper(t) && !NOT_NAME.has(t.toLowerCase());
 // Words that follow a name to make a thing, not a person ("Lee Award", "Lee School").
-const THING = new Set(["award","awards","address","index","center","centre","school","university","college","institute","department","police","area","project","law","park","circle","street","avenue","county","city","hall","prize","lecture","medal","fellowship","chair","professor","distinguished","foundation","society","association","commission","committee","report","study","studies","program","programme","court","prison","jail","tribune","times","press","review","journal","state","hospital","library","building","house","road","river","lake","airport","heights","school's"]);
+const THING = new Set(["war","wars","award","awards","address","index","center","centre","school","university","college","institute","department","police","area","project","law","park","circle","street","avenue","county","city","hall","prize","lecture","medal","fellowship","chair","professor","distinguished","foundation","society","association","commission","committee","report","study","studies","program","programme","court","prison","jail","tribune","times","press","review","journal","state","hospital","library","building","house","road","river","lake","airport","heights","school's"]);
 // Gives each mention the fuller name it is part of ("Ann Lee", "Lee Park"), or says there is none.
 export function nameOf(m, forms, T) {
   const { text, _toks: toks } = m.row, i = m.ti, own = bare(toks[i].t), possessive = /['’]s?$/i.test(toks[i].t);
-  if (!forms.has(own.toLowerCase())) return { key: cap(own), kind: "longer" };
+  if (!forms.has(lower(own))) return { key: cap(own), kind: "longer" };
   const gap = (a, b) => text.slice(toks[a].e, toks[b].s);
   // A title runs on to its last title word: "Lee Distinguished Alumni Award", not "Lee Distinguished".
   const named = (key, second, at) => {
@@ -195,7 +197,7 @@ export function analyze(data, settings = {}) {
   // "Any of the words" counts different words together, so it is never treated as one name.
   const isName = !option.any && looksLikeName(mentions);
   const base = option.patterns[0][0].root, typed = option.patterns[0][0].word;
-  const forms = new Set([typed, base, base + "s", base + "es"]), lowerOf = m => bare(m.row._toks[m.ti].t).toLowerCase();
+  const forms = new Set([typed, base, base + "s", base + "es"]), lowerOf = m => lower(bare(m.row._toks[m.ti].t));
   const T = isName ? cap(mostCommon(mentions.filter(m => lowerOf(m) === typed).map(m => bare(m.row._toks[m.ti].t))) || mostCommon(mentions.filter(m => lowerOf(m) === base).map(m => bare(m.row._toks[m.ti].t))) || typed) : option.term;
   const Tq = isName ? T : (option.any ? list(option.any.map(w => `“${w}”`), "or") : `“${T}”`);
 
@@ -203,20 +205,23 @@ export function analyze(data, settings = {}) {
   const assumed = []; let person = false;
   if (isName) {
     mentions.forEach(m => { const r = nameOf(m, forms, T); m.auto = r.key; m.kind = r.kind; m.assumed = false; });
-    // A person's name mostly comes with another name beside it; a place ("Paris") mostly stands alone or sits in titles.
+    // A person's name often comes with another name beside it; a place ("Paris") mostly stands alone or sits in titles.
     const k = { first: 0, last: 0, thing: 0 }; mentions.forEach(m => { if (m.kind in k) k[m.kind]++; });
-    person = k.first + k.last > 0 && k.first + k.last >= k.thing / 2;
+    // When in doubt the word is not called a person: "mentions of Berkeley" is true of a person too, and "Berkeleys" is false of a place.
+    const named = k.first + k.last, alone = mentions.filter(m => m.kind === "alone").length;
+    person = named > 0 && named >= k.thing / 2 && named >= (named + alone + k.thing) / 4;
     if (settings.assume && person) {
       const full = new Map();   // interview -> the fully named people in it
       mentions.forEach(m => { if (m.kind === "first" || m.kind === "last") { const k = m.row.interview; if (!full.has(k)) full.set(k, new Set()); full.get(k).add(m.auto); } });
       mentions.forEach(m => {
         if (m.auto !== BARE) return;
-        const title = m.row.interview, inTitle = tokenize(title).some(t => forms.has(bare(t.t).toLowerCase())), f = full.get(title);
+        const title = m.row.interview, inTitle = tokenize(title).some(t => forms.has(lower(bare(t.t)))), f = full.get(title);
         const guess = inTitle ? title : f && f.size === 1 ? [...f][0] : null;
         if (guess) { m.auto = guess; m.assumed = true; assumed.push(m); }
       });
     }
   }
+  const an = /^[aeiou]/i.test(T) ? "an" : "a";
   const Tp = person ? pluralName(T) : `mentions of ${Tq}`;
   const bareLabel = person ? `${T}, no second name` : `${T} on its own`;
   // For a place the split by name goes last, and the count by interview comes first.
@@ -272,16 +277,16 @@ export function analyze(data, settings = {}) {
   // facts used in the findings and the note
   const withWord = data.rows.filter(r => r._count > 0), without = data.rows.filter(r => !r._count);
   const patWords = option.patterns.map(p => p.map(x => x.root));
-  const inSpeaker = r => { const tk = tokenize(r.speaker).map(t => bare(t.t.toLowerCase())); return patWords.some(p => p.every(w => tk.some(t => t.startsWith(w)))); };
+  const inSpeaker = r => { const tk = tokenize(r.speaker).map(t => lower(bare(t.t))); return patWords.some(p => p.every(w => tk.some(t => t.startsWith(w)))); };
   const speakerOnly = without.filter(inSpeaker).length, related = without.length - speakerOnly;
   const cRows = new Set(counted.map(m => m.row)), speakers = new Set([...cRows].map(r => r.speaker)), interviews = new Set([...cRows].map(r => r.interview));
   const years = [...cRows].map(r => +r.year).filter(y => y > 1800); let y0 = Infinity, y1 = -Infinity; years.forEach(y => { if (y < y0) y0 = y; if (y > y1) y1 = y; });
   const roleCount = {}; counted.forEach(m => { roleCount[m.row.role] = (roleCount[m.row.role] || 0) + 1; });
   const perRow = new Map(); counted.forEach(m => perRow.set(m.row, (perRow.get(m.row) || 0) + 1));
   const record = [...perRow.entries()].sort((a, b) => b[1] - a[1] || a[0].i - b[0].i)[0];
-  const selfSaid = isName ? counted.filter(m => tokenize(m.row.speaker).some(t => forms.has(bare(t.t).toLowerCase()))).length : 0;
+  const selfSaid = isName ? counted.filter(m => tokenize(m.row.speaker).some(t => forms.has(lower(bare(t.t))))).length : 0;
   const kinds = { first: 0, last: 0, alone: 0, longer: 0, thing: 0 }; if (isName) counted.forEach(m => kinds[m.kind]++);
-  const seen = new Map(); counted.forEach(m => { const f = m.form.toLowerCase(); if (!seen.has(f)) seen.set(f, { n: 0, as: m.form }); seen.get(f).n++; });
+  const seen = new Map(); counted.forEach(m => { const f = lower(m.form); if (!seen.has(f)) seen.set(f, { n: 0, as: m.form }); seen.get(f).n++; });
   const plain = new Set(option.patterns.flatMap(p => { const w = p.map(x => x.word).join(" "), r = p.map(x => x.root).join(" "); return [w, r, w + "s", r + "s", r + "es", r + "ies"]; }));
   const longer = [...seen.entries()].filter(([f]) => !plain.has(f)).sort((a, b) => b[1].n - a[1].n);
 
@@ -292,7 +297,7 @@ export function analyze(data, settings = {}) {
   const noun = person && dim.id === "name" ? Tp : isName ? `mentions of ${T}` : Tp;
   const most = top ? Math.ceil(100 * top.count / n - 1e-9) : 0;      // rounded up, so that "no more than" is true
   let headline;
-  if (!n) headline = `No ${noun} were found ${where}`;
+  if (!n) headline = mentions.length ? `All ${num(mentions.length)} ${s(mentions.length, "mention was", "mentions were")} left out of this count` : `No ${noun} were found ${where}`;
   else if (dim.id === "name") {
     if (!person) {
       const what = top.bare ? `give ${T} on its own` : `are to “${top.label}”`;
@@ -317,7 +322,7 @@ export function analyze(data, settings = {}) {
 
   // ----- three findings -----
   const findings = [];
-  findings.push({ n: num(cRows.size), t: `${s(cRows.size, "passage")} ${person ? `mentioned a ${T}` : isName ? `mentioned ${T}` : `contained ${Tq}`}, from ${plural(speakers.size, "speaker")} across ${plural(interviews.size, "interview")}.` });
+  findings.push({ n: num(cRows.size), t: `${s(cRows.size, "passage")} ${person ? `mentioned ${an} ${T}` : isName ? `mentioned ${T}` : `contained ${Tq}`}, from ${plural(speakers.size, "speaker")} across ${plural(interviews.size, "interview")}.` });
   if (isName && n) {
     const parts = [[kinds.first, person ? `were first names` : `came before another name`], [kinds.last, person ? `were last names` : `came after another name`], [kinds.alone, `stood alone`], [kinds.longer, `were part of a longer word`], [kinds.thing, `were part of a title or place name`]].filter(p => p[0]).sort((a, b) => b[0] - a[0]).slice(0, 3);
     findings.push({ n: pc(parts[0][0], n) + "%", t: `of ${Tp} ${parts[0][1]}${parts.length > 1 ? `; ${list(parts.slice(1).map(p => `${pc(p[0], n)}% ${p[1]}`))}` : ""}.` });
@@ -327,7 +332,7 @@ export function analyze(data, settings = {}) {
   }
   if (selfSaid) findings.push({ n: num(selfSaid), t: `${s(selfSaid, "time")} the word was said by a speaker named ${T}.` });
   else if (record && record[1] > 1) findings.push({ n: num(record[1]), t: `${person ? pluralName(T) : "mentions"} in a single passage is the most recorded (${record[0].speaker}${record[0].year ? ", " + record[0].year : ""}).` });
-  else if (years.length) findings.push({ n: String(y0), t: `is the year of the earliest interview ${person ? `to mention a ${T}` : isName ? `to mention ${T}` : `to contain ${Tq}`}${y1 > y0 ? `; the most recent is ${y1}` : ""}.` });
+  else if (years.length) findings.push({ n: String(y0), t: `is the year of the earliest interview ${person ? `to mention ${an} ${T}` : isName ? `to mention ${T}` : `to contain ${Tq}`}${y1 > y0 ? `; the most recent is ${y1}` : ""}.` });
 
   const limitations = `The effect of ${isName ? T : Tq} on ${W.field} cannot be estimated from these data. Further research is needed.`;
 
@@ -364,7 +369,7 @@ export function analyze(data, settings = {}) {
   const sum = bars.reduce((a, b) => a + b.pct, 0);
   if (n && sum !== 100 && (otherShown || !others.length)) note.push("Percentages do not sum to 100 because of rounding.");
   const author = (settings.author || "").trim();
-  if (person && author && tokenize(author).some(t => forms.has(bare(t.t).toLowerCase()))) note.push(`Disclosure: the author is one of the ${pluralName(T)}.`);
+  if (person && author && tokenize(author).some(t => forms.has(lower(bare(t.t))))) note.push(`Disclosure: the author is one of the ${pluralName(T)}.`);
 
   const d = data.date, url = `https://${W.domain}/?q=` + encodeURIComponent(data.query).replace(/%20/g, "+");
   const source = `${W.site} search for “${data.query.replace(/"/g, "")}”, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()} (${W.domain}). ${W.credit} Transcripts: ${W.license}.`;

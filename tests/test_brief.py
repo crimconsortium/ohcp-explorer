@@ -105,17 +105,17 @@ def test_brief_counts_agree_with_a_separate_count(lab, tmp_path):
 
 @node
 def test_brief_groups_names_and_says_what_the_author_changed(tmp_path):
-    rows = [row("I met Ann Hart in 1970, and Hart H. Park was there. Hart's book came later."), row("Then Hart Park said no.", "Hart Park", "Hart Park"), row("Hart left.", "Bo Chan", "Hart Park", "interviewer"),
-            row("The Hart Distinguished Alumni Award went to Mary Hart.", "Bo Chan", "Mary Hart"), row("Nothing to see here.", "Hart Park", "Hart Park"), row("We drove to Hartford with Hart Park. Hartford!", "Bo Chan", "Bo Chan")]
+    rows = [row("I met Ann Hart in 1970, and Hart H. Bell was there. Hart's book came later."), row("Then Hart Bell said no.", "Hart Bell", "Hart Bell"), row("Hart left.", "Bo Chan", "Hart Bell", "interviewer"),
+            row("The Hart Distinguished Alumni Award went to Mary Hart.", "Bo Chan", "Mary Hart"), row("Nothing to see here.", "Hart Bell", "Hart Bell"), row("We drove to Hartford with Hart Bell. Hartford!", "Bo Chan", "Bo Chan")]
     job = {"rows": rows, "query": "hart", "words": WORDS}
     plain, guess, moved, out, cited, short = briefs(tmp_path, [
         job, job | {"settings": {"assume": True}}, job | {"settings": {"renames": {"Mary Hart": "Ann Hart"}, "overrides": {"2": "Ann Hart"}}}, job | {"settings": {"hidden": ["Hartford"]}},
         job | {"edits": {"headline": "  ", "note": "Mine."}, "author": "Hart, A."}, {"rows": [row("Lee Park went to Leeds. Lee's idea.")], "query": "lee", "words": WORDS}])
-    assert plain["person"] and dict(plain["groups"]) == {"Hart Park": 3, "Hart, no second name": 2, "Hartford": 2, "Ann Hart": 1, "Mary Hart": 1, "Hart Distinguished Alumni Award": 1}
+    assert plain["person"] and dict(plain["groups"]) == {"Hart Bell": 3, "Hart, no second name": 2, "Hartford": 2, "Ann Hart": 1, "Mary Hart": 1, "Hart Distinguished Alumni Award": 1}
     assert plain["n"] == 10 and plain["stats"]["speakerOnly"] == 1 and plain["stats"]["results"] == 6 and "“Hartford” (n = 2)" in plain["words"]["note"]
-    # The guess: "Hart left." is in the Hart Park interview, and "Hart's book" is in the Ann Hart interview.
+    # The guess: "Hart left." is in the Hart Bell interview. "Hart's book" stays unassigned: its interview is with neither Hart and names two in full.
     g = dict(guess["groups"])
-    assert g["Hart Park"] == 4 and g["Ann Hart"] == 2 and "Hart, no second name" not in g and "was taken to be the Hart the interview is with" in guess["words"]["note"] and "(n = 2)" in guess["words"]["note"]
+    assert g["Hart Bell"] == 4 and g["Ann Hart"] == 1 and g["Hart, no second name"] == 1 and "was taken to be the Hart the interview is with" in guess["words"]["note"] and "(n = 1)" in guess["words"]["note"]
     assert dict(moved["groups"])["Ann Hart"] == 3 and "1 mention was assigned by the author after reading the passage" in moved["words"]["note"]
     assert out["n"] == 8 and "Leaves out 2 mentions at the author’s choice (Hartford)" in out["words"]["note"]
     assert cited["words"]["headline"] == plain["words"]["headline"] and cited["words"]["note"] == "Mine."      # an emptied headline goes back to the suggested one
@@ -178,3 +178,14 @@ def test_brief_headline_never_overstates_a_share(tmp_path):
     nearly, flat = briefs(tmp_path, [{"rows": rows, "query": "mentor", "words": WORDS}, {"rows": spread, "query": "mentor", "words": WORDS}])
     assert nearly["words"]["headline"].startswith("Nearly all mentions")      # 199 of 200 is not "All"
     assert flat["n"] == 407 and flat["bars"][0][2] == "7%" and flat["words"]["headline"].startswith("No single interview accounts for more than 8% of")
+
+
+@node
+def test_brief_folds_accents_and_does_not_call_a_place_a_person(tmp_path):
+    jose = [row("Jose Diaz came, and José too. San José was far."), row("Joseph stayed.")]
+    town = [row("We were at Berkeley then.", "Bo Chan", f"Person {i}") for i in range(20)] + [row("Bishop Berkeley and Berkeley Hills came up. An Avery Olin visit.", "Bo Chan", "Person 1")]
+    accent, plain, place, vowel = briefs(tmp_path, [{"rows": jose, "query": "José", "words": WORDS, "settings": {"dim": "form"}}, {"rows": jose, "query": "Jose", "words": WORDS, "settings": {"dim": "form"}},
+                                                    {"rows": town, "query": "Berkeley", "words": WORDS}, {"rows": town, "query": "Olin", "words": WORDS}])
+    assert accent["n"] == plain["n"] == 4 and accent["groups"] == plain["groups"]      # as the search does: with or without the accent
+    assert place["name"] and not place["person"] and place["dim"] == "interview" and "Berkeleys" not in json.dumps(place, ensure_ascii=False)      # 2 of 22 come with another name: not enough to say "person"
+    assert vowel["person"] and "mentioned an Olin" in json.dumps(vowel["words"], ensure_ascii=False)
