@@ -78,7 +78,7 @@ TOGGLE = ('<button class="theme" type="button" data-theme-toggle aria-label="Swi
 def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str = "", search: bool = False, path: str | None = None, head: str = "") -> str:
     up = "../" * depth
     url = f"https://{s['domain']}/{here if path is None else path}"
-    nav = [("", "Search"), ("interviews/", "Interviews"), ("beta/", "About the beta"), ("help/", "Help improve it"), ("about/", "About")]
+    nav = [("", "Search"), ("interviews/", "Interviews"), ("help/", "Help improve it"), ("about/", "About")]
     links = "".join(f'<a href="{up}{h}"{" aria-current=\"page\"" if h == here else ""}>{esc(n)}</a>' for h, n in nav)
     family = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' for n, u in s.get("family", {}).items())
     family = f'<section class="family" aria-label="{esc(s["family_heading"])}"><h2>{esc(s["family_heading"])}</h2><ul>{family}</ul></section>' if family else ""
@@ -93,7 +93,7 @@ def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str =
 <link rel="icon" href="{up}icon.svg" type="image/svg+xml"><link rel="icon" href="{up}favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}site.css"><script src="{up}theme.js"></script>{head_search}{head}</head><body>
 <a class="skip" href="#main">Skip to content</a>
-{banner}<header><div class="bar"><a class="name" href="{up}">{esc(s['title'])} <span class="beta">Beta</span></a><nav aria-label="Main">{links}</nav>{TOGGLE}</div></header>
+{banner}<header><div class="bar"><a class="name" href="{up}">{esc(s['title'])}</a><nav aria-label="Main">{links}</nav>{TOGGLE}</div></header>
 <main id="main">{body}</main>
 <footer>{family}<p>{esc(s['attribution'])} Transcripts: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">{esc(s['license'])}</a>. No accounts, no tracking.</p><p>Built from transcripts version {esc(s['commit'][:12])} on {esc(s['built'])}.</p></footer>
 </body></html>"""
@@ -270,7 +270,6 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
     fill = lambda t: re.sub(r"\{(\w+)\}", lambda m: str(nums.get(m[1], m[0])), t)
     s["description_text"] = fill(s["description"])
     home = f"""<section class="hero"><h1>{esc(s['tagline'])}</h1>{prose(fill(s['intro']))}</section>
-<div class="betabox">{prose(fill(s['beta']))}</div>
 <section aria-label="Search the interviews"><form id="sf" role="search"{f' data-brief="{esc(s["brief"]["button"])}"' if s.get("brief") else ""}><label for="q" class="vh">Search the interviews</label><input id="q" type="search" autocomplete="off" placeholder="{esc(s['search_placeholder'])}"><button type="submit">Search</button></form>
 {f'<p class="pick">{subject_choice(cat, "subject", "Search only interviews about")}</p>' if cat["subjects"] else ""}<p class="hint">Use "quotation marks" for an exact phrase. Results are passages to read, not a count of views.</p><div id="out" aria-live="polite"></div>
 <noscript><p>Search needs JavaScript. You can still <a href="interviews/">browse every interview</a>.</p></noscript></section>"""
@@ -278,7 +277,7 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
     rows = "".join(f'<li data-slug="{esc(iv["slug"])}"><a href="../i/{esc(iv["slug"])}/">{esc(iv["name"])}</a> <span class="meta">{esc(", ".join(map(str, y)))}</span></li>' for iv, y, _ in listing)
     by_subject = f'<div class="pick" id="pick" hidden>{subject_choice(cat, "subject", "Subject")}<p role="status" id="picked"></p></div>' if cat["subjects"] else ""
     pages = {"interviews": ("Interviews", f"<h1>Interviews</h1><p>{len(listing)} interviews, A to Z.</p>{by_subject}<ul class=\"list\">{rows}</ul>", "interviews/"),
-             "beta": ("About the beta", "<h1>About the beta</h1>" + prose(fill(s["beta_page"])), "beta/"),
+             "beta": ("What is limited, and how it will improve", "<h1>What is limited, and how it will improve</h1>" + prose(fill(s["beta_page"])), "beta/"),
              "help": ("Help improve it", "<h1>Help improve it</h1>" + prose(fill(s["help_page"])), "help/"),
              "about": ("About", "<h1>About</h1>" + prose(fill(s["about_page"])), "about/")}
     for key, (title, body, here) in pages.items():

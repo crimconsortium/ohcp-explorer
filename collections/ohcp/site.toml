@@ -22,16 +22,12 @@ The [Oral History of Criminology Project](https://www.criminologystories.com) re
 Every result is the speaker's own words, with a link to the full interview and its video.
 """
 
-beta = """
-**This is a beta.** We are releasing it early, on purpose, so you can use it now and help make it better. All {turns} passages are shown; {noticed} carry a note where the speaker's name or a word may be wrong. Starting in spring 2027, graduate students will check speaker names, search results and AI answers. [What is limited, and how it will improve](beta/).
-"""
-
 beta_page = """
 ## Why release it now
 
 A tool like this gets better when people use it and tell us where it falls short. Releasing early lets researchers, teachers and students use the interviews today, and lets every report and every class review improve it in public.
 
-## What is limited
+## The limits today
 
 1. **Some speaker names may be wrong.** Transcripts sometimes put an answer under the wrong name. Software found the likely cases, and {noticed} passages carry a note until people check them.
 2. **Search matches words, not ideas.** It finds passages that use your words. Asked where someone went to school, it can miss "I did my undergraduate work at Utah", because "school" never appears. Try other words, or browse the interview.
