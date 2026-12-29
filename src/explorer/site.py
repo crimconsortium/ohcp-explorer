@@ -79,21 +79,23 @@ def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str =
     up = "../" * depth
     url = f"https://{s['domain']}/{here if path is None else path}"
     nav = [("", "Search"), ("interviews/", "Interviews"), ("help/", "Help improve it"), ("about/", "About")]
-    links = "".join(f'<a href="{up}{h}"{" aria-current=\"page\"" if h == here else ""}>{esc(n)}</a>' for h, n in nav)
+    links = "".join(f'<a href="{up}{h}"{" aria-current=\"page\"" if h == here and path is None else ""}>{esc(n)}</a>' for h, n in nav)
     family = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' for n, u in s.get("family", {}).items())
     family = f'<section class="family" aria-label="{esc(s["family_heading"])}"><h2>{esc(s["family_heading"])}</h2><ul>{family}</ul></section>' if family else ""
     full = esc(title if title == s["title"] else f"{title} | {s['title']}")
     banner = f'<aside class="strip" aria-label="Notice about this site"><p><strong>{esc(s["banner_lead"])}</strong> {esc(s["banner"])} <a href="{up}beta/">{esc(s["banner_link"])}</a></p></aside>\n' if s.get("banner") else ""
+    look = s.get("design", {})
+    styles = "".join(f'<link rel="stylesheet" href="{up}design/{esc(f)}">' for f in look.get("styles", []))
     head_search = f'<script type="module" src="{up}search.js"></script>' if search else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{full}</title><meta name="description" content="{esc(desc or s['description_text'])}">
 <meta property="og:title" content="{full}"><meta property="og:description" content="{esc(desc or s['description_text'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}">
-<meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{look.get('theme_light', '#f7f5f1')}" media="(prefers-color-scheme: light)"><meta name="theme-color" content="{look.get('theme_dark', '#000000')}" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{up}icon.svg" type="image/svg+xml"><link rel="icon" href="{up}favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
-<link rel="stylesheet" href="{up}site.css"><script src="{up}theme.js"></script>{head_search}{head}</head><body>
+<link rel="stylesheet" href="{up}site.css"><script src="{up}theme.js"></script>{head_search}{head}{styles}</head><body>
 <a class="skip" href="#main">Skip to content</a>
-{banner}<header><div class="bar"><a class="name" href="{up}">{esc(s['title'])}</a><nav aria-label="Main">{links}</nav>{TOGGLE}</div></header>
+{banner}{look.get("strip_html", "")}<header><div class="bar"><a class="name" href="{up}">{esc(s['title'])}</a><nav aria-label="Main">{links}</nav>{TOGGLE}</div></header>
 <main id="main">{body}</main>
 <footer>{family}<p>{esc(s['attribution'])} Transcripts: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">{esc(s['license'])}</a>. No accounts, no tracking.</p><p>Built from transcripts version {esc(s['commit'][:12])} on {esc(s['built'])}.</p></footer>
 </body></html>"""
@@ -219,6 +221,10 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
     counts = Counter(status.values())
     shown_words = 0
     listing, records = [], []
+    if s.get("design"):                        # the collection's own look, kept beside its site.toml
+        folder = col.dir / s["design"]["folder"]
+        s["design"]["strip_html"] = (folder / s["design"]["strip"]).read_text(encoding="utf-8") if s["design"].get("strip") else ""
+        shutil.copytree(folder, out / "design", ignore=shutil.ignore_patterns("*.html", "*.ico", "icon.svg", "apple-touch-icon.png"))
     s |= {"attribution": col.cfg["attribution"], "license": col.cfg["data_license"], "commit": col.commit, "built": date.today().isoformat()}
     for iv in interviews:
         recs = db.execute("SELECT * FROM recording WHERE interview_id=? AND has_transcript=1 ORDER BY position", (iv["id"],)).fetchall()
@@ -297,7 +303,8 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
         (out / "topics.json").write_text(json.dumps({k: {"name": v["name"], "subjects": v["subjects"], "keywords": v["keywords"]} for k, v in shown.items()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     shutil.copy(CSS.with_name("site-theme.js"), out / "theme.js")
     for name in ("icon.svg", "favicon.ico", "apple-touch-icon.png"):
-        shutil.copy(CSS.with_name(name), out / name)
+        own = col.dir / s["design"]["folder"] / name if s.get("design") else CSS
+        shutil.copy(own if own.name == name and own.exists() else CSS.with_name(name), out / name)
     shutil.copytree(CSS.with_name("fonts"), out / "fonts", dirs_exist_ok=True)
     (out / "CNAME").write_text(s["domain"] + "\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")

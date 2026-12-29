@@ -93,7 +93,7 @@ def test_transcript_text_cannot_become_page_code():
 
 def test_abstracts_and_subjects_show_only_when_asked_and_match_the_dataset(lab):
     c, db = lab
-    build_site(db, c, index=False)
+    build_site(db, c, index=False, topics=False)
     out = c.data / "site"
     assert not (out / "topics.json").exists() and 'id="subject"' not in (out / "index.html").read_text(encoding="utf-8")
     from explorer.catalog import catalog

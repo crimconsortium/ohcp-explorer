@@ -87,6 +87,15 @@ AI helped write this software, under human direction. No AI wrote or changed any
 
 family_heading = "More from CrimConsortium"
 
+# The look: files in the design folder beside this file. Styles load after the site's own, in this order; strip is a line of
+# links above the header; icon.svg, favicon.ico and apple-touch-icon.png there replace the built-in ones. Remove this table for the built-in look.
+[design]
+folder = "design"
+styles = ["ohcp-design.css", "explorer.css"]
+strip = "strip.html"
+theme_light = "#ffffff"
+theme_dark = "#141414"
+
 [family]
 CrimConsortium = "https://crimconsortium.com/"
 CrimRxiv = "https://www.crimrxiv.com"
@@ -124,7 +133,7 @@ field = "criminology"
 # Each interview's abstract and keywords, and the subject filters. They come from the dataset; only the wording around them is here.
 # show = false keeps them off the public site. To make a test copy with them: explorer site build --topics
 [topics]
-show = false
+show = true
 abstract_heading = "About this interview"
 keywords_heading = "Keywords"
 note = "The abstract and keywords were drafted with AI from the transcript. People have not yet checked all of them."
