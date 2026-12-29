@@ -6,6 +6,7 @@ import sqlite3
 from pathlib import Path
 
 from . import __version__
+from .catalog import tables
 from .config import Collection
 from .parse import parse, spoken_words
 from .source import sha256, verify
@@ -121,10 +122,11 @@ def build(col: Collection, before: tuple[str, dict[str, str]] | None = None) -> 
                    (rel, sha256(path.read_bytes()), "pdf", "excluded" if ok else "unresolved",
                     "PDF copy of a transcript. Kept for checking only, never counted." if ok else "No transcript with this name.",
                     iid if ok else None, None))
-    for key in ("videos_csv", "interviews_csv"):
-        path = col.source / c["source"][key]
+    for key, rel in tables(col).items():
+        path = col.source / rel
         db.execute("INSERT INTO source_file VALUES (?,?,?,?,?,?,?)",
-                   (c["source"][key], sha256(path.read_bytes()), "metadata", "excluded", "Used to cross-check counts.", None, None))
+                   (rel, sha256(path.read_bytes()), "metadata", "excluded",
+                    "Used to cross-check counts." if key in ("videos_csv", "interviews_csv") else "Shown beside the interviews, never counted as transcript.", None, None))
     if before:
         record(col, before[0], changes)
     run_checks(db, col)

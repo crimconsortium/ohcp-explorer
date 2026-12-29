@@ -88,3 +88,21 @@ def test_transcript_text_cannot_become_page_code():
     for bad in ("javascript:alert(1)", "JaVaScRiPt:x", "data:text/html,x"):
         assert "href" not in inline(f"[x]({bad})")
     assert inline("[a](beta/)") == '<a href="beta/">a</a>'
+
+
+def test_abstracts_and_subjects_show_only_when_asked_and_match_the_dataset(lab):
+    c, db = lab
+    build_site(db, c, index=False)
+    out = c.data / "site"
+    assert not (out / "topics.json").exists() and 'id="subject"' not in (out / "index.html").read_text(encoding="utf-8")
+    from explorer.catalog import catalog
+    cat = catalog(c)
+    build_site(db, c, index=False, topics=True)
+    t = json.loads((out / "topics.json").read_text(encoding="utf-8"))
+    assert len(t) == len(list((out / "i").iterdir()))
+    for slug, x in t.items():
+        assert x["keywords"] == cat["pages"][slug]["keywords"] and x["subjects"]
+        page = (out / "i" / slug / "index.html").read_text(encoding="utf-8")
+        assert "drafted with AI" in page and page.count('?keyword=') == len(x["keywords"])
+    names = {r["filters"]["interview"][0] for r in json.loads((c.data / "site_records.json").read_text(encoding="utf-8"))}
+    assert {x["name"] for x in t.values()} == names          # the subject filter and the search use the same names

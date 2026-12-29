@@ -17,6 +17,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
+from .catalog import catalog
 from .config import Collection
 from .release import decisions, load_filter, require_approval
 
@@ -168,6 +169,20 @@ def brief_page(s: dict) -> str:
 <script type="application/json" id="brief-words">{data}</script>"""
 
 
+def topic_block(c: dict | None, words: dict) -> str:
+    """An interview's abstract and keywords, as the dataset has them. Each keyword opens the list of interviews that share it."""
+    if not c or not (c["abstract"] or c["keywords"]):
+        return ""
+    keys = "".join(f'<li><a href="../../interviews/?keyword={quote(k)}">{esc(k)}</a></li>' for k in c["keywords"])
+    return (f'<section class="topics" aria-label="About this interview"><h2>{esc(words["abstract_heading"])}</h2><p class="abstract">{esc(c["abstract"])}</p>'
+            f'<h3>{esc(words["keywords_heading"])}</h3><ul class="keys">{keys}</ul><p class="hint">{inline(words["note"])}</p></section>')
+
+
+def subject_choice(cat: dict, ident: str, label: str) -> str:
+    return (f'<label for="{ident}">{esc(label)}</label> <select id="{ident}"><option value="">All subjects</option>'
+            + "".join(f'<option>{esc(x)}</option>' for x in cat["subjects"]) + "</select>")
+
+
 def write_passages(records: list, out: Path, col: Collection, s: dict) -> None:
     """passages.json: what "Download all results" writes, one row for each search record, keyed by the ID Pagefind gives it.
 
@@ -184,11 +199,13 @@ def write_passages(records: list, out: Path, col: Collection, s: dict) -> None:
                                                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None, index: bool = True) -> dict:
+def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None, index: bool = True, topics: bool | None = None) -> dict:
     rules = load_filter(col)
     require_approval(rules)                    # before anything is written
     status = decisions(db, rules)
     s = tomllib.loads((col.dir / "site.toml").read_text(encoding="utf-8"))
+    words = s.get("topics", {})                # abstracts, keywords and subjects; `topics` overrides the switch in site.toml, for a test copy
+    cat = catalog(col) if words and (words["show"] if topics is None else topics) else {"pages": {}, "subjects": []}
     out = out or col.data / "site"
     if out.exists():
         shutil.rmtree(out)
@@ -240,7 +257,7 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
         held_here = sum(status[t["id"]] == "withhold" for t in turns)
         head = f"""<p class="crumbs"><a href="../../interviews/">Interviews</a></p><h1>{esc(iv['name'])}</h1>
 <p class="meta">{esc(', '.join(map(str, years)))}{' · ' if years else ''}<a href="{esc(iv['page_url'])}">{esc(s['source_link_text'])}</a>{f' · {held_here} passage{"s" if held_here != 1 else ""} held back for review' if held_here else ''}</p>
-<p class="hint">A transcript can be wrong. Check the recording before quoting.</p>"""
+<p class="hint">A transcript can be wrong. Check the recording before quoting.</p>{topic_block(cat["pages"].get(iv["slug"]), words)}"""
         body = f'<article>{head}{"".join(parts)}</article>'
         d = out / "i" / iv["slug"]
         d.mkdir()
@@ -254,17 +271,18 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
     home = f"""<section class="hero"><h1>{esc(s['tagline'])}</h1>{prose(fill(s['intro']))}</section>
 <div class="betabox">{prose(fill(s['beta']))}</div>
 <section aria-label="Search the interviews"><form id="sf" role="search"{f' data-brief="{esc(s["brief"]["button"])}"' if s.get("brief") else ""}><label for="q" class="vh">Search the interviews</label><input id="q" type="search" autocomplete="off" placeholder="{esc(s['search_placeholder'])}"><button type="submit">Search</button></form>
-<p class="hint">Use "quotation marks" for an exact phrase. Results are passages to read, not a count of views.</p><div id="out" aria-live="polite"></div>
+{f'<p class="pick">{subject_choice(cat, "subject", "Search only interviews about")}</p>' if cat["subjects"] else ""}<p class="hint">Use "quotation marks" for an exact phrase. Results are passages to read, not a count of views.</p><div id="out" aria-live="polite"></div>
 <noscript><p>Search needs JavaScript. You can still <a href="interviews/">browse every interview</a>.</p></noscript></section>"""
     (out / "index.html").write_text(page(s, s["title"], home, 0, "", search=True), encoding="utf-8")
-    rows = "".join(f'<li><a href="../i/{esc(iv["slug"])}/">{esc(iv["name"])}</a> <span class="meta">{esc(", ".join(map(str, y)))}</span></li>' for iv, y, _ in listing)
-    pages = {"interviews": ("Interviews", f"<h1>Interviews</h1><p>{len(listing)} interviews, A to Z.</p><ul class=\"list\">{rows}</ul>", "interviews/"),
+    rows = "".join(f'<li data-slug="{esc(iv["slug"])}"><a href="../i/{esc(iv["slug"])}/">{esc(iv["name"])}</a> <span class="meta">{esc(", ".join(map(str, y)))}</span></li>' for iv, y, _ in listing)
+    by_subject = f'<div class="pick" id="pick" hidden>{subject_choice(cat, "subject", "Subject")}<p role="status" id="picked"></p></div>' if cat["subjects"] else ""
+    pages = {"interviews": ("Interviews", f"<h1>Interviews</h1><p>{len(listing)} interviews, A to Z.</p>{by_subject}<ul class=\"list\">{rows}</ul>", "interviews/"),
              "beta": ("About the beta", "<h1>About the beta</h1>" + prose(fill(s["beta_page"])), "beta/"),
              "help": ("Help improve it", "<h1>Help improve it</h1>" + prose(fill(s["help_page"])), "help/"),
              "about": ("About", "<h1>About</h1>" + prose(fill(s["about_page"])), "about/")}
     for key, (title, body, here) in pages.items():
         (out / key).mkdir()
-        (out / key / "index.html").write_text(page(s, title, body, 1, here), encoding="utf-8")
+        (out / key / "index.html").write_text(page(s, title, body, 1, here, head='<script type="module" src="../topics.js"></script>' if cat["subjects"] and key == "interviews" else ""), encoding="utf-8")
     if s.get("brief"):                         # a collection with no [brief] in its site.toml has no brief page and no button for one
         (out / "brief").mkdir()
         head = '<link rel="stylesheet" href="brief.css"><script type="module" src="brief.js"></script>'
@@ -273,6 +291,10 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
             shutil.copy(CSS.with_name(src), out / "brief" / name)
     shutil.copy(CSS, out / "site.css")
     shutil.copy(CSS.with_name("site-search.js"), out / "search.js")
+    if cat["subjects"]:
+        shutil.copy(CSS.with_name("site-topics.js"), out / "topics.js")
+        shown = {iv["slug"]: cat["pages"][iv["slug"]] | {"name": iv["name"]} for iv, _, _ in listing if iv["slug"] in cat["pages"]}
+        (out / "topics.json").write_text(json.dumps({k: {"name": v["name"], "subjects": v["subjects"], "keywords": v["keywords"]} for k, v in shown.items()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     shutil.copy(CSS.with_name("site-theme.js"), out / "theme.js")
     for name in ("icon.svg", "favicon.ico", "apple-touch-icon.png"):
         shutil.copy(CSS.with_name(name), out / name)

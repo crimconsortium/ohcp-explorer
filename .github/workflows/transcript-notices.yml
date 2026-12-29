@@ -1,4 +1,5 @@
-# Scott's computer checks the official transcripts daily and leaves its result on the follow-status branch.
+# Scott's computer looks at the old site daily for edits made there by mistake and leaves its result on the follow-status branch.
+# Nothing is copied from the old site: the dataset is the master, and its own workflow keeps every copy in step.
 # This opens an issue, which GitHub emails, when a person is needed or when the computer has not checked for a week.
 name: Transcript notices
 on:
@@ -19,11 +20,11 @@ jobs:
           age = (d.datetime.now(d.timezone.utc) - d.datetime.fromisoformat(s["checked_at"])).days
           say = []
           if age >= 7:
-              say.append(f"The computer that checks the official transcripts has not reported for {age} days. Turn it on and sign in; it catches up by itself.")
+              say.append(f"The computer that watches the old site (criminologystories.com) has not reported for {age} days. Turn it on and sign in; it catches up by itself.")
           if s["stopped"]:
-              say.append("The last update stopped, and nothing further was published: " + s["stopped"])
+              say.append("The last look at the old site stopped: " + s["stopped"])
           if s["held"]:
-              say.append("Waiting for a person:\n" + "\n".join(f"- **{h['page']}**: {h['why']}" for h in s["held"]))
+              say.append("Edited on the old site. The dataset is the master, so make the same edit there if it is right:\n" + "\n".join(f"- **{h['page']}**: {h['why']}" for h in s["held"]))
           open("body.md", "w").write("\n\n".join(say) + ("\n\n@crimconsortium" if say else ""))
           PY
           open=$(gh issue list --state open --search 'in:title "Transcripts need a look"' --json number -q '.[0].number // empty')
