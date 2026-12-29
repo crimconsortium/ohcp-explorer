@@ -1,7 +1,9 @@
-"""Following the official site: numbers stay put, old work is not misread, and a broken site publishes nothing."""
+"""Every copy follows the dataset: numbers stay put, old work is not misread, a fault publishes nothing, and the old site is only watched."""
 import csv
+import hashlib
 import html
 import json
+import re
 import shutil
 import subprocess
 import types
@@ -9,7 +11,8 @@ import uuid
 from pathlib import Path
 
 import pytest
-from explorer import coding as K, follow as F, official, versions as V
+from explorer import coding as K, follow as F, official, sync as Y, versions as V
+from explorer.catalog import tables
 from explorer.config import Collection
 from explorer.official import PageError
 
@@ -68,12 +71,16 @@ def world(col, monkeypatch):
             (src / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(col.source / rel, src / rel)
     (src / "data").mkdir()
-    for k in ("videos_csv", "interviews_csv"):
-        shutil.copy(col.source / col.cfg["source"][k], src / col.cfg["source"][k])
-    (src / "site-archive" / "html").mkdir(parents=True)
-    for s in slugs:
-        (src / "site-archive" / "html" / f"{s}.html").write_text("old")
-    (src / "site-archive" / "manifest.csv").write_text("File,Kind,Source URL,Archived,SHA-256\n" + "".join(f"transcripts/{s}.md,md,u,2026-12-01,x\n" for s in slugs))
+    for k, rel in tables(col).items():
+        shutil.copy(col.source / rel, src / rel)
+        if k in ("abstracts_csv", "keywords_csv"):
+            Y.write_rows(src / rel, [r for r in Y.rows(src / rel) if r["Slug"] in slugs])
+    used = {k for r in Y.rows(src / "data/ohcp_keywords.csv") for k in r["Keywords"].split("; ")}
+    every = {r["Keyword"]: r for r in Y.rows(src / "data/ohcp_keyword_list.csv")}
+    ks = [r | {"Broader keyword": "", "Interviews": str(sum(k in r2["Keywords"].split("; ") for r2 in Y.rows(src / "data/ohcp_keywords.csv")))} for k, r in every.items() if k in used]
+    Y.write_rows(src / "data/ohcp_keyword_list.csv", ks)
+    (src / "site-archive").mkdir(parents=True)
+    (src / "site-archive" / "manifest.csv").write_text("File,Kind,Source URL,Archived,SHA-256\n" + "".join(f"transcripts/{s}.md,md,u,2026-12-01,{hashlib.sha256((src / 'transcripts' / f'{s}.md').read_bytes()).hexdigest()}\n" for s in slugs))
     (src / "CORRECTIONS.md").write_text("| Date |\n")
     git = lambda d, *a: sh("git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "init.defaultBranch=main", *a, cwd=d)
     for k, v in {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}.items():
@@ -84,7 +91,7 @@ def world(col, monkeypatch):
     root = base / "make" / "explorer"
     shutil.copytree(col.dir, root / "collections" / "ohcp")
     c0 = root / "collections" / "ohcp"
-    (c0 / "config.toml").write_bytes((c0 / "config.toml").read_bytes().replace(col.commit.encode(), head.encode()))
+    (c0 / "config.toml").write_bytes((c0 / "config.toml").read_bytes().replace(col.commit.encode(), head.encode()).replace(col.cfg["follow"]["last_followed"].encode(), head.encode()))
     (c0 / "make_pdf.py").write_text("def build(d, s): open(f'{d}/transcripts/pdf/{s}.pdf', 'wb').write(b'new pdf')\n")
     for f in ("passage_changes.csv", "versions.csv", "class_decisions.csv", "qa_notes.csv"):
         (c0 / f).unlink(missing_ok=True)
@@ -93,7 +100,7 @@ def world(col, monkeypatch):
         csv.writer(f, lineterminator="\n").writerows(rows)
     (root / ".gitignore").write_text("data/\n")
     c = Collection(root=root)
-    F.archive(src, head, root)
+    Y.archive(src, head, root)
     from explorer.source import fetch, write_lock
     fetch(c, root / "data" / "source.zip"), write_lock(c)
     git(root, "init", "-q"), git(root, "add", "-A"), git(root, "commit", "-qm", "one")
@@ -107,12 +114,11 @@ def world(col, monkeypatch):
 
     from explorer import site as S
     real = S.build_site
-    monkeypatch.setattr(S, "build_site", lambda db, c: real(db, c, index=False))
+    monkeypatch.setattr(S, "build_site", lambda db, c, **k: real(db, c, index=False))
     monkeypatch.setattr(F, "tell", lambda t: None)
     # The official site: each body is served as text the reader turns back into the same Markdown.
-    live = {s: F.split((src / "transcripts" / f"{s}.md").read_text(encoding="utf-8"))[1] for s in slugs}
+    live = {s: Y.split((src / "transcripts" / f"{s}.md").read_text(encoding="utf-8"))[1] for s in slugs}
     monkeypatch.setattr(official, "markdown", lambda p: p if p.startswith("# ") else (_ for _ in ()).throw(PageError("blocked")))
-    monkeypatch.setattr(official, "body_html", lambda p: "<div>body</div>")
     extra = []
 
     def read(url):
@@ -121,7 +127,8 @@ def world(col, monkeypatch):
             d = {"communityData": {"pages": [{"slug": x, "isPublic": True} for x in [*slugs, "about", *extra]]}}
             return f'<script id="initial-data" data-json="{html.escape(json.dumps(d))}">'
         return live[s]
-    monkeypatch.setattr(F, "compare", lambda col, data, accept=(), _c=F.compare: _c(col, data, read=read, accept=accept, pause=0))
+    monkeypatch.setattr(F, "compare", lambda col, data, seen, _c=F.compare: _c(col, data, seen, read=read, pause=0))
+    monkeypatch.setattr(official, "get", read)
     yield types.SimpleNamespace(home=base / "home", live=live, extra=extra, base=base, head=head)
     shutil.rmtree(base, ignore_errors=True)
 
@@ -138,38 +145,64 @@ def tip(w, name):
     return subprocess.run(["git", "rev-parse", "main"], cwd=w.base / f"{name}.git", capture_output=True, text=True).stdout.strip()
 
 
+def edit(w, slug, change, message="fix"):
+    """A person edits one transcript in the dataset and pushes it, as they would on GitHub."""
+    d = w.home / "dataset"
+    p = d / "transcripts" / f"{slug}.md"
+    head, body = Y.split(p.read_text(encoding="utf-8"))
+    p.write_text(head + change(body), encoding="utf-8", newline="\n")
+    sh("git", "commit", "-qam", message, cwd=d), sh("git", "push", "-q", "origin", "main", cwd=d)
+
+
+def sync(w, accept=()):
+    """What the workflow does: the dataset first, then Explorer and its site."""
+    col = Collection(root=w.home / "explorer")
+    a = Y.sync_dataset(col, w.home / "dataset", accept)
+    return a | Y.sync_explorer(w.home / "explorer", w.home / "dataset", w.home / "site", accept)
+
+
+def commit_of_site(w):
+    return json.loads((w.home / "site" / "release.json").read_text())["source_commit"]
+
+
 def test_a_correction_reaches_every_copy_and_older_work_is_not_misread(world):
     w = world
     before = {n: tip(w, n) for n in ("dataset", "explorer", "site")}
-    r = F.run(w.home)
-    assert not r["stopped"], r
+    r = sync(w)
+    assert r["transcripts"] == [] and not r["published"], r
     assert {n: tip(w, n) for n in before} == before        # nothing changed, so nothing was written
 
-    paras = w.live["danmears"].split("\n\n")
-    n = next(i for i, p in enumerate(paras) if p.startswith("**Daniel") or p.startswith("**Dan"))
-    paras.insert(n, "**Brendan Dooley:** This question was missing from the first version.")
-    last = max(i for i, p in enumerate(paras) if p.startswith("**") and len(p.split()) > 30)
-    paras[last] += " And one more sentence at the end."
-    w.live["danmears"] = "\n\n".join(paras)
-    r = F.run(w.home)
-    assert not r["stopped"] and r["changed"] == ["danmears"] and r["published"], r
-    assert r["passages"] == {"reworded": 1, "added": 1, "removed": 0}
+    def change(body):
+        paras = body.split("\n\n")
+        n = next(i for i, p in enumerate(paras) if p.startswith("**Daniel") or p.startswith("**Dan"))
+        paras.insert(n, "**Brendan Dooley:** This question was missing from the first version.")
+        last = max(i for i, p in enumerate(paras) if p.startswith("**") and len(p.split()) > 30)
+        paras[last] = paras[last].rstrip() + " And one more sentence at the end."
+        return "\n\n".join(paras)
     d = w.home / "dataset"
-    assert F.split((d / "transcripts" / "danmears.md").read_text(encoding="utf-8"))[1] == w.live["danmears"]
+    count = lambda: int(re.search(r"(?m)^    transcript_words: (\d+)$", (d / "transcripts" / "danmears.md").read_text(encoding="utf-8"))[1])
+    was = count()
+    edit(w, "danmears", change)
+    r = sync(w)
+    assert r["transcripts"] == ["danmears"] and r["published"], r
+    assert r["passages"] == {"reworded": 1, "added": 1, "removed": 0}
+    assert count() == was + 8 + 7
     assert (d / "transcripts" / "pdf" / "danmears.pdf").read_bytes() == b"new pdf"
     log = (d / "CORRECTIONS.md").read_text()
     assert "Dan Mears" in log and "missing from the first version" in log
-    assert json.loads((w.home / "site" / "release.json").read_text())["source_commit"] == tip(w, "dataset")
+    assert commit_of_site(w) == tip(w, "dataset")
+    settled = {n: tip(w, n) for n in before}
+    sync(w)
+    assert {n: tip(w, n) for n in before} == settled        # a second run finds nothing left to do
 
     c = Collection(root=w.home / "explorer")
+    assert c.cfg["follow"]["last_followed"] == w.head       # the day the old site stopped being followed does not move
     ch = V.read(c, "passage_changes.csv")
     old_ids = [t for t, _ in V.registry(Collection())["ohcp:danmears"]]
     new_ids = [t for t, _ in V.registry(c)["ohcp:danmears"]]
     assert [t for t in new_ids if t in old_ids] == old_ids and len(new_ids) == len(old_ids) + 1
     said = next(x["turn_id"] for x in ch if x["change"] == "reworded")
     assert V.changed_since(c, w.head) == {said: "reworded"} and V.changed_since(c, "0" * 40) is None
-    status = subprocess.run(["git", "show", "follow-status:status.json"], cwd=w.base / "explorer.git", capture_output=True, text=True).stdout
-    assert json.loads(status)["changed"] == ["danmears"]
 
     # Coding done on the old words is set aside for that passage only.
     from explorer.build import connect
@@ -185,43 +218,74 @@ def test_a_correction_reaches_every_copy_and_older_work_is_not_misread(world):
     db.close(), s.close()
 
 
-def test_a_page_that_looks_wrong_waits_and_the_others_go_ahead(world):
+def test_a_transcript_that_lost_its_words_waits_for_a_person(world):
     w = world
-    w.live["danmears"] = w.live["danmears"][:len(w.live["danmears"]) // 2]      # half the transcript gone
-    w.live["travishirschi"] = "Just a moment..."                                # a block page
-    w.live["cassia-spohn"] = reword(w.live["cassia-spohn"])
-    w.extra.append("newperson")
-    r = F.run(w.home)
-    assert not r["stopped"] and r["changed"] == ["cassia-spohn"], r
-    assert {h["page"] for h in r["held"]} == {"danmears", "travishirschi", "newperson"}
-    assert (w.home / "dataset" / "transcripts" / "travishirschi.md").exists()
-    assert F.run(w.home, accept=("danmears",))["changed"] == ["danmears"]       # once a person has looked
-
-
-def test_a_broken_site_publishes_nothing(world, monkeypatch):
-    w = world
+    edit(w, "danmears", lambda b: b[:len(b) // 2])
     before = {n: tip(w, n) for n in ("dataset", "explorer", "site")}
-    monkeypatch.setattr(F, "MAX_UNREADABLE", 2)
-    for s in w.live:
-        w.live[s] = "Just a moment..."
-    assert "could not be read" in F.run(w.home)["stopped"]
-    monkeypatch.setattr(F, "MAX_CHANGED", 0)
-    monkeypatch.setattr(F, "MAX_UNREADABLE", 9)
-    w.live["cassia-spohn"] = "# Cassia Spohn\n"
-    F.run(w.home)
+    with pytest.raises(Y.Stop, match="much shorter"):
+        sync(w)
     assert {n: tip(w, n) for n in before} == before
+    assert sync(w, accept=("danmears",))["transcripts"] == ["danmears"]       # once a person has looked
+
+
+def test_a_dataset_that_disagrees_with_itself_publishes_nothing(world):
+    w, d = world, world.home / "dataset"
+    before = {n: tip(w, n) for n in ("dataset", "explorer", "site")}
+    f = d / "data" / "ohcp_keywords.csv"
+    rows = Y.rows(f)
+    rows[0]["Keywords"] += "; A keyword nobody listed"
+    Y.write_rows(f, rows[:-1])
+    with pytest.raises(Y.Stop) as e:
+        sync(w)
+    assert "A keyword nobody listed" in str(e.value) and "has no row for" in str(e.value)
+    assert {n: tip(w, n) for n in before} == before
+
+
+def test_a_new_abstract_reaches_the_site_without_touching_passages(world):
+    w, d = world, world.home / "dataset"
+    f = d / "data" / "ohcp_abstracts.csv"
+    rows = Y.rows(f)
+    rows[0]["Abstract"] = "A new abstract."
+    Y.write_rows(f, rows)
+    sh("git", "commit", "-qam", "abstract", cwd=d), sh("git", "push", "-q", "origin", "main", cwd=d)
+    r = sync(w)
+    assert r["published"] and commit_of_site(w) == tip(w, "dataset") and not any(r["passages"].values())
 
 
 def test_a_run_that_was_cut_off_is_finished_by_the_next(world, monkeypatch):
     w = world
-    w.live["cassia-spohn"] = reword(w.live["cassia-spohn"])
-    real = F.update_explorer
+    edit(w, "cassia-spohn", reword)
+    real = Y.update_explorer
 
     def cut(*a):
-        raise F.Stop("power cut")
-    monkeypatch.setattr(F, "update_explorer", cut)
-    assert F.run(w.home)["stopped"] == "power cut"
-    monkeypatch.setattr(F, "update_explorer", real)
+        raise Y.Stop("power cut")
+    monkeypatch.setattr(Y, "update_explorer", cut)
+    with pytest.raises(Y.Stop, match="power cut"):
+        sync(w)
+    monkeypatch.setattr(Y, "update_explorer", real)
+    r = sync(w)
+    assert r["transcripts"] == [] and r["passages"]["reworded"] == 1 and r["published"], r
+    assert commit_of_site(w) == tip(w, "dataset")
+
+
+def test_the_old_site_is_watched_and_never_copied(world, monkeypatch):
+    w = world
+    before = {n: tip(w, n) for n in ("dataset", "explorer", "site")}
+    edit(w, "danmears", reword)                                # corrected in the dataset: the old page is now behind, which is not news
+    before["dataset"] = tip(w, "dataset")
     r = F.run(w.home)
-    assert r["changed"] == [] and r["passages"]["reworded"] == 1 and r["published"], r
-    assert json.loads((w.home / "site" / "release.json").read_text())["source_commit"] == tip(w, "dataset")
+    assert not r["stopped"] and r["held"] == [], r
+    w.live["cassia-spohn"] = reword(w.live["cassia-spohn"])      # edited on the old site by mistake
+    w.extra.append("newperson")
+    for _ in range(2):                                         # said every day until someone deals with it
+        r = F.run(w.home)
+        assert {h["page"] for h in r["held"]} == {"cassia-spohn", "newperson"}, r
+    status = subprocess.run(["git", "show", "follow-status:status.json"], cwd=w.base / "explorer.git", capture_output=True, text=True).stdout
+    assert len(json.loads(status)["held"]) == 2
+    assert {h["page"] for h in F.run(w.home, accept=("cassia-spohn",))["held"]} == {"newperson"}
+    assert {h["page"] for h in F.run(w.home)["held"]} == {"newperson"}
+    assert {n: tip(w, n) for n in before} == before             # no transcript, tool or site was touched
+    monkeypatch.setattr(F, "MAX_UNREADABLE", 2)
+    for s in w.live:
+        w.live[s] = "Just a moment..."
+    assert "could not be read" in F.run(w.home)["stopped"]

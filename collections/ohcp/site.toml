@@ -71,7 +71,7 @@ The software is open source. [See the code](https://github.com/crimconsortium/oh
 about_page = """
 ## The interviews
 
-The interviews belong to the [Oral History of Criminology Project](https://www.criminologystories.com), which records conversations with leading criminologists. The transcripts are licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may share and adapt them for non-commercial purposes, with credit, under the same license. This site shows them as published, from [version {commit_short}]({source_url}) of the project's transcripts. It does not edit them. The original site is the version of record: when a transcript is corrected there, this site follows, usually within a day.
+The interviews belong to the [Oral History of Criminology Project](https://www.criminologystories.com), which records conversations with leading criminologists. The transcripts are licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may share and adapt them for non-commercial purposes, with credit, under the same license. This site shows them as published, from [version {commit_short}]({source_url}) of the project's transcripts. It does not edit them. The project keeps one master copy of its transcripts [on GitHub](https://github.com/crimconsortium/criminologystories). When a transcript is corrected there, this site follows by itself, usually within the hour.
 
 A transcript is what someone typed after listening. It can be wrong. Before quoting a passage in published work, check it against the recording.
 
@@ -119,3 +119,11 @@ how = """
 where = "in criminology’s oral histories"
 interviews = "Oral History of Criminology Project interviews"
 field = "criminology"
+
+# Each interview's abstract and keywords, and the subject filters. They come from the dataset; only the wording around them is here.
+# show = false keeps them off the public site. To make a test copy with them: explorer site build --topics
+[topics]
+show = false
+abstract_heading = "About this interview"
+keywords_heading = "Keywords"
+note = "The abstract and keywords were drafted with AI from the transcript. People have not yet checked all of them."

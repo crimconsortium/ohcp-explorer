@@ -4,7 +4,7 @@ You do not need to write code. Reports of mistakes are as useful as fixes.
 
 | You found or want | Do this |
 |---|---|
-| A wrong word or speaker in a transcript | Use the [transcript correction form](https://github.com/crimconsortium/criminologystories/issues/new?template=transcript-correction.yml). Transcripts are corrected on [criminologystories.com](https://www.criminologystories.com/) first, and this tool follows. Please do not edit transcript text here |
+| A wrong word or speaker in a transcript | Use the [transcript correction form](https://github.com/crimconsortium/criminologystories/issues/new?template=transcript-correction.yml). Transcripts are corrected in [the dataset](https://github.com/crimconsortium/criminologystories) first, and this tool follows. Please do not edit transcript text here |
 | Something in the tool that is broken or misleading | [Report a problem](https://github.com/crimconsortium/ohcp-explorer/issues/new?template=problem.yml) |
 | An idea, a code or a category | [Suggest it](https://github.com/crimconsortium/ohcp-explorer/issues/new?template=idea.yml) |
 | To change the code or the documents | Open a pull request, described below |

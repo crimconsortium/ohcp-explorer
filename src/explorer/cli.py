@@ -93,6 +93,7 @@ def main(argv: list[str] | None = None) -> int:
     x = sub.add_parser("site", help="the free public site").add_subparsers(dest="step", required=True)
     x = x.add_parser("build", help="build it in data/<collection>/site, after the release filter")
     x.add_argument("--no-index", action="store_true", help="skip the search index (Pagefind)")
+    x.add_argument("--topics", action="store_true", help="show abstracts, keywords and subjects even if site.toml has them off; for a test copy")
     x = sub.add_parser("credit", help="who improved the tool").add_subparsers(dest="step", required=True)
     x.add_parser("publish", help="rewrite CONTRIBUTORS.md from the students' choices")
     y = x.add_parser("add", help="credit someone by hand, for example for a report or an idea")
@@ -100,9 +101,19 @@ def main(argv: list[str] | None = None) -> int:
     y.add_argument("--did", required=True, help="what they did, in a few words")
     y.add_argument("--link", default="", help="their own page")
     y.add_argument("--where", default="", help="link to the change or report")
-    x = sub.add_parser("follow", help="bring in transcripts changed on the official site, and publish them")
-    x.add_argument("--check", action="store_true", help="only say what is different; change nothing")
-    x.add_argument("--accept", action="append", default=[], metavar="PAGE", help="publish a held page after a person has looked at it; repeat for more")
+    x = sub.add_parser("sync", help="bring every copy in step with the dataset, which is the master").add_subparsers(dest="step", required=True)
+    y = x.add_parser("check", help="say whether the dataset agrees with itself; change nothing")
+    y.add_argument("--data", type=Path, required=True, help="a clone of the dataset")
+    y = x.add_parser("dataset", help="check it, then bring PDFs, counts and the correction log up to date")
+    y.add_argument("--data", type=Path, required=True)
+    y.add_argument("--accept", default="", help="page names, separated by spaces, whose large change a person has looked at; or: all")
+    y = x.add_parser("explorer", help="move Explorer and its public site to the dataset's current version")
+    y.add_argument("--data", type=Path, required=True)
+    y.add_argument("--site", type=Path, required=True, help="a clone of the public site's files")
+    y.add_argument("--accept", default="", help="as above")
+    x = sub.add_parser("follow", help="look at the old site for edits made there by mistake; nothing is copied from it")
+    x.add_argument("--check", action="store_true", help="only say what is different; record nothing")
+    x.add_argument("--accept", action="append", default=[], metavar="PAGE", help="leave this page's old-site wording alone; repeat for more")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -112,6 +123,18 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(r, indent=1, ensure_ascii=False))
         return 1 if r["stopped"] else 0
     col = Collection(a.collection)
+    if a.cmd == "sync":
+        from . import sync as Y
+        try:
+            if a.step == "check":
+                bad = Y.problems(col, a.data)
+                print("\n".join(bad) or "The dataset agrees with itself.")
+                return 1 if bad else 0
+            print(json.dumps(Y.sync_dataset(col, a.data, tuple(a.accept.split())) if a.step == "dataset" else Y.sync_explorer(col.root, a.data, a.site, tuple(a.accept.split())), ensure_ascii=False))
+            return 0
+        except Y.Stop as e:
+            print(e)
+            return 1
     from . import build as B, source as S
     if a.cmd == "fetch":
         S.fetch(col, a.archive)
@@ -244,7 +267,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"No choice recorded yet, so not named: {', '.join(r['waiting'])}. Fill in {credit.folder(col) / 'choices.csv'}")
     elif a.cmd == "site":
         from .site import build_site
-        r = build_site(B.connect(col), col, index=not a.no_index)
+        r = build_site(B.connect(col), col, index=not a.no_index, topics=True if a.topics else None)
         print(f"Built {r['interviews']} interview pages in {r['folder']}: {r['published']:,} passages shown, {r['with_note']:,} with a note, {r['held_back']:,} held back.")
     elif a.cmd == "review":
         from . import review as V

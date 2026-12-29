@@ -28,7 +28,9 @@
 
 **Rebuild:** `explorer fetch`, `explorer build`, `pytest`. For search by meaning: `pip install -e ".[meaning]"`, `explorer meaning`, then `explorer evaluate`. If a parser change is intended, review it, then run `explorer build --write-index`.
 
-**Following the official transcripts:** criminologystories.com is the version of record. Scott's RTX computer checks it daily at 6:30 (systemd timer `ohcp-follow.timer`, folder `~/.local/share/ohcp-follow`, set up by `follow/install.sh`) and carries changes to the dataset repository, Explorer and the public site. `explorer follow --check` only reports; `explorer follow --accept PAGE` publishes a held page after a person has looked. Notices arrive as a GitHub issue. Always `git pull` before editing: the follower commits to `main`. Never edit `turn_index.csv`, `passage_changes.csv` or `versions.csv` by hand.
+**Following the dataset (decision 61):** `crimconsortium/criminologystories` is the master. Its workflow `Keep every copy in step` runs on each change and once a day. It runs `explorer sync check | dataset | explorer` from this repository's `main`, so a fault pushed to `main` here can stop the updates: run `pytest` first. Always `git pull` before editing, because the workflow commits here too. Never edit `turn_index.csv`, `passage_changes.csv` or `versions.csv` by hand. A held transcript is let through by running the workflow by hand with its page name in the accept box.
+
+**Watching the old site:** Scott's RTX computer looks at criminologystories.com daily at 6:30 (systemd timer `ohcp-follow.timer`, folder `~/.local/share/ohcp-follow`, set up by `follow/install.sh`). It reports pages edited there and copies nothing. `explorer follow --accept PAGE` stops a report. When the domain moves to the new site, set `watch_old_site = false` in `config.toml` and turn the timer off.
 
 **Credit:** `explorer class adopt` notes privately which codes worked on approved items; `explorer credit publish` names students who said yes; `explorer credit add` credits anyone else. See `docs/teaching/CREDIT_CHOICE.md`.
 

@@ -8,6 +8,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from .catalog import tables
 from .config import Collection
 
 
@@ -22,7 +23,7 @@ def wanted(rel: str, col: Collection) -> bool:
         return True
     if fnmatch(rel, s["transcripts"]) and rel.count("/") == s["transcripts"].count("/"):
         return True
-    return rel in (s["videos_csv"], s["interviews_csv"])
+    return rel in tables(col).values()
 
 
 def fetch(col: Collection, archive: Path | None = None) -> None:

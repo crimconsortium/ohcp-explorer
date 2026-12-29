@@ -23,7 +23,7 @@ This is an early build. The table says what exists, not what is planned.
 | Asking questions, with an AI on your computer or one you connect | Working; tried with qwen3:14b on an RTX 5070 Ti |
 | Local app in your browser | Working |
 | Coding, alone or as a class | Pilot built: frozen codebooks, AI coding of every eligible turn with counts and denominators, student coding packets, agreement figures. Runs start on the command line; results, with the passages behind every count, are in the app |
-| [Public beta website](https://ohcpexplorer.crimconsortium.com/) | Live. Follows the official transcripts daily |
+| [Public beta website](https://ohcpexplorer.crimconsortium.com/) | Live. Follows the [dataset](https://github.com/crimconsortium/criminologystories) by itself |
 
 ## Try it
 

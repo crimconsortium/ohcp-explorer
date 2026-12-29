@@ -7,14 +7,27 @@ data_license = "CC BY-NC-SA 4.0"
 
 [source]
 repo = "crimconsortium/criminologystories"
-commit = "cec81acc3fb96ae911b734b8cf172ef7244e8398"
+commit = "575b242739ce68569d66f737c2259bc53d96b5b0"
 archive_url = "https://github.com/crimconsortium/criminologystories/archive/{commit}.zip"
 transcripts = "transcripts/*.md"
 pdfs = "transcripts/pdf/*.pdf"
 videos_csv = "data/ohcp_videos.csv"
 interviews_csv = "data/ohcp_interviews.csv"
+other_recordings_csv = "data/ohcp_other_recordings.csv"
+# The shared abstracts and keywords. Explorer reads them from here and keeps no list of its own.
+abstracts_csv = "data/ohcp_abstracts.csv"
+keywords_csv = "data/ohcp_keywords.csv"
+keyword_list_csv = "data/ohcp_keyword_list.csv"
+
+[catalog]
+# Groups in the keyword list that hold names, not subject areas.
+name_groups = ["PER", "UNI", "ORG", "PLA", "WRK", "AWD"]
 
 [follow]
+# The dataset is the master (Scott, 2026-12-29). The old site is only watched, for edits made there by mistake.
+# Set this to false when criminologystories.com moves to the new site.
+watch_old_site = true
+last_followed = "575b242739ce68569d66f737c2259bc53d96b5b0"
 # Pages on the official site that are not transcripts. Any other new page is reported.
 not_transcripts = ["about", "publications", "legal"]
 

@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- The dataset on GitHub is now the master copy. A change there rebuilds Explorer and its public site by itself (`explorer sync`); before, a computer copied changes from criminologystories.com once a day. That daily check now only watches the old site for edits made there by mistake.
+- Explorer reads the dataset's shared abstracts, keywords and keyword list. The public site can show them on each interview and limit the interviews or a search to one subject. Off on the public site until Scott approves (`[topics]` in `site.toml`; test copy: `explorer site build --topics`).
 - Research brief: the picture uses the site's own colours (the CrimConsortium family's paper, ink and orange) in place of the dark blue bars on off-white.
 - Public site: a search has a "Make a research brief" link beside the download button. It opens a page that counts how often the word or name is said in the passages and sets the count out as a one-page picture to save. The visitor chooses how the count is split, can rename, join or leave out rows, and can edit the headline and the other sentences; the brief's note records what was counted and what was left out. Everything runs in the visitor's browser. Awaiting Scott's approval (decision 58).
 - Public site: the message during a search reads "Searching..." instead of "Searching."
