@@ -216,11 +216,11 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
     flags = {}
     for tid, kind in db.execute("SELECT turn_id, type FROM flag WHERE decision IS NULL ORDER BY priority"):
         flags.setdefault(tid, []).append(kind)
-    interviews = db.execute("""SELECT i.id, i.slug, i.name, i.page_url FROM interview i WHERE i.duplicate_of IS NULL
+    interviews = db.execute("""SELECT i.id, i.slug, i.name, i.page_url, i.type FROM interview i WHERE i.duplicate_of IS NULL
         AND EXISTS (SELECT 1 FROM turn t WHERE t.interview_id=i.id) ORDER BY i.name""").fetchall()
     counts = Counter(status.values())
     shown_words = 0
-    listing, records = [], []
+    listing, records, together = [], [], {}   # together: the interviewees of each page; two or more is a joint interview
     if s.get("design"):                        # the collection's own look, kept beside its site.toml
         folder = col.dir / s["design"]["folder"]
         s["design"]["strip_html"] = (folder / s["design"]["strip"]).read_text(encoding="utf-8") if s["design"].get("strip") else ""
@@ -231,6 +231,9 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
         turns = db.execute("""SELECT t.id, t.text, t.words, t.recording_id, t.section, v.person, v.printed_label, v.role FROM turn t JOIN turn_speaker v ON v.turn_id=t.id
             WHERE t.interview_id=? ORDER BY t.ord""", (iv["id"],)).fetchall()
         people = [r[0] for r in db.execute("""SELECT p.name FROM interview_person ip JOIN person p ON p.id=ip.person_id WHERE ip.interview_id=? AND ip.role='interviewee' ORDER BY p.name""", (iv["id"],))]
+        together[iv["slug"]] = people
+        joint = [p for p in people if p != iv["name"]] if iv["name"] in people else []
+        title = " and ".join([iv["name"], *joint])
         years = sorted({r["year"] for r in recs if r["year"]})
         parts = []
         for rec in recs:
@@ -262,17 +265,20 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
                 parts.append(f'<div class="turn{" asks" if role else ""}"><h3 id="{short}">{esc(who)}{role}</h3>{note}{transcript(t["text"])}{tools}</div>')
             parts.append("</section>")
         held_here = sum(status[t["id"]] == "withhold" for t in turns)
-        head = f"""<p class="crumbs"><a href="../../interviews/">Interviews</a></p><h1>{esc(iv['name'])}</h1>
+        head = f"""<p class="crumbs"><a href="../../interviews/">Interviews</a></p><h1>{esc(title)}</h1>
 <p class="meta">{esc(', '.join(map(str, years)))}{' · ' if years else ''}<a href="{esc(iv['page_url'])}">{esc(s['source_link_text'])}</a>{f' · {held_here} passage{"s" if held_here != 1 else ""} held back for review' if held_here else ''}</p>
 <p class="hint">A transcript can be wrong. Check the recording before quoting.</p>{topic_block(cat["pages"].get(iv["slug"]), words)}"""
         body = f'<article>{head}{"".join(parts)}</article>'
         d = out / "i" / iv["slug"]
         d.mkdir()
-        (d / "index.html").write_text(page(s | {"description_text": ""}, iv["name"], body, 2, desc=s["page_description"].format(people=", ".join(people) or iv["name"]), path=f"i/{iv['slug']}/"), encoding="utf-8")
+        (d / "index.html").write_text(page(s | {"description_text": ""}, title, body, 2, desc=s["page_description"].format(people=", ".join(people) or iv["name"]), path=f"i/{iv['slug']}/"), encoding="utf-8")
         listing.append((iv, years, held_here))
     nums = {"interviews": len(interviews), "turns": f"{len(status):,}", "held": f"{counts['withhold']:,}", "noticed": f"{counts['notice']:,}", "words": f"{shown_words:,}",
             "commit_short": col.commit[:12], "source_url": f"https://github.com/{col.cfg['source']['repo']}/tree/{col.commit}",
             "report_line": f"Reports go to {s['report_email']}." if s["report_email"] else "Reporting opens when the site launches."}
+    small = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+    panels = sum(iv["type"] == "panel" for iv in interviews)
+    nums |= {"people": len({p for iv, *_ in listing for p in together[iv["slug"]]}), "panels": small[panels] if panels < 10 else panels}
     fill = lambda t: re.sub(r"\{(\w+)\}", lambda m: str(nums.get(m[1], m[0])), t)
     s["description_text"] = fill(s["description"])
     home = f"""<section class="hero"><h1>{esc(s['tagline'])}</h1>{prose(fill(s['intro']))}</section>
@@ -280,9 +286,14 @@ def build_site(db: sqlite3.Connection, col: Collection, out: Path | None = None,
 {f'<p class="pick">{subject_choice(cat, "subject", "Search only interviews about")}</p>' if cat["subjects"] else ""}<p class="hint">Use "quotation marks" for an exact phrase. Results are passages to read, not a count of views.</p><div id="out" aria-live="polite"></div>
 <noscript><p>Search needs JavaScript. You can still <a href="interviews/">browse every interview</a>.</p></noscript></section>"""
     (out / "index.html").write_text(page(s, s["title"], home, 0, "", search=True), encoding="utf-8")
-    rows = "".join(f'<li data-slug="{esc(iv["slug"])}"><a href="../i/{esc(iv["slug"])}/">{esc(iv["name"])}</a> <span class="meta">{esc(", ".join(map(str, y)))}</span></li>' for iv, y, _ in listing)
+    # A joint interview is listed under each of its people, and every name leads to the one page.
+    entries = []
+    for iv, y, _ in listing:
+        who = together[iv["slug"]] if iv["name"] in together[iv["slug"]] else [iv["name"]]
+        entries += [(name, iv["slug"], ", ".join(map(str, y)) + (f' · joint interview with {" and ".join(p for p in who if p != name)}' if len(who) > 1 else "")) for name in who]
+    rows = "".join(f'<li data-slug="{esc(slug)}"><a href="../i/{esc(slug)}/">{esc(name)}</a> <span class="meta">{esc(meta)}</span></li>' for name, slug, meta in sorted(entries))
     by_subject = f'<div class="pick" id="pick" hidden>{subject_choice(cat, "subject", "Subject")}<p role="status" id="picked"></p></div>' if cat["subjects"] else ""
-    pages = {"interviews": ("Interviews", f"<h1>Interviews</h1><p>{len(listing)} interviews, A to Z.</p>{by_subject}<ul class=\"list\">{rows}</ul>", "interviews/"),
+    pages = {"interviews": ("Interviews", f"<h1>Interviews</h1><p>{esc(fill(s.get('count_line', '{interviews} interviews, A to Z.')))}</p>{by_subject}<ul class=\"list\">{rows}</ul>", "interviews/"),
              "beta": ("What is limited, and how it will improve", "<h1>What is limited, and how it will improve</h1>" + prose(fill(s["beta_page"])), "beta/"),
              "help": ("Help improve it", "<h1>Help improve it</h1>" + prose(fill(s["help_page"])), "help/"),
              "about": ("About", "<h1>About</h1>" + prose(fill(s["about_page"])), "about/")}

@@ -1,6 +1,7 @@
 """The public beta site: the release filter runs first, and held-back passages reach no page and no search record."""
 import gzip
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -82,6 +83,19 @@ def test_download_file_holds_every_search_record_word_for_word(lab):
     (out / "pagefind" / "fragment" / "en_0.pf_fragment").unlink()
     with pytest.raises(SystemExit, match="download file"):
         write_passages(records, out, c, {"attribution": "", "license": ""})
+
+
+def test_people_are_counted_and_a_joint_interview_is_listed_under_both_names(lab):
+    col, db = lab
+    out = build_site(db, col, index=False)["folder"]
+    people = db.execute("SELECT count(*) FROM interview WHERE type<>'panel'").fetchone()[0]
+    listing = (out / "interviews" / "index.html").read_text(encoding="utf-8")
+    assert f"Interviews with {people} criminologists, plus two panel discussions" in listing
+    assert f"interviews with {people} criminologists, plus two panel discussions" in (out / "index.html").read_text(encoding="utf-8")
+    for name, other in (("Malcolm Feeley", "Jonathan Simon"), ("Jonathan Simon", "Malcolm Feeley")):
+        assert re.search(rf'<a href="\.\./i/jonathansimon/">{name}</a> <span class="meta">2018 · joint interview with {other}</span>', listing)
+    assert listing.count("<li data-slug=") == people + 2
+    assert "<h1>Jonathan Simon and Malcolm Feeley</h1>" in (out / "i" / "jonathansimon" / "index.html").read_text(encoding="utf-8")
 
 
 def test_transcript_text_cannot_become_page_code():

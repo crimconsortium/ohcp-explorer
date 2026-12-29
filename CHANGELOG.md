@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Public site: counts people, not pages ("interviews with 142 criminologists, plus two panel discussions"). A joint interview is listed under each person's name, and its page is titled with both.
 - The dataset on GitHub is now the master copy. A change there rebuilds Explorer and its public site by itself (`explorer sync`); before, a computer copied changes from criminologystories.com once a day. That daily check now only watches the old site for edits made there by mistake.
 - Explorer reads the dataset's shared abstracts, keywords and keyword list. The public site can show them on each interview and limit the interviews or a search to one subject. On since December 29, 2026 (`[topics]` in `site.toml`).
 - Public site: the look of the project's website, in black and white, from the files in `collections/ohcp/design/` (`[design]` in `site.toml`), with a line of links to the project's other sites. One beta notice, across the top.

@@ -2,7 +2,9 @@
 title = "OHCP Explorer"
 domain = "ohcpexplorer.crimconsortium.com"
 tagline = "Search the stories of the people who wrote criminology's history."
-description = "A free beta search tool for the Oral History of Criminology Project: {interviews} recorded interviews with leading criminologists, searchable down to the exact words."
+description = "A free beta search tool for the Oral History of Criminology Project: interviews with {people} leading criminologists, plus {panels} panel discussions, searchable down to the exact words."
+# The size of the collection: {people} is how many different people were interviewed, {panels} how many recordings are panels.
+count_line = "Interviews with {people} criminologists, plus {panels} panel discussions, A to Z."
 # Where problem reports go. Empty: the report links explain that reporting opens at launch.
 report_email = "consortium@crimrxiv.com"
 search_placeholder = "Search, such as: drug courts, mentor, Wolfgang"
@@ -17,7 +19,7 @@ banner = "This is an early version, and it may change."
 banner_link = "What is limited"
 
 intro = """
-The [Oral History of Criminology Project](https://www.criminologystories.com) records conversations with the people who shaped the field: how they started, what they found, who helped them and what they would tell the next generation. This site puts {interviews} of those interviews, {words} words in all, into one search.
+The [Oral History of Criminology Project](https://www.criminologystories.com) records conversations with the people who shaped the field: how they started, what they found, who helped them and what they would tell the next generation. This site puts interviews with {people} criminologists, plus {panels} panel discussions, {words} words in all, into one search.
 
 Every result is the speaker's own words, with a link to the full interview and its video.
 """
