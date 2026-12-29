@@ -51,6 +51,7 @@ def test_held_back_passages_reach_no_page_and_no_search_record(lab):
     for name in ("index.html", "beta/index.html", "help/index.html", "about/index.html"):
         text = (c.data / "site" / name).read_text(encoding="utf-8")
         assert "](" not in text, name                       # every written link became a real link
+        assert text.index('class="strip"') < text.index("<header>"), name   # the beta line comes first on every page
         assert "data-theme-toggle" in text and "theme.js" in text and "fonts.g" not in text
     assert (c.data / "site" / "fonts" / "Inter-normal.woff2").exists()
     assert "faculty.crimconsortium.com" in home

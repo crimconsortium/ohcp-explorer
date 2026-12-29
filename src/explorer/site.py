@@ -83,6 +83,7 @@ def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str =
     family = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' for n, u in s.get("family", {}).items())
     family = f'<section class="family" aria-label="{esc(s["family_heading"])}"><h2>{esc(s["family_heading"])}</h2><ul>{family}</ul></section>' if family else ""
     full = esc(title if title == s["title"] else f"{title} | {s['title']}")
+    banner = f'<aside class="strip" aria-label="Notice about this site"><p><strong>{esc(s["banner_lead"])}</strong> {esc(s["banner"])} <a href="{up}beta/">{esc(s["banner_link"])}</a></p></aside>\n' if s.get("banner") else ""
     head_search = f'<script type="module" src="{up}search.js"></script>' if search else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -92,7 +93,7 @@ def page(s: dict, title: str, body: str, depth: int, here: str = "", desc: str =
 <link rel="icon" href="{up}icon.svg" type="image/svg+xml"><link rel="icon" href="{up}favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}site.css"><script src="{up}theme.js"></script>{head_search}{head}</head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="bar"><a class="name" href="{up}">{esc(s['title'])} <span class="beta">Beta</span></a><nav aria-label="Main">{links}</nav>{TOGGLE}</div></header>
+{banner}<header><div class="bar"><a class="name" href="{up}">{esc(s['title'])} <span class="beta">Beta</span></a><nav aria-label="Main">{links}</nav>{TOGGLE}</div></header>
 <main id="main">{body}</main>
 <footer>{family}<p>{esc(s['attribution'])} Transcripts: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">{esc(s['license'])}</a>. No accounts, no tracking.</p><p>Built from transcripts version {esc(s['commit'][:12])} on {esc(s['built'])}.</p></footer>
 </body></html>"""

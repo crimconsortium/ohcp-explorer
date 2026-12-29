@@ -11,6 +11,11 @@ page_description = "Oral history interview with {people}, from the Oral History 
 publisher = "CrimConsortium"
 publisher_url = "https://www.crimconsortium.com"
 
+# The line across the top of every page. Leave banner empty to hide it.
+banner_lead = "Beta."
+banner = "This is an early version, and it may change."
+banner_link = "What is limited"
+
 intro = """
 The [Oral History of Criminology Project](https://www.criminologystories.com) records conversations with the people who shaped the field: how they started, what they found, who helped them and what they would tell the next generation. This site puts {interviews} of those interviews, {words} words in all, into one search.
 
