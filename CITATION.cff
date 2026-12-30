@@ -9,6 +9,6 @@ authors:
     given-names: Scott
   - name: CrimConsortium
 repository-code: "https://github.com/crimconsortium/ohcp-explorer"
-url: "https://ohcpexplorer.crimconsortium.com"
+url: "https://explorer.criminologystories.com"
 license: MIT
 abstract: "Search the interviews of the Oral History of Criminology Project down to the exact words, ask questions of them with an AI on your own computer, and code them alone or as a class."

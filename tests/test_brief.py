@@ -43,10 +43,10 @@ def test_site_has_a_brief_page_only_when_the_collection_asks_for_one(lab):
     page = (out / "brief" / "index.html").read_text(encoding="utf-8")
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'data-brief="Make a research brief"' in home and "<title>Research brief | " in page
-    assert 'rel="canonical" href="https://ohcpexplorer.crimconsortium.com/brief/"' in page and 'name="description" content="Count how often' in page
+    assert 'rel="canonical" href="https://explorer.criminologystories.com/brief/"' in page and 'name="description" content="Count how often' in page
     assert "/brief/</loc>" in (out / "sitemap.xml").read_text(encoding="utf-8")
     words = json.loads(re.search(r'<script type="application/json" id="brief-words">(.*?)</script>', page, re.S)[1])
-    assert words["field"] == "criminology" and words["domain"] == "ohcpexplorer.crimconsortium.com" and words["license"] and words["name"] == "ohcp"
+    assert words["field"] == "criminology" and words["domain"] == "explorer.criminologystories.com" and words["license"] and words["name"] == "ohcp"
     assert "](" not in page and "It counts words." in page and "theme.js" in page and "../search.js" not in page      # search.js is loaded by brief.js, not twice
     for name in BRIEF_FILES.values():
         assert (out / "brief" / name).exists() and (name in page or name in (out / "brief" / "brief.js").read_text(encoding="utf-8"))

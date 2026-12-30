@@ -23,7 +23,7 @@ This is an early build. The table says what exists, not what is planned.
 | Asking questions, with an AI on your computer or one you connect | Working; tried with qwen3:14b on an RTX 5070 Ti |
 | Local app in your browser | Working |
 | Coding, alone or as a class | Pilot built: frozen codebooks, AI coding of every eligible turn with counts and denominators, student coding packets, agreement figures. Runs start on the command line; results, with the passages behind every count, are in the app |
-| [Public beta website](https://ohcpexplorer.crimconsortium.com/) | Live. Follows the [dataset](https://github.com/crimconsortium/criminologystories) by itself |
+| [Public beta website](https://explorer.criminologystories.com/) | Live. Follows the [dataset](https://github.com/crimconsortium/criminologystories) by itself |
 
 ## Try it
 
@@ -78,4 +78,4 @@ explorer site build
 python3 -m http.server 8801 -d data/ohcp/site
 ```
 
-Then open http://127.0.0.1:8801. Every passage is published; passages whose speaker or wording is in doubt carry a note. A search can be downloaded as a CSV file or turned into a one-page "research brief" that counts how often the word is said. The live site is at [ohcpexplorer.crimconsortium.com](https://ohcpexplorer.crimconsortium.com/).
+Then open http://127.0.0.1:8801. Every passage is published; passages whose speaker or wording is in doubt carry a note. A search can be downloaded as a CSV file or turned into a one-page "research brief" that counts how often the word is said. The live site is at [explorer.criminologystories.com](https://explorer.criminologystories.com/).

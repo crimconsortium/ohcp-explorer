@@ -1,6 +1,6 @@
 # Wording for the public beta site. Numbers in {braces} are filled in by `explorer site build` from the data.
 title = "OHCP Explorer"
-domain = "ohcpexplorer.crimconsortium.com"
+domain = "explorer.criminologystories.com"
 tagline = "Search the stories of the people who wrote criminology's history."
 description = "A free beta search tool for the Oral History of Criminology Project: interviews with {people} leading criminologists, plus {panels} panel discussions, searchable down to the exact words."
 # The size of the collection: {people} is how many different people were interviewed, {panels} how many recordings are panels.
