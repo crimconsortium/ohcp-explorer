@@ -8,6 +8,8 @@
 1. ~~Approval to tag the release `v1.0.0`~~ (approved 2026-12-27, decision 54).
 2. Credit readings at each phase report.
 
+**Coordination (2026-12-30).** The OHCP Data Manager session is planning, with Scott, one sign-on shared across OHCP tools (planning only). Explorer builds no account system. Reading and searching stay open without an account; if the shared sign-on later handles suggestions or codes, "Report a problem" (decision 38) and class packets should use the same route, keeping C01-style anonymity. Recorder names follow that session's rules; Explorer shows none.
+
 **Waiting on students:** returned files for `review-1`, `review-2`, `review-3` and `coding-1`. See `CLASS_GUIDE.md`.
 
 **When decisions arrive**
