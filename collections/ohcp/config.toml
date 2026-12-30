@@ -24,9 +24,9 @@ keyword_list_csv = "data/ohcp_keyword_list.csv"
 name_groups = ["PER", "UNI", "ORG", "PLA", "WRK", "AWD"]
 
 [follow]
-# The dataset is the master (Scott, 2026-12-29). The old site is only watched, for edits made there by mistake.
-# Set this to false when criminologystories.com moves to the new site.
-watch_old_site = true
+# The dataset is the master (Scott, 2026-12-29). The old PubPub site was watched for edits made there by mistake,
+# until www.criminologystories.com moved to the new site on 2026-12-30.
+watch_old_site = false
 last_followed = "575b242739ce68569d66f737c2259bc53d96b5b0"
 # Pages on the official site that are not transcripts. Any other new page is reported.
 not_transcripts = ["about", "publications", "legal"]
