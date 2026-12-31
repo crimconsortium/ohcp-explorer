@@ -7,7 +7,7 @@ data_license = "CC BY-NC-SA 4.0"
 
 [source]
 repo = "crimconsortium/criminologystories"
-commit = "0c82f21de1c23c791236aaa578d6ba2e84a256e2"
+commit = "4fa517252244a3d99ab709d5e9499bdd8dc1e1f0"
 archive_url = "https://github.com/crimconsortium/criminologystories/archive/{commit}.zip"
 transcripts = "transcripts/*.md"
 pdfs = "transcripts/pdf/*.pdf"
